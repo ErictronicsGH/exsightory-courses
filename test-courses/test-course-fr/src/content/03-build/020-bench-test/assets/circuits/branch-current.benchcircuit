@@ -1,0 +1,237 @@
+{
+  "id": "branch-current",
+  "title": "Two ways to read a current, and what each one costs",
+  "seed": 20261010,
+  "requires": {
+    "insight-baseline": "1.21.1"
+  },
+  "environment": {
+    "t_ambient_c": 25
+  },
+  "instances": [
+    {
+      "id": "V1",
+      "class": "supply",
+      "profile": "supply-bench",
+      "value": 10,
+      "at": [
+        50.8,
+        304.8
+      ],
+      "rotation": 90,
+      "label": "10 V"
+    },
+    {
+      "id": "A1",
+      "class": "ammeter",
+      "profile": "ammeter-bench",
+      "at": [
+        304.8,
+        177.8
+      ],
+      "label": "Ammeter"
+    },
+    {
+      "id": "CP1",
+      "class": "current-clamp",
+      "profile": "clamp-handheld",
+      "at": [
+        558.8,
+        177.8
+      ],
+      "label": "Clamp",
+      "around": "R1.a"
+    },
+    {
+      "id": "R1",
+      "class": "resistor",
+      "profile": "resistor-power",
+      "value": 100,
+      "at": [
+        711.2,
+        304.8
+      ],
+      "rotation": 90,
+      "label": "100 R"
+    }
+  ],
+  "nets": [
+    {
+      "id": "vin",
+      "terminals": [
+        "V1.p",
+        "A1.hi"
+      ]
+    },
+    {
+      "id": "sense",
+      "terminals": [
+        "A1.lo",
+        "CP1.jaw",
+        "R1.a"
+      ]
+    },
+    {
+      "id": "gnd",
+      "terminals": [
+        "R1.b",
+        "V1.n"
+      ],
+      "is_reference": true
+    }
+  ],
+  "effects": {
+    "A1": [
+      "burden"
+    ]
+  },
+  "stamp": {
+    "v": 1,
+    "source": "sha256:fe79d58c6d35fec5cb9bd636bbcc6c153771223ae8ed35d94da360e293b2ca40",
+    "libraries": {
+      "insight-baseline": "1.21.1"
+    },
+    "derived": {
+      "targets": [
+        {
+          "id": "V1",
+          "kind": "part"
+        },
+        {
+          "id": "A1",
+          "kind": "part"
+        },
+        {
+          "id": "CP1",
+          "kind": "part"
+        },
+        {
+          "id": "R1",
+          "kind": "part"
+        },
+        {
+          "id": "vin",
+          "kind": "net"
+        },
+        {
+          "id": "sense",
+          "kind": "net"
+        },
+        {
+          "id": "gnd",
+          "kind": "net"
+        }
+      ],
+      "sources": [
+        {
+          "id": "V1",
+          "label": "V1 · 10 V",
+          "legend": "Output voltage",
+          "unit": "V",
+          "authored": 10,
+          "min": 0,
+          "max": 24,
+          "step": 1.2
+        },
+        {
+          "id": "A1",
+          "label": "A1 · Ammeter",
+          "legend": "Shunt resistance",
+          "unit": "Ω",
+          "authored": 0.1,
+          "min": 0.01,
+          "max": 10,
+          "step": 0.4995
+        }
+      ],
+      "probes": [
+        {
+          "id": "CP1",
+          "label": "CP1",
+          "authored": "R1.a",
+          "destinations": [
+            {
+              "id": "V1.p",
+              "label": "V1",
+              "kind": "branch"
+            },
+            {
+              "id": "A1.hi",
+              "label": "A1",
+              "kind": "branch"
+            },
+            {
+              "id": "R1.a",
+              "label": "R1",
+              "kind": "branch"
+            }
+          ]
+        }
+      ],
+      "leads": [],
+      "demands": [
+        {
+          "id": "sense",
+          "label": "sense",
+          "net": "sense",
+          "min": 0,
+          "max": 10,
+          "step": 0.5
+        }
+      ],
+      "locked": {
+        "values": [],
+        "profiles": []
+      },
+      "reveals": [
+        {
+          "id": "V1",
+          "offers": [
+            {
+              "bind": "output_resistance",
+              "available": true
+            },
+            {
+              "bind": "output_drift",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "A1",
+          "offers": [
+            {
+              "bind": "burden_voltage",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "R1",
+          "offers": [
+            {
+              "bind": "overpower",
+              "available": true
+            },
+            {
+              "bind": "thermal_settling",
+              "available": true
+            }
+          ]
+        }
+      ],
+      "opens": {
+        "iv": [
+          "R1"
+        ]
+      },
+      "instances": [
+        "V1",
+        "A1",
+        "CP1",
+        "R1"
+      ]
+    },
+    "diagnostics": []
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "class": "supply",
+  "label": {
+    "en": "Bench supply",
+    "fr": "Alimentation de laboratoire"
+  },
+  "designator": "V",
+  "category": "sources",
+  "instrument": true,
+  "non_ideal_requires": [
+    "r_out"
+  ],
+  "terminals": [
+    {
+      "id": "p",
+      "label": {
+        "en": "positive",
+        "fr": "positive"
+      },
+      "role": "positive",
+      "signal": "power"
+    },
+    {
+      "id": "n",
+      "label": {
+        "en": "negative",
+        "fr": "négative"
+      },
+      "role": "negative",
+      "signal": "reference"
+    }
+  ],
+  "variants": {
+    "linear": {
+      "symbol": "symbols/iec/supply.svg",
+      "label": {
+        "en": "Linear bench supply",
+        "fr": "Alimentation linéaire de laboratoire"
+      }
+    }
+  },
+  "fast_model": {
+    "equation": "source",
+    "value_parameter": "v_oc",
+    "requires": [
+      "v_oc"
+    ],
+    "optional": [
+      "r_out",
+      "alpha",
+      "i_limit_a"
+    ],
+    "outputs": [
+      "v",
+      "i",
+      "p",
+      "v_oc",
+      "r_out"
+    ]
+  },
+  "ideality_axes": {
+    "output_impedance": {
+      "requires": [
+        "r_out"
+      ],
+      "default": false,
+      "label": {
+        "en": "Output impedance",
+        "fr": "Impédance de sortie"
+      }
+    },
+    "tempco": {
+      "requires": [
+        "alpha"
+      ],
+      "default": false,
+      "label": {
+        "en": "Output drift with temperature",
+        "fr": "Dérive de la sortie avec la température"
+      }
+    }
+  },
+  "capabilities": {
+    "adjust": {
+      "parameter": "v_oc",
+      "legend": {
+        "en": "Output voltage",
+        "fr": "Tension de sortie"
+      },
+      "from": 0,
+      "to": {
+        "limit": "v_v",
+        "of": "recommended"
+      },
+      "stops": 20
+    },
+    "reveals": [
+      "output_resistance",
+      "output_drift"
+    ],
+    "panes": [
+      "operating",
+      "ideality"
+    ],
+    "interactions": [
+      "probe",
+      "substitute"
+    ]
+  }
+}

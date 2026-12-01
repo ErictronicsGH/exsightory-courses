@@ -1,0 +1,184 @@
+# The format fixture, written in two languages (L4): English, the base, and
+# French beside it. Every section has an fr.md beside its en.md, every
+# transcript a transcript.fr.md, the tutor a bio.fr.md, the glossary a French
+# definition for each entry and the bank a questions.fr.yaml. Every id is the
+# hash of the English block, so the French files mirror the English ones block
+# for block.
+#
+# Otherwise it is test-course, unchanged: an invented course that gives the
+# compiler and the app one of everything — every block type, every canvas kind,
+# local and shared assets, and a model that arrives as an STL and leaves as a
+# GLB. Nothing here is real teaching material.
+id: bench-psu-fr
+# The details page draws the marked words in the wordmark's inks (M64); every
+# other reader gets the words alone. Each language marks its own words.
+title:
+  en: "Designing a [Bench]{color=amber} [Power Supply]{color=teal}"
+  fr: "Concevoir une [alimentation]{color=teal} [de laboratoire]{color=amber}"
+subtitle:
+  en: An invented course used to exercise the INSIGHT player
+  fr: Un cours inventé pour mettre à l'épreuve le lecteur INSIGHT
+version: 1.0.0
+languages: [en, fr]
+
+tutor:
+  name: Dr Ada Fenwick
+  photo: tutor/photo.png
+  bio:
+    en: tutor/bio.en.md
+    fr: tutor/bio.fr.md
+  # The details page's few lines (M64): written for it, at most 200 characters
+  # in each language.
+  shortBio:
+    en: >-
+      Ada has designed bench supplies for twenty years and runs the Institute's
+      first-year electronics lab. An invented author, for an invented course.
+    fr: >-
+      Ada conçoit des alimentations de laboratoire depuis vingt ans et dirige le
+      laboratoire d'électronique de première année de l'Institut. Une autrice
+      inventée, pour un cours inventé.
+  # How to reach the author, on the course outro (M52b, crossing 805): drawn as
+  # text, never a link. The platform's address and no other (no off-platform
+  # contact, owner 2026-09-30): the course's own page, where its messages are.
+  contact: exsightory.com/courses/bench-psu-fr
+  # The author's own page (crossing 1005): what the author writes about
+  # themself, each field to its limit's width. The platform adds the rest.
+  # One language for all, by the format: a title and a place are not translated.
+  role: Senior Lecturer in Electronics
+  institution: The Fenwick Institute
+  qualifications: ["PhD, Power Electronics", "MEng, Electrical Engineering"]
+  teachingSince: 2006
+  specialties: [Power supplies, Lab practice, Measurement]
+  languages: [en, fr]
+
+# The picture behind the details page's title (M64): 2400 × 500, one per theme,
+# cut from the owner's two lab photographs at exactly the window his course
+# details pictures show them through. The authors' sample (`standards/course-banner.md`).
+banner:
+  dark: shared-assets/banner-dark.webp
+  light: shared-assets/banner-light.webp
+
+# The course's picture, for the library card and a listing (M42ae). Drawn, not
+# photographed — a fixture carries nothing real. Relative to this folder.
+cover: shared-assets/cover.png
+
+footer: The Fenwick Institute for Applied Electronics
+
+# What the author says on the course outro, after the last beat (M52b, crossing
+# 805): a few lines for the room, at most 200 characters in each language,
+# beside the contact.
+outro:
+  closing:
+    en: >-
+      Thank you for building this supply with me. Keep it on your bench, and
+      measure before you trust it.
+    fr: >-
+      Merci d'avoir construit cette alimentation avec moi. Gardez-la sur votre
+      paillasse, et mesurez avant de lui faire confiance.
+
+# Who the course is for, in a sentence (M63c): the frame the Authoring
+# Compiler reads every suggestion against.
+audience:
+  en: First-year electronics students who know Ohm's law and have never designed a supply.
+  fr: Des étudiants de première année en électronique qui connaissent la loi d'Ohm et n'ont jamais conçu d'alimentation.
+
+# How the course is meant to be delivered (M65a): from two screens, or from the
+# presenter's own one. Not a board, where the Flow in 010-transformer could not
+# be read live; the audit would list it.
+delivery: [multi-screen, single-screen]
+
+# How the course certifies (M57b): a pass on the weighted score earns the graded
+# certificate, and taking part without passing earns the participation one. One
+# of every selection: sections, attendance, a role, a practice, a block by its
+# section and stable id, and the predictions, which weigh nothing unless named.
+# The ids are the English blocks', so they are test-course's.
+certification:
+  kind: graded-or-participation
+  participation:
+    sections: [01-raw-dc-transformer, 03-build-wrap-up]
+    attendance: { atLeast: 4, of: 5 }
+    answered:
+      - role: checkpoint
+        atLeast: 2
+      - block: 03-build-wrap-up/b-29d8bac0 # the exit survey
+  graded:
+    threshold: 0.6
+    components:
+      - role: accuracy
+        weight: 0.6
+      - practice: computational-thinking
+        weight: 0.2
+      - block: 03-build-bench-test/b-d2f7cf52 # where to measure
+        weight: 0.1
+      - role: prediction
+        weight: 0.1
+
+# What the course teaches, declared once (M63c). A subsection names the
+# concepts it serves in its frontmatter; its blocks inherit them unless one
+# narrows its own. 030-smoothing does both: it serves two, its opening paragraph
+# narrows to one and its figure to the other, and the analogy between inherits.
+concepts:
+  - id: step-down
+    label:
+      en: Stepping the mains down
+      fr: Abaisser la tension du secteur
+  - id: rectification
+    label:
+      en: Rectification
+      fr: Redressement
+    prerequisites: [step-down]
+  - id: ripple
+    label:
+      en: Ripple
+      fr: Ondulation
+    prerequisites: [rectification]
+  - id: reservoir-capacitor
+    label:
+      en: Sizing a reservoir capacitor
+      fr: Dimensionner un condensateur réservoir
+    prerequisites: [ripple]
+  - id: linear-regulation
+    label:
+      en: Linear regulation
+      fr: Régulation linéaire
+    prerequisites: [ripple]
+  - id: current-limiting
+    label:
+      en: Current limiting
+      fr: Limitation de courant
+    prerequisites: [linear-regulation]
+
+# Chapters, not days. This course could be an afternoon or a term; the player
+# must not care, and the calendar belongs to the Offering (§12.2).
+chapters:
+  - id: 01-raw-dc
+    title:
+      en: 'Part 1: From the wall to raw DC'
+      fr: 'Partie 1 : de la prise murale au continu brut'
+    summary:
+      en: Understand the mains input and how to obtain a stable DC source.
+      fr: Comprendre l'entrée secteur et obtenir une source continue stable.
+    order: 1
+    scheduledMinutes: 80
+    ads: []
+  - id: 02-regulation
+    title:
+      en: 'Part 2: Regulation and protection'
+      fr: 'Partie 2 : régulation et protection'
+    summary:
+      en: Design the regulation stage and add essential protection features.
+      fr: Concevoir l'étage de régulation et ajouter les protections essentielles.
+    order: 2
+    scheduledMinutes: 60
+    ads: []
+  - id: 03-build
+    title:
+      en: 'Part 3: Building and testing the unit'
+      fr: "Partie 3 : construire et tester l'appareil"
+    summary:
+      en: Assemble, test, and evaluate the complete bench power supply.
+      fr: Assembler, tester et évaluer l'alimentation de laboratoire complète.
+    order: 3
+    # 90 for the build, and 40 more for the exam that closes it (M17c).
+    scheduledMinutes: 130
+    ads: []

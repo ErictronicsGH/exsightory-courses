@@ -1,0 +1,108 @@
+{
+  "class": "thermistor",
+  "label": {
+    "en": "Thermistor",
+    "fr": "Thermistance"
+  },
+  "designator": "RT",
+  "category": "sensors",
+  "terminals": [
+    {
+      "id": "a",
+      "label": {
+        "en": "terminal A",
+        "fr": "borne A"
+      },
+      "role": "terminal",
+      "signal": "bidirectional"
+    },
+    {
+      "id": "b",
+      "label": {
+        "en": "terminal B",
+        "fr": "borne B"
+      },
+      "role": "terminal",
+      "signal": "bidirectional"
+    }
+  ],
+  "variants": {
+    "ntc": {
+      "symbol": "symbols/iec/thermistor.svg",
+      "label": {
+        "en": "NTC",
+        "fr": "CTN"
+      },
+      "alternates": {
+        "ansi": "symbols/ansi/thermistor.svg"
+      }
+    }
+  },
+  "fast_model": {
+    "equation": "expression",
+    "expression": "v / (r0 * exp(beta * (1 / (t_j + 273.15) - 1 / 298.15)))",
+    "value_parameter": "r0",
+    "requires": [
+      "r0",
+      "beta"
+    ],
+    "optional": [
+      "r_th_ja_c_per_w"
+    ],
+    "outputs": [
+      "v",
+      "i",
+      "r",
+      "p"
+    ]
+  },
+  "ideality_axes": {
+    "self_heating": {
+      "requires": [
+        "r_th_ja_c_per_w"
+      ],
+      "default": false,
+      "label": {
+        "en": "Self-heating error",
+        "fr": "Erreur d’auto-échauffement"
+      }
+    },
+    "tolerance": {
+      "requires": [
+        "r0_min",
+        "r0_max"
+      ],
+      "default": false,
+      "label": {
+        "en": "Tolerance spread",
+        "fr": "Dispersion dans la tolérance"
+      }
+    }
+  },
+  "capabilities": {
+    "adjust": {
+      "parameter": "r0",
+      "legend": {
+        "en": "Resistance at 25 °C",
+        "fr": "Résistance à 25 °C"
+      },
+      "from": 10,
+      "to": {
+        "parameter": "r0_dial_max"
+      },
+      "series": "E12"
+    },
+    "reveals": [
+      "self_heating_error"
+    ],
+    "panes": [
+      "operating",
+      "ideality"
+    ],
+    "interactions": [
+      "probe",
+      "substitute",
+      "replace"
+    ]
+  }
+}

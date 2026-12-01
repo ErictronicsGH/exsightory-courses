@@ -1,0 +1,176 @@
+{
+  "profile": "resistor-power",
+  "class": "resistor",
+  "variant": "fixed",
+  "display_name": {
+    "en": "Resistor (typical 5 W, heatsunk)",
+    "fr": "Résistance (typique, 5 W, sur dissipateur)"
+  },
+  "provenance": {
+    "typical": true
+  },
+  "parameters": {
+    "r": {
+      "value": 2,
+      "unit": "Ω",
+      "conditions": {
+        "t_a_c": 25
+      },
+      "source": {
+        "note": "Nominal value; the circuit overrides it per instance."
+      },
+      "confidence": "typical"
+    },
+    "r_min": {
+      "value": 1.9,
+      "unit": "Ω",
+      "conditions": {
+        "t_a_c": 25
+      },
+      "source": {
+        "note": "±5 %, the commonest tolerance for a wirewound power part."
+      },
+      "confidence": "typical"
+    },
+    "r_max": {
+      "value": 2.1,
+      "unit": "Ω",
+      "conditions": {
+        "t_a_c": 25
+      },
+      "source": {
+        "note": "±5 %, the commonest tolerance for a wirewound power part."
+      },
+      "confidence": "typical"
+    },
+    "r_dial_max": {
+      "value": 100000,
+      "unit": "Ω",
+      "conditions": {
+        "t_a_c": 25
+      },
+      "source": {
+        "note": "The top of the dial: 100 kΩ, the top of the range power resistors of this kind are commonly made in. A specification of the range, not a rating."
+      },
+      "confidence": "typical"
+    },
+    "alpha": {
+      "value": 3e-05,
+      "unit": "1/°C",
+      "conditions": {
+        "t_a_c": 25
+      },
+      "source": {
+        "note": "30 ppm/°C, representative of wirewound."
+      },
+      "confidence": "typical"
+    }
+  },
+  "limits": {
+    "absolute_max": {
+      "p_w": 5,
+      "v_v": 250,
+      "t_j_c": 155
+    },
+    "recommended": {
+      "p_w": 3,
+      "v_v": 200
+    }
+  },
+  "physical": {
+    "thermal": {
+      "r_th_ja_c_per_w": {
+        "value": 2.5,
+        "unit": "°C/W",
+        "conditions": {
+          "mount": "TO-220 case on a small heatsink, still air"
+        },
+        "source": {
+          "note": "Case-to-sink plus sink-to-air for a clip-on extrusion. The heatsink, not the rating, is what makes this part run cool — which is the whole point of the part being here."
+        },
+        "confidence": "typical"
+      },
+      "c_th_j_per_c": 4
+    }
+  },
+  "damage": {
+    "trigger": {
+      "quantity": "p_ratio",
+      "threshold": 1,
+      "hold_s": 10
+    },
+    "mode": "open",
+    "confidence": "typical",
+    "note": {
+      "en": "A wirewound part opens when the element fuses, and the larger thermal mass is why it takes longer to get there.",
+      "fr": "Une résistance bobinée s’ouvre quand l’élément fond, et sa masse thermique plus grande explique qu’il lui faille plus longtemps pour y arriver."
+    }
+  },
+  "demonstration": {
+    "reveals": [
+      {
+        "bind": "overpower",
+        "label": {
+          "en": "Power dissipation against rating",
+          "fr": "Puissance dissipée par rapport à la valeur nominale"
+        },
+        "quantity": "p",
+        "visual": {
+          "treatment": "heat"
+        },
+        "teaching_point": {
+          "en": "This part and an 0805 can sit at the same fraction of their ratings and be sixty degrees apart. A rating is a thermal statement about a package, not an electrical one about a resistor.",
+          "fr": "Ce composant et une 0805 peuvent être à la même fraction de leur valeur nominale et avoir soixante degrés d’écart. Une valeur nominale est un énoncé thermique sur un boîtier, pas un énoncé électrique sur une résistance."
+        }
+      },
+      {
+        "bind": "thermal_settling",
+        "label": {
+          "en": "The climb to failure, slowed",
+          "fr": "La montée vers la défaillance, ralentie"
+        },
+        "quantity": "t_j",
+        "transform": {
+          "type": "time",
+          "factor": 10,
+          "badge": { "en": "×10 slower", "fr": "×10 plus lent" }
+        },
+        "visual": {
+          "treatment": "none"
+        },
+        "context": {
+          "typical_display": "one second of the part’s own time per ten on the transport",
+          "comparison": "the hold time this profile declares before it fails",
+          "note": {
+            "en": "The thermal mass is unchanged. Only the clock the room reads it against is stretched.",
+            "fr": "La masse thermique est inchangée. Seule l’horloge à laquelle la salle la rapporte est étirée."
+          }
+        },
+        "teaching_point": {
+          "en": "A part that fails three seconds after the rating is crossed fails while somebody is still saying the sentence. Stretched, the room watches the temperature climb and can say where it stops before it does not.",
+          "fr": "Un composant qui lâche trois secondes après le dépassement de sa valeur nominale lâche pendant qu’on est encore en train de finir sa phrase. Au ralenti, la salle voit la température monter et peut dire où elle devrait s’arrêter avant de constater qu’elle ne s’arrête pas."
+        }
+      }
+    ],
+    "panes": [
+      "operating",
+      "ideality"
+    ],
+    "interactions": [
+      "probe",
+      "substitute",
+      "replace"
+    ],
+    "availability": {
+      "en": "5 W wirewound in TO-220 is a stock item; the heatsink is the part people forget to order.",
+      "fr": "Une bobinée de 5 W en TO-220 est un article courant ; le dissipateur est la pièce qu’on oublie de commander."
+    }
+  },
+  "pcb": {
+    "package": {
+      "code": "TO-220",
+      "mount": "through_hole",
+      "hand_solderable": true
+    }
+  }
+}

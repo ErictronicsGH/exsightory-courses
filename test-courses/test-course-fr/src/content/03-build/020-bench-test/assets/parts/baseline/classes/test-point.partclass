@@ -1,0 +1,42 @@
+{
+  "class": "test-point",
+  "label": {
+    "en": "Test point",
+    "fr": "Point de test"
+  },
+  "designator": "TP",
+  "category": "connections",
+  "annotation": true,
+  "terminals": [
+    {
+      "id": "pad",
+      "label": {
+        "en": "pad",
+        "fr": "pastille"
+      },
+      "role": "terminal",
+      "signal": "bidirectional"
+    }
+  ],
+  "variants": {
+    "post": {
+      "symbol": "symbols/iec/test-point.svg",
+      "label": {
+        "en": "Board test point",
+        "fr": "Point de test sur carte"
+      }
+    }
+  },
+  "fast_model": {
+    "equation": "open",
+    "requires": [],
+    "optional": [],
+    "outputs": []
+  },
+  "ideality_axes": {},
+  "capabilities": {
+    "reveals": [],
+    "panes": [],
+    "interactions": []
+  }
+}

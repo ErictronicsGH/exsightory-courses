@@ -1,0 +1,231 @@
+{
+  "id": "leakage",
+  "title": "A diode that is switched off, and still conducting",
+  "seed": 20261010,
+  "requires": {
+    "insight-baseline": "1.21.1"
+  },
+  "environment": {
+    "t_ambient_c": 25
+  },
+  "instances": [
+    {
+      "id": "V1",
+      "class": "supply",
+      "profile": "supply-bench",
+      "value": 10,
+      "at": [
+        254,
+        317.5
+      ],
+      "rotation": 90,
+      "label": "10 V"
+    },
+    {
+      "id": "R1",
+      "class": "resistor",
+      "profile": "resistor-typical",
+      "value": 1000000,
+      "at": [
+        533.4,
+        203.2
+      ],
+      "rotation": 90,
+      "label": "R1"
+    },
+    {
+      "id": "R2",
+      "class": "resistor",
+      "profile": "resistor-typical",
+      "value": 1000000,
+      "at": [
+        533.4,
+        431.8
+      ],
+      "rotation": 90,
+      "label": "R2"
+    },
+    {
+      "id": "D1",
+      "class": "diode",
+      "profile": "diode-typical",
+      "variant": "signal",
+      "at": [
+        787.4,
+        431.8
+      ],
+      "rotation": 90,
+      "label": "D1"
+    }
+  ],
+  "nets": [
+    {
+      "id": "vin",
+      "terminals": [
+        "V1.p",
+        "R1.a"
+      ]
+    },
+    {
+      "id": "mid",
+      "terminals": [
+        "R1.b",
+        "R2.a",
+        "D1.k"
+      ]
+    },
+    {
+      "id": "gnd",
+      "terminals": [
+        "R2.b",
+        "D1.a",
+        "V1.n"
+      ],
+      "is_reference": true
+    }
+  ],
+  "effects": {},
+  "stamp": {
+    "v": 1,
+    "source": "sha256:826fe6cc9909b6f991c67f0131485b7780f447bab7de3e6e92117e51a7ad069b",
+    "libraries": {
+      "insight-baseline": "1.21.1"
+    },
+    "derived": {
+      "targets": [
+        {
+          "id": "V1",
+          "kind": "part"
+        },
+        {
+          "id": "R1",
+          "kind": "part"
+        },
+        {
+          "id": "R2",
+          "kind": "part"
+        },
+        {
+          "id": "D1",
+          "kind": "part"
+        },
+        {
+          "id": "vin",
+          "kind": "net"
+        },
+        {
+          "id": "mid",
+          "kind": "net"
+        },
+        {
+          "id": "gnd",
+          "kind": "net"
+        }
+      ],
+      "sources": [
+        {
+          "id": "V1",
+          "label": "V1 · 10 V",
+          "legend": "Output voltage",
+          "unit": "V",
+          "authored": 10,
+          "min": 0,
+          "max": 24,
+          "step": 1.2
+        }
+      ],
+      "probes": [],
+      "leads": [],
+      "demands": [
+        {
+          "id": "mid",
+          "label": "mid",
+          "net": "mid",
+          "min": 0,
+          "max": 10,
+          "step": 0.5
+        }
+      ],
+      "locked": {
+        "values": [],
+        "profiles": []
+      },
+      "reveals": [
+        {
+          "id": "V1",
+          "offers": [
+            {
+              "bind": "output_resistance",
+              "available": true
+            },
+            {
+              "bind": "output_drift",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "R1",
+          "offers": [
+            {
+              "bind": "overpower",
+              "available": true
+            },
+            {
+              "bind": "tempco_drift",
+              "available": true
+            },
+            {
+              "bind": "thermal_settling",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "R2",
+          "offers": [
+            {
+              "bind": "overpower",
+              "available": true
+            },
+            {
+              "bind": "tempco_drift",
+              "available": true
+            },
+            {
+              "bind": "thermal_settling",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "D1",
+          "offers": [
+            {
+              "bind": "reverse_leakage",
+              "available": true
+            },
+            {
+              "bind": "vf_temp_drift",
+              "available": true
+            }
+          ]
+        }
+      ],
+      "opens": {
+        "iv": [
+          "R1",
+          "R2",
+          "D1"
+        ]
+      },
+      "instances": [
+        "V1",
+        "R1",
+        "R2",
+        "D1"
+      ]
+    },
+    "diagnostics": []
+  }
+}

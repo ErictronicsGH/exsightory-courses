@@ -1,0 +1,297 @@
+{
+  "id": "divider-differential",
+  "title": "Where the clip goes decides what you measured",
+  "seed": 20261010,
+  "requires": {
+    "insight-baseline": "1.21.1"
+  },
+  "environment": {
+    "t_ambient_c": 25
+  },
+  "instances": [
+    {
+      "id": "V1",
+      "class": "supply",
+      "profile": "supply-bench",
+      "value": 10,
+      "at": [
+        50.8,
+        304.8
+      ],
+      "rotation": 90,
+      "label": "10 V"
+    },
+    {
+      "id": "R1",
+      "class": "resistor",
+      "profile": "resistor-typical",
+      "value": 1000000,
+      "at": [
+        254,
+        190.5
+      ],
+      "rotation": 90,
+      "label": "1 M"
+    },
+    {
+      "id": "R2",
+      "class": "resistor",
+      "profile": "resistor-typical",
+      "value": 1000000,
+      "at": [
+        254,
+        381
+      ],
+      "rotation": 90,
+      "label": "1 M"
+    },
+    {
+      "id": "M1",
+      "class": "dmm",
+      "profile": "dmm-budget",
+      "at": [
+        812.8,
+        546.1
+      ],
+      "label": "DMM"
+    },
+    {
+      "id": "VP1",
+      "class": "probe",
+      "profile": "probe-x1",
+      "at": [
+        431.8,
+        215.9
+      ],
+      "label": "Probe",
+      "differential": true
+    },
+    {
+      "id": "TP1",
+      "class": "test-point",
+      "profile": "test-point-post",
+      "at": [
+        635,
+        12.7
+      ],
+      "rotation": 270,
+      "label": "IN"
+    }
+  ],
+  "nets": [
+    {
+      "id": "vin",
+      "terminals": [
+        "R1.a",
+        "V1.p",
+        "VP1.tip",
+        "TP1.pad"
+      ]
+    },
+    {
+      "id": "mid",
+      "terminals": [
+        "R1.b",
+        "R2.a",
+        "VP1.ref",
+        "M1.lo"
+      ]
+    },
+    {
+      "id": "sense",
+      "terminals": [
+        "VP1.lead",
+        "M1.hi"
+      ]
+    },
+    {
+      "id": "gnd",
+      "terminals": [
+        "R2.b",
+        "V1.n"
+      ],
+      "is_reference": true
+    }
+  ],
+  "effects": {},
+  "stamp": {
+    "v": 1,
+    "source": "sha256:8d41faee3682312b06291c08b7688ce1b82860a03649b317944a03f3551ffa21",
+    "libraries": {
+      "insight-baseline": "1.21.1"
+    },
+    "derived": {
+      "targets": [
+        {
+          "id": "V1",
+          "kind": "part"
+        },
+        {
+          "id": "R1",
+          "kind": "part"
+        },
+        {
+          "id": "R2",
+          "kind": "part"
+        },
+        {
+          "id": "M1",
+          "kind": "part"
+        },
+        {
+          "id": "VP1",
+          "kind": "part"
+        },
+        {
+          "id": "TP1",
+          "kind": "part"
+        },
+        {
+          "id": "vin",
+          "kind": "net"
+        },
+        {
+          "id": "mid",
+          "kind": "net"
+        },
+        {
+          "id": "sense",
+          "kind": "net"
+        },
+        {
+          "id": "gnd",
+          "kind": "net"
+        }
+      ],
+      "sources": [
+        {
+          "id": "V1",
+          "label": "V1 · 10 V",
+          "legend": "Output voltage",
+          "unit": "V",
+          "authored": 10,
+          "min": 0,
+          "max": 24,
+          "step": 1.2
+        }
+      ],
+      "probes": [
+        {
+          "id": "VP1",
+          "label": "VP1",
+          "authored": "TP1",
+          "destinations": [
+            {
+              "id": "TP1",
+              "label": "TP1",
+              "name": "IN",
+              "kind": "point"
+            },
+            {
+              "id": "mid",
+              "label": "mid",
+              "kind": "net"
+            },
+            {
+              "id": "gnd",
+              "label": "gnd",
+              "kind": "net"
+            }
+          ]
+        }
+      ],
+      "leads": [],
+      "demands": [
+        {
+          "id": "mid",
+          "label": "mid",
+          "net": "mid",
+          "min": 0,
+          "max": 10,
+          "step": 0.5
+        }
+      ],
+      "locked": {
+        "values": [],
+        "profiles": []
+      },
+      "reveals": [
+        {
+          "id": "V1",
+          "offers": [
+            {
+              "bind": "output_resistance",
+              "available": true
+            },
+            {
+              "bind": "output_drift",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "R1",
+          "offers": [
+            {
+              "bind": "overpower",
+              "available": true
+            },
+            {
+              "bind": "tempco_drift",
+              "available": true
+            },
+            {
+              "bind": "thermal_settling",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "R2",
+          "offers": [
+            {
+              "bind": "overpower",
+              "available": true
+            },
+            {
+              "bind": "tempco_drift",
+              "available": true
+            },
+            {
+              "bind": "thermal_settling",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "M1",
+          "offers": [
+            {
+              "bind": "input_loading",
+              "available": true
+            },
+            {
+              "bind": "resolution_versus_accuracy",
+              "available": true
+            }
+          ]
+        }
+      ],
+      "opens": {
+        "iv": [
+          "R1",
+          "R2"
+        ]
+      },
+      "instances": [
+        "V1",
+        "R1",
+        "R2",
+        "M1",
+        "VP1",
+        "TP1"
+      ]
+    },
+    "diagnostics": []
+  }
+}

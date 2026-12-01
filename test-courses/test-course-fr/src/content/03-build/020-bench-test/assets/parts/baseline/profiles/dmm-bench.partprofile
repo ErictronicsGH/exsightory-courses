@@ -1,0 +1,111 @@
+{
+  "profile": "dmm-bench",
+  "class": "dmm",
+  "variant": "bench",
+  "display_name": {
+    "en": "Bench DMM (6½ digit)",
+    "fr": "Multimètre de laboratoire (6½ chiffres)"
+  },
+  "provenance": {
+    "typical": true
+  },
+  "parameters": {
+    "r_in_v_mode": {
+      "value": 10000000000,
+      "unit": "Ω",
+      "conditions": {
+        "range": "≤ 10 V DC"
+      },
+      "source": {
+        "note": "10 GΩ on the low ranges, representative of a bench instrument."
+      },
+      "confidence": "typical"
+    },
+    "r_burden_i_mode": {
+      "value": 0.1,
+      "unit": "Ω",
+      "conditions": {
+        "range": "100 mA"
+      },
+      "source": {
+        "note": "A low-value shunt, representative of a bench instrument."
+      },
+      "confidence": "typical"
+    },
+    "digits": {
+      "value": 6.5,
+      "dimensionless": true,
+      "source": {
+        "note": "A 1999999-count display."
+      },
+      "confidence": "typical"
+    },
+    "accuracy_v_pct": {
+      "value": 0.0035,
+      "dimensionless": true,
+      "conditions": {
+        "function": "DC V",
+        "t_a": "23 °C ± 5 °C"
+      },
+      "source": {
+        "note": "± 0.0035 % of reading on the 10 V range, the one-year figure 6½-digit bench meters state; a typical value for the class."
+      },
+      "confidence": "typical"
+    },
+    "accuracy_v_counts": {
+      "value": 5,
+      "dimensionless": true,
+      "conditions": {
+        "function": "DC V",
+        "t_a": "23 °C ± 5 °C"
+      },
+      "source": {
+        "note": "+ 5 counts: the datasheets’ ± 0.0005 % of range, which on the 10 V range is 50 µV, five of its 10 µV counts; the one-year figure."
+      },
+      "confidence": "typical"
+    }
+  },
+  "limits": {
+    "absolute_max": {
+      "v_v": 1000,
+      "i_a": 3
+    },
+    "recommended": {
+      "v_v": 750,
+      "i_a": 1
+    }
+  },
+  "demonstration": {
+    "reveals": [
+      {
+        "bind": "input_loading",
+        "label": {
+          "en": "Input impedance loading",
+          "fr": "Charge due à l’impédance d’entrée"
+        },
+        "enables_axis": "input_loading",
+        "quantity": "v",
+        "visual": {
+          "treatment": "none"
+        },
+        "teaching_point": {
+          "en": "10 GΩ across the same 1 MΩ divider changes the reading by 0.01 %. Swap the meters and the error appears and vanishes while the circuit stays put.",
+          "fr": "10 GΩ en parallèle sur le même diviseur de 1 MΩ modifient la mesure de 0.01 %. Échangez les multimètres : l’erreur apparaît puis disparaît sans que le circuit bouge."
+        }
+      }
+    ],
+    "panes": [
+      "operating",
+      "measurement",
+      "ideality"
+    ],
+    "interactions": [
+      "probe",
+      "substitute"
+    ],
+    "availability": {
+      "en": "A bench instrument, and the difference is not the display. 10 GΩ on the low DC ranges means it stops loading what it measures — a thousand times lighter than the handheld — and that is the parameter worth paying for. Six and a half digits and ± 0.0035 % is what the rest of the money buys.",
+      "fr": "Un instrument de laboratoire, et la différence n’est pas l’afficheur. 10 GΩ sur les petits calibres de tension continue, c’est un appareil qui cesse de charger ce qu’il mesure — mille fois moins que le portatif — et c’est ce paramètre-là qui vaut d’être payé. Six chiffres et demi et ± 0.0035 %, c’est ce qu’achète le reste de l’argent."
+    }
+  }
+}

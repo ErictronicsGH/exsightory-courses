@@ -1,0 +1,135 @@
+{
+  "id": "power-transfer",
+  "title": "The most this supply could ever give",
+  "seed": 20261012,
+  "requires": {
+    "insight-baseline": "1.21.1"
+  },
+  "environment": {
+    "t_ambient_c": 25
+  },
+  "instances": [
+    {
+      "id": "V1",
+      "class": "supply",
+      "profile": "supply-bench",
+      "value": 10,
+      "at": [
+        254,
+        203.2
+      ],
+      "rotation": 90,
+      "label": "V1"
+    },
+    {
+      "id": "RL",
+      "class": "resistor",
+      "profile": "resistor-power-25",
+      "value": 5,
+      "at": [
+        533.4,
+        584.2
+      ],
+      "rotation": 90,
+      "label": "RL 5R"
+    }
+  ],
+  "nets": [
+    {
+      "id": "out",
+      "terminals": [
+        "V1.p",
+        "RL.a"
+      ]
+    },
+    {
+      "id": "gnd",
+      "terminals": [
+        "V1.n",
+        "RL.b"
+      ],
+      "is_reference": true
+    }
+  ],
+  "effects": {},
+  "stamp": {
+    "v": 1,
+    "source": "sha256:eb65b11ab99ede59bda23923b6cf3f82793c1bc8a97ecea020b6fa1de4d85fec",
+    "libraries": {
+      "insight-baseline": "1.21.1"
+    },
+    "derived": {
+      "targets": [
+        {
+          "id": "V1",
+          "kind": "part"
+        },
+        {
+          "id": "RL",
+          "kind": "part"
+        },
+        {
+          "id": "out",
+          "kind": "net"
+        },
+        {
+          "id": "gnd",
+          "kind": "net"
+        }
+      ],
+      "sources": [
+        {
+          "id": "V1",
+          "label": "V1",
+          "legend": "Output voltage",
+          "unit": "V",
+          "authored": 10,
+          "min": 0,
+          "max": 24,
+          "step": 1.2
+        }
+      ],
+      "probes": [],
+      "leads": [],
+      "demands": [],
+      "locked": {
+        "values": [],
+        "profiles": []
+      },
+      "reveals": [
+        {
+          "id": "V1",
+          "offers": [
+            {
+              "bind": "output_resistance",
+              "available": true
+            },
+            {
+              "bind": "output_drift",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "RL",
+          "offers": [
+            {
+              "bind": "overpower",
+              "available": true
+            }
+          ]
+        }
+      ],
+      "opens": {
+        "iv": [
+          "RL"
+        ]
+      },
+      "instances": [
+        "V1",
+        "RL"
+      ]
+    },
+    "diagnostics": []
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "class": "current-clamp",
+  "label": {
+    "en": "Current clamp",
+    "fr": "Pince ampèremétrique"
+  },
+  "designator": "CP",
+  "category": "measuring",
+  "instrument": true,
+  "measures": "current",
+  "attachment": "touch",
+  "non_ideal_requires": [
+    "accuracy_i_pct",
+    "i_floor_a"
+  ],
+  "terminals": [
+    {
+      "id": "jaw",
+      "label": {
+        "en": "jaw",
+        "fr": "mâchoire"
+      },
+      "role": "terminal",
+      "signal": "input"
+    }
+  ],
+  "variants": {
+    "handheld": {
+      "symbol": "symbols/iec/current-clamp.svg",
+      "label": {
+        "en": "Clamp-on",
+        "fr": "À pince"
+      }
+    }
+  },
+  "fast_model": {
+    "equation": "open",
+    "requires": [],
+    "optional": [],
+    "outputs": []
+  },
+  "ideality_axes": {},
+  "capabilities": {
+    "reveals": [],
+    "panes": [
+      "operating",
+      "measurement"
+    ],
+    "interactions": [
+      "substitute"
+    ]
+  }
+}

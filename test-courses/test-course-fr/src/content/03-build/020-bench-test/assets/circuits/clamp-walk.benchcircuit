@@ -1,0 +1,327 @@
+{
+  "id": "clamp-walk",
+  "title": "One jaw, three branches, three different currents",
+  "seed": 20261010,
+  "requires": {
+    "insight-baseline": "1.21.1"
+  },
+  "environment": {
+    "t_ambient_c": 25
+  },
+  "instances": [
+    {
+      "id": "V1",
+      "class": "supply",
+      "profile": "supply-bench",
+      "value": 10,
+      "at": [
+        50.8,
+        406.4
+      ],
+      "rotation": 90,
+      "label": "10 V"
+    },
+    {
+      "id": "RS",
+      "class": "resistor",
+      "profile": "resistor-power",
+      "value": 100,
+      "at": [
+        304.8,
+        177.8
+      ],
+      "rotation": 90,
+      "label": "100 R"
+    },
+    {
+      "id": "A1",
+      "class": "ammeter",
+      "profile": "ammeter-bench",
+      "at": [
+        304.8,
+        482.6
+      ],
+      "rotation": 90,
+      "label": "Ammeter"
+    },
+    {
+      "id": "R1",
+      "class": "resistor",
+      "profile": "resistor-power",
+      "value": 200,
+      "at": [
+        304.8,
+        711.2
+      ],
+      "rotation": 90,
+      "label": "200 R"
+    },
+    {
+      "id": "R2",
+      "class": "resistor",
+      "profile": "resistor-power",
+      "value": 600,
+      "at": [
+        787.4,
+        584.2
+      ],
+      "rotation": 90,
+      "label": "600 R"
+    },
+    {
+      "id": "CP1",
+      "class": "current-clamp",
+      "profile": "clamp-milliamp",
+      "at": [
+        508,
+        381
+      ],
+      "label": "Clamp",
+      "around": "R1.a"
+    }
+  ],
+  "nets": [
+    {
+      "id": "vin",
+      "terminals": [
+        "V1.p",
+        "RS.a"
+      ]
+    },
+    {
+      "id": "mid",
+      "terminals": [
+        "RS.b",
+        "A1.hi",
+        "R2.a"
+      ]
+    },
+    {
+      "id": "shunted",
+      "terminals": [
+        "A1.lo",
+        "R1.a",
+        "CP1.jaw"
+      ]
+    },
+    {
+      "id": "gnd",
+      "terminals": [
+        "R1.b",
+        "R2.b",
+        "V1.n"
+      ],
+      "is_reference": true
+    }
+  ],
+  "effects": {},
+  "stamp": {
+    "v": 1,
+    "source": "sha256:0566df7bce33ff3c8b45d14f6a7f4b9855f86bfd9614c0a820e538e273e01d2a",
+    "libraries": {
+      "insight-baseline": "1.21.1"
+    },
+    "derived": {
+      "targets": [
+        {
+          "id": "V1",
+          "kind": "part"
+        },
+        {
+          "id": "RS",
+          "kind": "part"
+        },
+        {
+          "id": "A1",
+          "kind": "part"
+        },
+        {
+          "id": "R1",
+          "kind": "part"
+        },
+        {
+          "id": "R2",
+          "kind": "part"
+        },
+        {
+          "id": "CP1",
+          "kind": "part"
+        },
+        {
+          "id": "vin",
+          "kind": "net"
+        },
+        {
+          "id": "mid",
+          "kind": "net"
+        },
+        {
+          "id": "shunted",
+          "kind": "net"
+        },
+        {
+          "id": "gnd",
+          "kind": "net"
+        }
+      ],
+      "sources": [
+        {
+          "id": "V1",
+          "label": "V1 · 10 V",
+          "legend": "Output voltage",
+          "unit": "V",
+          "authored": 10,
+          "min": 0,
+          "max": 24,
+          "step": 1.2
+        },
+        {
+          "id": "A1",
+          "label": "A1 · Ammeter",
+          "legend": "Shunt resistance",
+          "unit": "Ω",
+          "authored": 0.1,
+          "min": 0.01,
+          "max": 10,
+          "step": 0.4995
+        }
+      ],
+      "probes": [
+        {
+          "id": "CP1",
+          "label": "CP1",
+          "authored": "R1.a",
+          "destinations": [
+            {
+              "id": "V1.p",
+              "label": "V1",
+              "kind": "branch"
+            },
+            {
+              "id": "RS.a",
+              "label": "RS",
+              "kind": "branch"
+            },
+            {
+              "id": "A1.hi",
+              "label": "A1",
+              "kind": "branch"
+            },
+            {
+              "id": "R1.a",
+              "label": "R1",
+              "kind": "branch"
+            },
+            {
+              "id": "R2.a",
+              "label": "R2",
+              "kind": "branch"
+            }
+          ]
+        }
+      ],
+      "leads": [],
+      "demands": [
+        {
+          "id": "mid",
+          "label": "mid",
+          "net": "mid",
+          "min": 0,
+          "max": 10,
+          "step": 0.5
+        },
+        {
+          "id": "shunted",
+          "label": "shunted",
+          "net": "shunted",
+          "min": 0,
+          "max": 10,
+          "step": 0.5
+        }
+      ],
+      "locked": {
+        "values": [],
+        "profiles": []
+      },
+      "reveals": [
+        {
+          "id": "V1",
+          "offers": [
+            {
+              "bind": "output_resistance",
+              "available": true
+            },
+            {
+              "bind": "output_drift",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "RS",
+          "offers": [
+            {
+              "bind": "overpower",
+              "available": true
+            },
+            {
+              "bind": "thermal_settling",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "A1",
+          "offers": [
+            {
+              "bind": "burden_voltage",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "R1",
+          "offers": [
+            {
+              "bind": "overpower",
+              "available": true
+            },
+            {
+              "bind": "thermal_settling",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "R2",
+          "offers": [
+            {
+              "bind": "overpower",
+              "available": true
+            },
+            {
+              "bind": "thermal_settling",
+              "available": true
+            }
+          ]
+        }
+      ],
+      "opens": {
+        "iv": [
+          "RS",
+          "R1",
+          "R2"
+        ]
+      },
+      "instances": [
+        "V1",
+        "RS",
+        "A1",
+        "R1",
+        "R2",
+        "CP1"
+      ]
+    },
+    "diagnostics": []
+  }
+}

@@ -1,0 +1,52 @@
+# Every entry carries its definition in both languages, so each is the localized
+# shape: a bare string has no French. A title is one string for all languages
+# (glossaryYamlSchema), so the titled entries keep their English title; a
+# section's link names the term in its own words ([ondulation](glossary:ripple)).
+
+ripple:
+  definition:
+    en: The residual AC variation left on a DC supply after smoothing, measured peak-to-peak.
+    fr: La variation alternative résiduelle qui subsiste sur une alimentation continue après filtrage, mesurée crête à crête.
+
+dropout-voltage:
+  title: Dropout voltage
+  definition:
+    en: >-
+      The smallest input-to-output difference a linear regulator needs before it
+      stops regulating and its output simply follows the input down.
+    fr: >-
+      La plus petite différence entre l'entrée et la sortie dont un régulateur
+      linéaire a besoin ; en dessous, il cesse de réguler et sa sortie suit
+      simplement l'entrée vers le bas.
+
+headroom:
+  title: Headroom
+  definition:
+    en: >-
+      How much more input voltage a regulator has than it strictly needs. Too
+      little and the supply drops out under load; too much and the extra is spent
+      as heat.
+    fr: >-
+      La tension d'entrée dont dispose un régulateur au-delà du strict
+      nécessaire. Trop peu, et l'alimentation décroche en charge ; trop, et
+      l'excédent est dissipé en chaleur.
+
+quiescent-current:
+  definition:
+    en: >-
+      The current a regulator draws to run its own internal circuitry, whether or
+      not anything is connected to its output.
+    fr: >-
+      Le courant qu'un régulateur consomme pour faire fonctionner ses propres
+      circuits internes, que quelque chose soit branché sur sa sortie ou non.
+
+foldback:
+  title: Foldback limiting
+  definition:
+    en: >-
+      A protection scheme where the current limit falls as the fault worsens, so a
+      dead short draws less than a mild overload rather than more.
+    fr: >-
+      Un mode de protection dans lequel la limite de courant baisse à mesure que
+      le défaut s'aggrave, si bien qu'un court-circuit franc consomme moins
+      qu'une légère surcharge, et non plus.

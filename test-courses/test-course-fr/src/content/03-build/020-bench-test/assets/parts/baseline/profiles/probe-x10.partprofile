@@ -1,0 +1,79 @@
+{
+  "profile": "probe-x10",
+  "class": "probe",
+  "variant": "passive",
+  "display_name": {
+    "en": "×10 probe",
+    "fr": "Sonde ×10"
+  },
+  "provenance": {
+    "typical": true
+  },
+  "parameters": {
+    "r_series": {
+      "value": 90000000,
+      "unit": "Ω",
+      "conditions": {
+        "note": "DC, at the tip"
+      },
+      "source": {
+        "note": "Nine parts of series resistance to one part of instrument input, which is what makes a passive divider a ×10 — 9 MΩ for the 1 MΩ oscilloscope this convention was named for, and 90 MΩ for the 10 MΩ handheld it is being used with here."
+      },
+      "confidence": "typical"
+    },
+    "r_in_specified": {
+      "value": 10000000,
+      "unit": "Ω",
+      "conditions": {
+        "note": "the instrument this probe is built for"
+      },
+      "source": {
+        "note": "A passive probe divides against the instrument's own input impedance and cannot divide without one. Stating which input it was built for is what makes the ×10 on its body a checkable claim rather than a label."
+      },
+      "confidence": "typical"
+    },
+    "attenuation": {
+      "value": 10,
+      "dimensionless": true,
+      "source": {
+        "note": "What the nameplate says, and what the panel multiplies the instrument's reading by."
+      },
+      "confidence": "typical"
+    }
+  },
+  "limits": {
+    "absolute_max": {
+      "v_in_v": 300
+    },
+    "recommended": {
+      "v_in_v": 200
+    }
+  },
+  "damage": {
+    "trigger": {
+      "quantity": "v_in_ratio",
+      "threshold": 1,
+      "hold_s": 1
+    },
+    "mode": "open",
+    "confidence": "typical",
+    "note": {
+      "en": "The series arm is a resistor like any other, and past its rating it goes open — which on a probe reads as an instrument that has stopped seeing anything at all.",
+      "fr": "La branche série est une résistance comme une autre, et au-delà de sa valeur nominale elle s’ouvre — ce qui, sur une sonde, se traduit par un instrument qui ne voit plus rien du tout."
+    }
+  },
+  "demonstration": {
+    "reveals": [],
+    "panes": [
+      "operating"
+    ],
+    "interactions": [
+      "probe",
+      "substitute"
+    ],
+    "availability": {
+      "en": "Ninety megohms in the probe body, dividing against the meter's own ten. The meter honestly reads a tenth and the panel puts the ten back, so the number on the wall is the node's — and the divider underneath it is being loaded ten times more lightly than the bare meter loads it.",
+      "fr": "Quatre-vingt-dix mégohms dans le corps de la sonde, en diviseur avec les dix du multimètre. Le multimètre lit honnêtement un dixième et le panneau remet le facteur dix, si bien que le nombre affiché au mur est celui du nœud — et le diviseur en dessous est chargé dix fois moins que par le multimètre seul."
+    }
+  }
+}

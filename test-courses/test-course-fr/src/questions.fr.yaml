@@ -1,0 +1,60 @@
+# The bank in French (L3c-iii): the same ids and versions as questions.yaml, each
+# version's words in French. Only words are written here; every index, number and
+# unit is English's (a field left out stays English's). A quiz's questions are one
+# list, so each carries its `correct` as English has it.
+#
+# questions.fr.lock.json, beside this file, is written by the compiler.
+
+heatsink-rise:
+  versions:
+    1:
+      question: >-
+        Le transistor ballast dissipe 9 W à travers un dissipateur de 2,5 °C/W,
+        dans une pièce à 25 °C. À quelle température le dissipateur se
+        stabilise-t-il, en °C ?
+      explanation: >-
+        L'échauffement est de 9 W x 2,5 °C/W = 22,5 °C au-dessus de la pièce, donc
+        25 + 22,5 = 47,5 °C. La jonction est plus chaude encore, de la dissipation
+        multipliée par les résistances thermiques jonction-boîtier et
+        boîtier-dissipateur.
+
+smoothing-trade:
+  versions:
+    1:
+      question: Doubler le condensateur de filtrage fait à peu près quoi à l'ondulation ?
+      options:
+        - Elle double
+        - Elle est divisée par deux
+        - Elle ne change pas
+
+regulator-heat:
+  versions:
+    1:
+      question: Lesquelles de ces mesures feraient chauffer moins cette alimentation sous une charge de 2 A ?
+      options:
+        - Un pré-régulateur à découpage en amont de l'étage linéaire
+        - Un rail continu brut plus bas, avec assez de marge pour la tension de décrochage
+        - Un condensateur de sortie plus gros
+        - Régler une tension de sortie plus élevée
+      explanation: >-
+        La dissipation vaut (Ve - Vs) x Is. Un pré-régulateur et un rail plus bas
+        réduisent tous deux la chute, et une sortie plus élevée la réduit aussi.
+        Le condensateur de sortie modifie la réponse transitoire, pas la chaleur.
+
+fault-cases:
+  versions:
+    1:
+      title: Vérification - cas de défaut
+      questions:
+        - prompt: Dans un court-circuit franc, la limite de courant tient 500 mA. Le transistor voit...
+          options:
+            - Presque rien, puisque la sortie est à 0 V
+            - Tout le rail brut à ses bornes, au courant limite
+            - La moitié du rail brut
+          correct: 1
+        - prompt: Une limitation à repli existe pour...
+          options:
+            - Réduire la dissipation pendant un court-circuit prolongé
+            - Rendre la limitation plus rapide
+            - Augmenter le courant de sortie maximal
+          correct: 0
