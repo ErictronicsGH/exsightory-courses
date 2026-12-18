@@ -1,0 +1,21 @@
+# The shared Self-Paced test (crossing 2594): a free self-test a student sits alone, every question filed as
+# Self-Paced requires. Scope drives it from its card to its result; jhs3b-science-1 is the Exams one.
+kind: idt
+id: exsight/ohms-self-test
+title: Ohm's law self-test
+version: 1.0.0
+languages: [en]
+subjects: [physics]
+rights: { source: ExSight, year: 2026 }
+licence:
+  price: free
+  rights: [practise]
+concepts:
+  - id: ohms-law
+    label: Ohm's law
+  - id: volume-by-displacement
+    label: Volume by displacement
+chapters:
+  - id: one
+    title: Learn and explain
+    order: 1

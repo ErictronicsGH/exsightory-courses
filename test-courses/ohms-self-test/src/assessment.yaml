@@ -1,0 +1,14 @@
+# A free self-test: practice only, Self-Paced only, its keys in the package (crossing 2594).
+allows:
+  purposes: [self-test]
+  formats: [self-paced]
+defaults: { purpose: self-test, format: self-paced }
+keys: packaged
+instructions: Answer each question, then read why. Take as long as you need.
+sections:
+  - id: a
+    title: Ohm's law
+    questions: [divider@1, current@1]
+  - id: b
+    title: Measuring a volume
+    questions: [cylinder@1]

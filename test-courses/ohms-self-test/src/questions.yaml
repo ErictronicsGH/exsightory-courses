@@ -1,0 +1,69 @@
+# Three questions, each complete for Self-Paced (knowledge, learn, explain.ref): a single choice, a numeric
+# (a single question of a kind other than an item in parts) and an item in parts that names a shared picture.
+divider:
+  type: flash
+  difficulty: easy
+  knowledge:
+    subject: physics
+    topic: dc
+    objectives: [compute a current]
+    concepts: [ohms-law]
+  learn:
+    - { kind: block, section: units-table }
+  versions:
+    1:
+      question: Five volts across 4.7 kilohms drives about...
+      options: [1.06 mA, 23.5 mA]
+      correct: 0
+      explain:
+        ref: { kind: block, section: one-why }
+        distractors:
+          - { choice: b, misconception: current-used-up }
+current:
+  type: numeric
+  difficulty: medium
+  knowledge:
+    subject: physics
+    topic: dc
+    objectives: [compute a current]
+    concepts: [ohms-law]
+  learn:
+    - { kind: block, section: units-table }
+  versions:
+    1:
+      question: Twelve volts across 6 ohms. What current flows, in amperes?
+      correctAnswer: 2
+      tolerance: 0.05
+      unit: A
+      explain:
+        ref: { kind: block, section: one-why-current }
+cylinder:
+  type: quiz
+  difficulty: easy
+  knowledge:
+    subject: physics
+    topic: measurement
+    objectives: [measure a volume by displacement]
+    concepts: [volume-by-displacement]
+  learn:
+    - { kind: block, section: displacement }
+  versions:
+    1:
+      title: The stone in the cylinder
+      figure: shared/figures/cylinder.svg
+      alt: A measuring cylinder, water at 40 cm3 before the stone and 52 cm3 after.
+      questions:
+        - id: volume
+          prompt: What is the volume of the stone?
+          options: [12 cm3, 52 cm3, 92 cm3]
+          correct: 0
+        - id: instrument
+          prompt: Which instrument is shown?
+          options: [A burette, A measuring cylinder]
+          correct: 1
+      explain:
+        ref: { kind: block, section: one-why-cylinder }
+        distractors:
+          - { choice: "volume:b", misconception: reads-the-final-level }
+          - { choice: "volume:c", misconception: adds-the-levels }
+          - { choice: "instrument:a", misconception: confuses-burette-and-cylinder }
