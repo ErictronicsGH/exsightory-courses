@@ -10,7 +10,7 @@ optional_benches: []
 real_thing: "the 12-bit successive-approximation converter of a microcontroller on a 3.3 V reference (the course's model: truncating, one step 805.66 µV), read 1,000 times a second by firmware while its input is held steady"
 minutes: 1.9                      # on the bench: the first look, the reveal's six steps, and p5–p6 held (§2)
 card_minutes: 3.1                 # the whole card, the poe included (§2)
-status: spec-draft
+status: spec-ready                # owner 2026-12-22: every recommended option (§14); the build is asked of Benches by crossing
 learner_action: poe               # the PLAN's ASK, before the statement; the bench's first look comes before it (§7a)
 predictions: []                   # the ASK is the PLAN's; no prediction point is added on the bench
 seeds: [S7 (harvest)]             # planted by D1·020; the harvest has no line in the Flow yet (F-c1-4)
@@ -585,6 +585,8 @@ Nothing is made twice: the program of §3b is the same text in the target, in ca
 
 ## 14. Findings for the owner
 
+**Decided, 2026-12-22** (owner in the chat: *"Apply all recommended"*; the brief page's boxes left empty). F-c1-1 (a) applied (statement: *"…at or near the boundary between the two indicated values, and noise carries it across."*); F-c1-2 applied as the brief page put it (*"…and moves one at 2047.5 on only one sample in ten."*; *"on every other sample"* was not on the page and is not added); F-c1-3 (a): the options unchanged, the bench's two labels and the tip; F-c1-4 (a): the 89-word `[[reveal]]` paragraph is in the Flow; F-c1-5 (a): three fences, no word changed; F-c1-6 (a), F-c1-7 (a) (seed 673), F-c1-8 (a). Where the text below says *open*, *awaits* or *nothing is changed until the owner answers*, read it as the record of what was asked: `en.md` now carries every decision, and nothing in this section is open.
+
 Nothing here is changed in `en.md` until the owner answers. Three are **accuracy** findings (they go to
 `.claude/tracking/ACCURACY.md` as open, by the lead, and block the card until decided).
 
@@ -686,5 +688,4 @@ Nothing here is changed in `en.md` until the owner answers. Three are **accuracy
   under it second, the same samples sliding against the edges ✓; (5) consistency: the PLAN's numbers to the digit, the
   approved `draw1` (its colours, its 120 dots, its sliders' steps), one stream for cards 1 and 2, teal for the
   microcontroller's samples ✓; (6) design: one slider row with words, symbol and value, labels in their bands, a phone
-  layout, EN and FR drafted ✓ on paper, to check on the built stage. **Spec-draft**: F-c1-1, F-c1-2 and F-c1-3
-  (accuracy) and F-c1-4 to F-c1-8 are open; the stage, the controls and the paced play are to ask of the Benches lane.
+  layout, EN and FR drafted ✓ on paper, to check on the built stage. **Spec-ready (2026-12-22)**: every finding and proposal of §14 is decided and applied; the build is asked of the Benches lane by crossing.

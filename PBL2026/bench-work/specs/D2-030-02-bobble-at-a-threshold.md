@@ -10,7 +10,7 @@ optional_benches: []
 real_thing: "firmware on a microcontroller that reads its 12-bit converter 1,000 times a second and drives a relay output from one comparison with a set point (code 2048, 1.650 V on a 3.3 V reference); the relay shown as an indicator lamp, as the PLAN draws it"
 minutes: 1.2                      # on the bench: the parts, the three drive states, and p3 held (§2)
 card_minutes: 2.2                 # the whole card, the poe included (§2)
-status: spec-draft
+status: spec-ready                # owner 2026-12-22: every recommended option (§14); the build is asked of Benches by crossing
 learner_action: poe               # the PLAN's ASK, before the statement and before the bench appears (§7a)
 predictions: []                   # the ASK is the PLAN's
 seeds: [S53 (plant)]              # harvested in D2·040; the seed has no line in the Flow yet (F-c2-2)
@@ -462,6 +462,8 @@ Nothing is made twice: the program of §3b is the same text in the target and in
 
 ## 14. Findings for the owner
 
+**Decided, 2026-12-22** (owner in the chat: *"Apply all recommended"*; the brief page's boxes left empty). F-c2-1 (a) applied (explain: *"…several hundred switching commands a second at 1 kS/s, more than a mechanical relay can follow, so it buzzes and wears."*; the PLAN's counter *"switchings commanded in one second"*); F-c2-2 (a): the 85-word paragraph is in the Flow, with *"466 switching commands"*; F-c2-3 (a) (the C line above Python), F-c2-4 (a) (2044.9), F-c2-5 (a) (the lamp slowed), F-c2-6 (a). Where the text below says *open*, *awaits* or *nothing is changed until the owner answers*, read it as the record of what was asked: `en.md` now carries every decision, and nothing in this section is open.
+
 Nothing here is changed in `en.md` until the owner answers. One is an **accuracy** finding (to go to
 `.claude/tracking/ACCURACY.md` as open, by the lead; it blocks the card until decided).
 
@@ -548,5 +550,4 @@ Nothing here is changed in `en.md` until the owner answers. One is an **accuracy
   axis, the same bobble harmless three steps lower, the number on a counter and not in a blur ✓; (5) consistency: the
   PLAN's numbers to the digit, the approved `draw2`, card 1's stream, axis, colours and sliders unchanged, S53 against
   D2·040 ✓; (6) design: the largest type on the counter, labels on their lines, a phone layout, EN and FR drafted ✓ on
-  paper, to check on the built stage. **Spec-draft**: F-c2-1 (accuracy) and F-c2-2 to F-c2-6 are open; the stage, the
-  controls and the paced play are to ask of the Benches lane.
+  paper, to check on the built stage. **Spec-ready (2026-12-22)**: every finding and proposal of §14 is decided and applied; the build is asked of the Benches lane by crossing.

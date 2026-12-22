@@ -10,7 +10,7 @@ optional_benches: [Electronics]   # the PLAN's SHOW (deferred: the Electronics B
 real_thing: "a small two-layer circuit board on a bench: a sensor divider and a switched 2 A load returning through one 0.5 mm × 10.2 mm track of 35 µm copper; fed by the course's 0–30 V 0–5 A bench supply at 10.00 V; the load a 5 Ω 25 W aluminium-clad resistor on its plate, switched by a TO-220 N-MOSFET; a bench multimeter (10 GΩ input) between the divider's tap and the far end of the track; drawn beside its IEC 60617 schematic"
 minutes: 1.6                      # on the bench (§2)
 card_minutes: 3.8                 # the whole card: the opening question and the prediction's answer window included (§2)
-status: spec-draft                # accuracy findings A1–A6 and proposals P1–P10 open (§14)
+status: spec-ready                # owner 2026-12-22: every recommended option (§14); the build is asked of Benches by crossing
 learner_action: "circuit + predict"   # the PLAN's kind; on an Animation library it plays as a poe with the same words (P9)
 predictions: [s0-meet]            # the PLAN's prediction is asked over s0 (the Flow's p5), answered at s1
 seeds: []                         # none on this card; S23 is planted on card 7
@@ -568,6 +568,8 @@ anything, the sketch remains the model to read.
 
 ## 14. Findings for the owner
 
+**Decided, 2026-12-22** (owner in the chat: *"Apply all recommended"*; the brief page's boxes left empty). A1 (a) applied (Flow and Look for); A2 (a) applied (FAULT); A3 (a) applied (Status); A4 (a): 90 kΩ / 10 kΩ kept, 0.1 % parts, said on the stage; A5 (a): the Flow stays, the PLAN gains *"10.2 mm long"*; A6 (a): the statement kept, *"Steady states only"* on the stage; P1–P10 all (a). In the PLAN, following P2, P8 and P9: SHOW reads *"Animation — scene library `ground-return`"*, the gate is switched by S1 with V2 held at 10 V, the Drive and the reveal name S1, the activity is a poe, and both demo cues name the Animation Bench. Where the text below says *open*, *awaits* or *nothing is changed until the owner answers*, read it as the record of what was asked: `en.md` now carries every decision, and nothing in this section is open.
+
 Nothing below is changed in the course files until the owner answers. A1–A7 were run again on this card's text as it
 stands on 2026-12-22 (statement, PLAN SHOW / Drive / Look for / Status, the ASK and its explain, the FAULT, Flow p0–p8).
 The arithmetic holds to the digit (§8). **Six accuracy findings**, then the proposals.
@@ -702,5 +704,4 @@ accepted sketch stands as the picture until Benches' brief.
   lifting, the meter stepping), then the two loops with their one shared stretch ✓; (5) consistency: one library and one
   palette for cards 6 and 7 and D2·090, whose numbers agree to the digit; the PLAN's Electronics wording named and
   kept; six findings in the owner's text raised as accuracy, none edited ✓; (6) design: the crowded places named with
-  their checks (§10), French drafted for every label, every value ≤ 4 significant figures ✓. **Open: A1–A6 block the
-  unit until the owner decides them.**
+  their checks (§10), French drafted for every label, every value ≤ 4 significant figures ✓. **Spec-ready (2026-12-22)**: A1–A6 and P1–P10 are decided and applied.

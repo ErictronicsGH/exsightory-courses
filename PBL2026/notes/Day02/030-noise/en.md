@@ -3,7 +3,7 @@ targetMinutes: 35
 motivates: The input is steady, but the last digit of the code will not stand still — where is that coming from, and is it our fault?
 objectives:
   - Explain where the unstable last digits come from, and why bobble at a threshold is a decision problem.
-  - Derive a thermal-noise floor from resistance and bandwidth on the Equation Bench, and say why high-impedance nodes are noisy.
+  - Derive a thermal-noise floor from resistance and bandwidth, and say why high-impedance nodes are noisy.
   - Combine independent noise sources by root-sum-of-squares, and recognise self-inflicted noise coupled through shared impedance and the ground path.
 concepts: [noise]
 ---
@@ -21,7 +21,8 @@ concepts: [noise]
 ## The last digit will not stand still
 
 On a digital readout the least significant digit often flips back and forth between two values:
-the last-digit bobble. It happens when the actual value sits at the boundary between the two indicated values.
+the last-digit bobble. It happens when the actual value sits at or near the boundary between the two indicated
+values, and noise carries it across.
 
 <!-- PLAN
 SHOW     Coding Bench — `bobble`: a modelled 12-bit converter reading a perfectly steady input set at 2047.9
@@ -37,7 +38,7 @@ ASK      poe (before the statement) — "The input is not changing at all. So wh
          answer: Noise, and a value sitting between two codes
          reveal: σ to 0 and the digit freezes; σ back to 0.3 and it bobbles; input to 2047.5 and it calms
          explain: Noise smaller than a step changes the code only when the value is near a boundary, so the
-         same noise bobbles a reading at 2048.0 and barely touches one at 2047.5.
+         same noise bobbles a reading at 2048.0 and moves one at 2047.5 on only one sample in ten.
          depth: understand    practice: constructing explanations
 HARVEST  S7 — "Yesterday, on the meter, there was a last digit that would not sit still, and we filed it as a
          reading error. Here is what it is: noise, and a value that sits between two codes."
@@ -47,10 +48,20 @@ HARVEST  S7 — "Yesterday, on the meter, there was a last digit that would not 
 The code has left the converter, crossed the bus, and arrived in our firmware. So let us look at it.
 
 [[demo]] Coding Bench: a perfectly steady input, and the code it produces.
+```
 
+```flow
 [[ask]] The input is not changing at all. So why is the last digit?
 
 [[pause]]
+```
+
+```flow
+[[reveal]] Watch the noise. I take it away, and the digit freezes. I put it back, and it bobbles again.
+More noise, and the code wanders over six values. Now the same small noise, with the input moved to the
+middle of a code: it calms. And right on the boundary: half and half. Yesterday, on the meter, there was
+a last digit that would not sit still, and we filed it as a reading error. Here is what it is: noise,
+and a value that sits between two codes.
 
 There is a reading error we see on digital readouts called the **last-digit bobble**. On digital
 displays, the least significant digit will often flip back and forth between two values. This
@@ -72,7 +83,7 @@ above and below the critical value turns a measurement problem into a decision p
 <!-- PLAN
 SHOW     Coding Bench — `threshold`: the `bobble` stream (input 2047.9 LSB, σ = 0.3 LSB, 1,000 samples a
          second) into `if (code >= 2048) relay = ON; else relay = OFF;`, the relay drawn as a lamp beside a
-         counter of switchings per second. Drive: input well below the set point (lamp steady) → input at
+         counter of switchings commanded in one second. Drive: input well below the set point (lamp steady) → input at
          2047.9 (lamp flickers, counter near 470 a second) → σ = 0 (lamp steady again).
          Look for: a steady input making hundreds of decisions a second.
          Status: needs Coding Bench: `threshold` (reuses `bobble`'s ADC model)
@@ -83,7 +94,8 @@ ASK      poe (before the statement) — "Your firmware switches a relay when the
          answer: Chatters on and off
          reveal: the lamp and the switching counter
          explain: Each sample is a fresh decision, and with 0.3 LSB of noise a value 0.1 LSB below the boundary
-         crosses it on about a third of the samples, several hundred switchings a second at 1 kS/s.
+         crosses it on about a third of the samples: several hundred switching commands a second at 1 kS/s, more
+         than a mechanical relay can follow, so it buzzes and wears.
          depth: understand    practice: developing models
 SEED     plants S53 — "Hold on to that chattering relay. The firmware will learn to calm it, and it will
          charge us for it."
@@ -95,6 +107,14 @@ is bobbling right on that set point. What does the relay do?
 
 [[pause]]
 
+[[reveal]] It chatters.
+
+[[demo]] Here is that one line of firmware, fed by the same stream. With the input well below the set
+point, the lamp is steady, bobble or no bobble. Bring the input up to the set point: the lamp flickers,
+and the counter reads 466 switching commands in one second, from an input that never moved. Take the
+noise away, and it is steady again. Hold on to that chattering relay. The firmware will learn to calm
+it, and it will charge us for it.
+
 Bobbling is of significant concern where some action is taken when a value changes above or below a
 certain amount, and the digital display bobbles above and below the critical threshold. At that
 point it is no longer only a measurement problem. It is a decision problem.
@@ -104,7 +124,7 @@ point it is no longer only a measurement problem. It is a decision problem.
 
 ## Thermal noise: a floor set by resistance and bandwidth
 
-Thermal noise is a floor set by resistance and bandwidth. The Equation Bench derives the
+Thermal noise is a floor set by resistance and bandwidth. The equation derives the
 number rather than asserting it.
 
 <!-- PLAN
@@ -115,7 +135,7 @@ SHOW (centrepiece) Equation — v_n = √(4kTRB), T, R and B on dials, k fixed; 
          10 kHz (0.41, 1.29, 4.07, 12.9 µV) as data points on the same axes.
          Drive: R × 100 (noise × 10) → B × 4 (noise × 2) → mark the four points.
          Look for: each hundredfold step in resistance landing as a tenfold step in noise: the number is derived, not asserted.
-         Status: ready (Equation, Plot) · on-circuit version
+         Status: needs the Maths Bench's Graph (crossing) · on-circuit version
                  needs Electronics: resistor thermal noise and a noise analysis
 ASK      poe (before the re-runs) — "Raise the resistance a hundredfold. Then widen the bandwidth four times.
          What does the noise do each time?"
@@ -144,13 +164,17 @@ HARVEST  S10 — "On Day 1 we said analog does not mean accurate. Here is the pa
 ```flow
 Let us go back up the path, to the very first thing the signal passes through: resistance.
 
-[[demo]] Equation Bench — a resistor feeding the ADC input, and its thermal noise from resistance, temperature and bandwidth.
+[[demo]] Maths Bench: a resistor feeding the ADC input, and its thermal noise from resistance, temperature and bandwidth.
+```
 
-[[ask]] Before I re-run it: raise the resistance. Then widen the bandwidth. What does the noise
-result do each time?
+```flow
+[[ask]] Before I re-run it: raise the resistance a hundredfold. Then widen the bandwidth four times.
+What does the noise result do each time?
 
 [[pause]]
+```
 
+```flow
 [[reveal]] A hundred times the resistance gives ten times the noise. Four times the bandwidth gives
 twice the noise.
 
@@ -162,18 +186,24 @@ square root of that, which is why it grows as the square root of R and of B.
 [[demo]] Here is the equation, with its values for 1 kΩ, 10 kΩ, 100 kΩ and 1 MΩ marked on the same axes.
 Every hundredfold step in resistance is a tenfold step in noise. The number is
 derived, not asserted.
+```
 
+```flow
 [[ask]] So: 10 kΩ, room temperature, a 10 kHz bandwidth. How many microvolts?
 
 [[pause]]
+```
 
+```flow
 About 1.3 µV RMS. Now compare it with one step of a 12-bit converter on 3.3 V: about 806 µV. The
 resistor's thermal noise is roughly a six-hundredth of a step. On the ADS1115's most sensitive range,
 though, one step is 7.8 µV, and over the same bandwidth the same noise is about a sixth of it.
 
 So on your microcontroller's own converter, most of the flicker comes from somewhere else: the
 converter's own noise, the supply, the board. Thermal noise is the floor, not the whole story.
+```
 
+```flow
 And look again at the ADS1115's table. A faster data rate means a wider bandwidth, and noise grows as
 the square root of the bandwidth.
 
@@ -192,7 +222,7 @@ cost of Day 1's choices.
 SHOW     Equation — the centrepiece Equation with R stepped from 10 kΩ to 1 MΩ, beside D1·040's loaded divider
          and D1·070's settling time, the same R on all three. Drive: R × 100 on all three together.
          Look for: one resistor, three costs, all growing with it.
-         Status: ready
+         Status: needs the Maths Bench's Graph: three graphs on one slider (crossing)
 ASK      numeric (before the statement) — "A 1 MΩ source instead of 10 kΩ, same bandwidth. How many times
          more thermal noise?"
          answer: 10 ± 0
@@ -211,7 +241,9 @@ count their cost: in loading (040) and in acquisition time (070).
 [[ask]] Given what the equation just showed us, what else did those high resistances cost?
 
 [[pause]]
+```
 
+```flow
 [[reveal]] Noise. Thermal noise grows as the square root of the resistance, so going from a 10 kΩ
 source to 1 MΩ gives ten times the noise voltage over the same bandwidth.
 
@@ -219,8 +251,8 @@ source to 1 MΩ gives ten times the noise voltage over the same bandwidth.
 from 040, the settling time from 070, and the noise from the last card. Turn R up a hundredfold and all
 three get worse together.
 
-So a high-impedance node is noisy by physics. When you choose a megohm divider to save a few
-microamps, you do not pay once. You pay in loading, in acquisition time, and in noise.
+So a high-impedance node is noisy by physics. When you choose a megohm divider to get the standing
+current down to a few microamps, you do not pay once. You pay in loading, in acquisition time, and in noise.
 ```
 
 ***
@@ -242,8 +274,8 @@ ASK      poe (before the statement) — "Two truly independent noise sources of 
          options: Yes, twice | About 1.4 times | The same as one | Anywhere from zero to twice
          answer: About 1.4 times
          reveal: the Coding Bench's measured σ with both sources on
-         explain: Independent noise has no fixed phase relation, so the powers add rather than the voltages,
-         √(1² + 1²) ≈ 1.41, and only correlated sources can reach twice or cancel.
+         explain: Independent noise sources are uncorrelated, so their mean-square voltages add rather than
+         their RMS voltages, √(1² + 1²) ≈ 1.41, and only correlated sources can reach twice or cancel.
          depth: understand    practice: analysing data
 -->
 
@@ -255,12 +287,25 @@ it earns its keep.
 either one of them?
 
 [[pause]]
+```
 
+```flow
+[[demo]] Coding Bench: the converter from the first card, now with two noise sources of three steps each.
+
+[[reveal]] No. About 1.4 times. One source alone spreads the codes by 3.01 steps; both together, by 4.25.
+That is 1.41 times: the square root of two, not two.
+```
+
+```flow
 Noise signals in electronic circuits are errors, and they come from several different sources.
 Suppose we have *n* independent noise voltage sources, where these sources are truly independent of
 each other. They cannot simply be combined in a linear, additive manner, but must be combined using
 the **RSS** method. The RSS number is sometimes used to define a single-valued error term from a
 number of uncorrelated error terms.
+
+[[demo]] Here is the rule with its picture: the two sources at right angles, and the total as the long
+side. Make the second three times the first, and the total is 3.16 times the first: only five per cent
+more than the larger one alone. The smaller source has almost vanished.
 ```
 
 ***
@@ -271,25 +316,25 @@ Some noise is our own. Switching currents elsewhere on the board couple into the
 through an impedance both circuits share, and a lumped model shows exactly how.
 
 <!-- PLAN
-SHOW     Electronics — new fixture `ground-return` (also 090's centrepiece): a 10 V supply V1; a sensor
+SHOW     Animation — scene library `ground-return` (also 090's centrepiece): a 10 V supply V1; a sensor
          divider (R1 90 kΩ over R2 10 kΩ, 1.000 V) returned to V1's own ground; a load RL (5 Ω, 25 W) switched
-         by an N-MOSFET M1 whose gate comes from a dial supply V2; RL's return and the DMM's low lead (the
-         stand-in for the ADC's ground pin) both land at the far end of one 0.5 mm return trace TR, about
-         10 mΩ. Drive: V2 = 0 V (load off, reading steady at 1.000 V) → V2 = 10 V (2 A, reading steps to about
+         by an N-MOSFET M1 whose gate a slide switch S1 takes to a 10 V supply V2 or to M1's source; RL's return and the DMM's low lead (the
+         stand-in for the ADC's ground pin) both land at the far end of one 0.5 mm return trace TR, 10.2 mm long,
+         about 10 mΩ. Drive: S1 off (load off, reading steady at 1.000 V) → S1 on (2 A, reading steps to about
          0.980 V) → toggle a few times.
-         Look for: the reading moving in time with a load it has no wire to, except through TR.
-         Status: ready (fixture from existing parts: supply-bench ×2, resistor-typical, resistor-power-25,
-                 mosfet-typical, trace-cu-0r5mm, dmm-bench) · the switching edges themselves need
-                 Electronics: pulse source and transient solve
-ASK      circuit + predict (before the load switches) — "When M1 switches the load on, what does the DMM do?"
+         Look for: the reading moving in time with a load it does not measure: all the two share is TR.
+         Status: needs Animation: scene library `ground-return` (asked of Benches by crossing) · the
+                 Electronics fixture deferred: with supply-bench and mosfet-typical it reads about 0.971 V ·
+                 the switching edges themselves need Electronics: pulse source and transient solve
+ASK      poe (before the load switches) — "When M1 switches the load on, what does the DMM do?"
          options: Nothing: it is not connected to the load | It reads lower | It reads higher | It reads zero
          answer: It reads lower
-         reveal: V2 to 10 V, the DMM steps down
+         reveal: S1 on, the DMM steps down
          explain: The load's 2 A returns through TR, which lifts the far end of "ground", where the DMM's low
          lead sits, by about 20 mV, and the meter subtracts that from the sensor's 1.000 V.
          depth: understand    practice: developing models
-FAULT    The ADC's ground pin returned at the load end of a shared trace: every reading low by 20 mV, only
-         while the load runs; found by measuring ground to ground under load.
+FAULT    The ADC's ground pin returned at the load end of a shared trace: readings low by about 20 mV (about
+         25 counts on our converter), only while the load runs; found by measuring ground to ground under load.
 -->
 
 <!-- FILLED 2026-10-07: drafted from training-overview Day 2 Module 1; tutor to review -->
@@ -301,7 +346,7 @@ So far the noise has come from physics. Some of it, though, we make ourselves.
 
 [[pause]]
 
-[[demo]] Electronics Bench — a switching load and the measurement circuit sharing one lumped impedance.
+[[demo]] Animation Bench — a switching load and the measurement circuit sharing one lumped impedance.
 
 Here is what is on the bench. A sensor divider gives 1.000 V, returned to the supply's own ground. A
 5 Ω load, switched by a MOSFET, draws 2 A. And the load's return and the meter's low lead, standing in
@@ -312,7 +357,7 @@ for the ADC's ground pin, both land at the far end of one short piece of track, 
 [[pause]]
 
 [[reveal]] It reads lower, by about 20 mV, and it jumps back every time the load switches off. The
-meter has no wire to the load. The only thing they share is that piece of track.
+meter is not measuring the load. The only impedance they share is that piece of track.
 
 That is coupling through a shared impedance. The load's current flows through copper the measurement
 also uses as its reference, and the voltage that current makes ends up in the reading. On a real
@@ -328,10 +373,12 @@ Return current flowing through the ground path makes a voltage there, and the co
 signal. We take this up in full when we reach ground (Day 2 · 090).
 
 <!-- PLAN
-SHOW     Electronics — the same `ground-return` fixture with the Voltage overlay on and TR's `ir_drop` reveal,
-         the drop drawn along a piece of copper labelled ground. Drive: reveal on; load on, off, on.
+SHOW     Animation — the same `ground-return` scene with its voltage view on, the drop drawn along a piece
+         of copper labelled ground, 0 to 20 mV. Drive: reveal on; load on, off, on.
          Look for: a voltage across "ground".
-         Status: ready (the `ir_drop` reveal exists on trace-cu-0r5mm, as in `net-sizing`)
+         Status: needs Animation: scene library `ground-return` (asked of Benches by crossing) · the
+                 Electronics `ir_drop` reveal deferred (its teaching point's 25 mΩ per 100 mm is to be
+                 corrected by Benches: 96 mΩ)
 SEED     plants S23 — "Return current makes a voltage in the ground path, and the converter reads it as signal.
          Keep that sentence. Later today ground gets a module of its own, and we put a number on it."
 -->
@@ -339,7 +386,7 @@ SEED     plants S23 — "Return current makes a voltage in the ground path, and 
 <!-- FILLED 2026-10-07: drafted from training-overview Day 2 Module 1; tutor to review -->
 
 ```flow
-[[demo]] The same circuit on the Electronics Bench, with the ground return drawn as a lumped resistance.
+[[demo]] The same circuit on the Animation Bench, with the ground return drawn as a lumped resistance.
 
 Turn on the voltage view along that track. The drop is drawn along a piece of copper we labelled
 ground. Return current makes a voltage in the ground path, and the converter reads it as signal.

@@ -10,7 +10,7 @@ optional_benches: []
 real_thing: "a resistive source of 10 kΩ to 1 MΩ (a divider's two resistors in parallel, or a sensor's own resistance) read three ways: by a 10 MΩ meter (D1·040), by the course's switched-capacitor ADC input (R_on 1 kΩ, C_s 10 pF, 12 bits: D1·070), and as a thermal-noise source over 10 kHz at 300 K (card 3)"
 minutes: 1.0                      # on the bench: s0 to s3 (§2)
 card_minutes: 2.2                 # the whole card, the numeric included (§2)
-status: spec-draft
+status: spec-ready                # owner 2026-12-22: every recommended option (§14); the build is asked of Benches by crossing
 learner_action: numeric           # the PLAN's ASK
 predictions: []
 seeds: []                         # none in the PLAN
@@ -364,6 +364,8 @@ twice.
 
 ## 14. Findings for the owner
 
+**Decided, 2026-12-22** (owner in the chat: *"Apply all recommended"*; the brief page's boxes left empty). F-c4-1 (a) applied (*"…to get the standing current down to a few microamps…"*); F-c4-2 (a), F-c4-3 (a), F-c4-4 (a): two fences, no word changed, the bridging line on the strip; F-c4-5 (a), the PLAN's Status now *"needs the Maths Bench's Graph: three graphs on one slider (crossing)"*. Where the text below says *open*, *awaits* or *nothing is changed until the owner answers*, read it as the record of what was asked: `en.md` now carries every decision, and nothing in this section is open.
+
 - **F-c4-1 (accuracy, A6) — "to save a few microamps".** p6: *"When you choose a megohm divider to save a few microamps,
   you do not pay once."* On the card's own comparison (10 kΩ against 1 MΩ) the megohm divider does not save a few
   microamps: on 3.3 V two 10 kΩ draw 165 µA and two 1 MΩ draw 1.65 µA, a saving of 163 µA. What is *a few microamps* is
@@ -420,5 +422,4 @@ twice.
   slopes compare truthfully; the room's own numbers marked ✓; (5) consistency: each equation written as its card wrote
   it, R_s named once, the same marker and units as card 3; **one accuracy finding raised (F-c4-1)**; our own slip fixed
   (the sketch's unequal scales, §8); (6) design: one slider, three titled graphs, labels within the bench's limits with a
-  shorter fallback (§10), EN and FR drafted ✓ on paper, to check on the built work. **Spec-draft**: F-c4-1 to F-c4-5
-  await the owner; F-c4-1 (accuracy) is open; the target waits for §12 M10.
+  shorter fallback (§10), EN and FR drafted ✓ on paper, to check on the built work. **Spec-ready (2026-12-22)**: every finding and proposal of §14 is decided and applied; the build is asked of the Benches lane by crossing.

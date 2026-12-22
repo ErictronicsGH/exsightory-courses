@@ -10,7 +10,7 @@ optional_benches: [Coding]        # not optional: the PLAN's second bench and th
 real_thing: "two independent Gaussian noise voltages meeting at one node, combined as RMS values; and the course's MCU converter (12 bits, 3.3 V, truncating, LSB 805.66 µV) reading a steady input at 2047.9 LSB with 3 LSB RMS (2.417 mV) of noise per source"
 minutes: 1.5                      # on the benches: the three runs and the Graph's three stops (§2)
 card_minutes: 2.7                 # the whole card, the poe included (§2)
-status: spec-draft
+status: spec-ready                # owner 2026-12-22: every recommended option (§14); the build is asked of Benches by crossing
 learner_action: poe               # the PLAN's ASK, before the statement
 predictions: []                   # none added: the PLAN's poe is the prediction, and the runs reveal it
 seeds: []                         # no SEED or HARVEST in this card's PLAN
@@ -525,6 +525,8 @@ histogram and the relay lamp (cards 1 and 2); thermal noise itself (card 3).
 
 ## 14. Findings for the owner
 
+**Decided, 2026-12-22** (owner in the chat: *"Apply all recommended"*; the brief page's boxes left empty). F-c5-1 (a): the PLAN unchanged, the run compares with the larger source; F-c5-2 (a): the three drafted paragraphs (96 words) are in the Flow; F-c5-3 (a): three fences; F-c5-4 (a); F-c5-5 (a) applied to the explain; F-c5-6 (a), F-c5-7 (a). Where the text below says *open*, *awaits* or *nothing is changed until the owner answers*, read it as the record of what was asked: `en.md` now carries every decision, and nothing in this section is open.
+
 Nothing here is changed in the course files until the owner answers. **F-c5-1 and F-c5-5 are accuracy findings**; an open
 one blocks the card and the module.
 
@@ -624,5 +626,4 @@ F7's decision (3 LSB per source) stands on the 1.41, which is right.
   constant scale (the sketch's rescaling fixed); the same converter as card 1 measured ✓ on paper, the triangle waiting for
   G1; (5) consistency: D1·020's picture and inks, cards 1 and 2's converter and 2047.9 LSB, the PLAN's symbols and numbers,
   µV and LSB tied by their ratios, EN and FR ✓; (6) design: sliders on one row with words, symbol and value; captions within
-  130 letters; a 30-line program flagged for the wall (C8) ✓ on paper, to check on the built libraries. **Spec-draft**:
-  F-c5-1 and F-c5-5 (accuracy) and F-c5-2 to F-c5-4, F-c5-6, F-c5-7 are open for the owner.
+  130 letters; a 30-line program flagged for the wall (C8) ✓ on paper, to check on the built libraries. **Spec-ready (2026-12-22)**: every finding and proposal of §14 is decided and applied; the build is asked of the Benches lane by crossing.

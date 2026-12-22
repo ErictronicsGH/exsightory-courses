@@ -10,7 +10,7 @@ optional_benches: [Figure]        # the S52 harvest: D2·020 card 5's redrawn no
 real_thing: "the Johnson–Nyquist noise of a resistor, v_n = √(4kTRB) (open-circuit RMS voltage; k = 1.380649 × 10⁻²³ J/K exactly, SI 2019), for 100 Ω to 10 MΩ at 200 to 400 K over 1 to 100 kHz, read against one step of the course's MCU converter (12 bits, 3.3 V: 805.66 µV) and one step of the ADS1115 on ±0.256 V (7.8125 µV, TI SBAS444E Table 7-1)"
 minutes: 2.4                      # on the bench: the Graph from s0 to s6 and the table's second showing; the two activities and p1 excluded (§2)
 card_minutes: 4.5                 # the whole card, the poe and the numeric included (§2)
-status: spec-draft
+status: spec-ready                # owner 2026-12-22: every recommended option (§14); the build is asked of Benches by crossing
 learner_action: poe, numeric      # the PLAN's two ASKs
 predictions: []                   # both ASKs are the PLAN's; nothing added
 seeds: [S52 (harvest), S10 (harvest)]
@@ -464,6 +464,8 @@ Flow needs no other words. Nothing is made twice: the block's numbers are this s
 
 ## 14. Findings for the owner
 
+**Decided, 2026-12-22** (owner in the chat: *"Apply all recommended"*; the brief page's boxes left empty). F-c3-1 (a), F-c3-2 (a); F-c3-3 applied **as the brief page put it** (statement *"The equation derives the number rather than asserting it."*; objective *"…from resistance and bandwidth, and say why…"*; the cue *"[[demo]] Maths Bench: …"*: the page's wording, which names the bench in the cue, where this section's (a) did not); F-c3-4 (a) applied (+4 words); F-c3-5 (a); F-c3-6 (a): six fences, no word changed; F-c3-7 (a); F-c3-8 (a), the PLAN's Status now *"needs the Maths Bench's Graph (crossing) · on-circuit version needs Electronics…"*. Where the text below says *open*, *awaits* or *nothing is changed until the owner answers*, read it as the record of what was asked: `en.md` now carries every decision, and nothing in this section is open.
+
 - **F-c3-1 (proposal) — The re-runs start at 1 kΩ, not 10 kΩ.** The PLAN's Drive gives the factors, not the start. From
   10 kΩ (as the brief page drew it) the re-run shows 1.29 → 12.9 µV, which is the numeric's answer, on the wall a minute
   before it is asked. Options: (a) from 1 kΩ: 0.41 → 4.07 µV, then B × 4 at 100 kΩ: 4.07 → 8.14 µV (**recommended**: the
@@ -544,4 +546,4 @@ Flow needs no other words. Nothing is made twice: the block's numbers are this s
   the PLAN's numbers to the digit, the sketch's window, S10 and S52 against their sources, D2·020's table; **one accuracy
   finding raised (F-c3-3)**; our own two slips fixed (§8); (6) design: one slider row, labels within the bench's limits,
   three label checks named for the build (§10), EN and FR drafted ✓ on paper, to check on the built work.
-  **Spec-draft**: F-c3-1 to F-c3-8 await the owner; F-c3-3 (accuracy) is open.
+  **Spec-ready (2026-12-22)**: every finding and proposal of §14 is decided and applied; the build is asked of the Benches lane by crossing.

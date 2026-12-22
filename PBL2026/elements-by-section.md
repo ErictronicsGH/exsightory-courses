@@ -18,7 +18,7 @@ Generated from the `<!-- PLAN -->` block of every card in `notes/`. Every card a
 | 1·090 | The reference voltage, and ratiometric measurement | 30 | Predict–observe–explain ×2, Equation Bench ×1, Numeric answer ×1, Electronics Bench ×1, Poll ×1, Plot Bench ×1, Checkpoint ×1 |
 | 2·010 | The code leaves the converter: open-drain, pull-ups and I²C | 30 | Predict–observe–explain ×5, Electronics Bench ×4, Figure Bench ×2, Poll ×2, Plot Bench ×2, Draw Bench ×1, Multi-select ×1, Analogy ×1, Numeric answer ×1, Checkpoint ×1 |
 | 2·020 | External ADCs as a design choice: ADS1115 and INA226 | 30 | Figure Bench ×3, Numeric answer ×3, Plot Bench ×2, Predict–observe–explain ×2, Flash quiz ×1, Draw Bench ×1, Checkpoint ×1, Equation Bench ×1, Poll ×1 |
-| 2·030 | Noise: thermal, coupled and self-inflicted | 35 | Predict–observe–explain ×4, Equation Bench ×3, Coding Bench ×2, Numeric answer ×2, Electronics Bench ×2, Circuit predict ×1 |
+| 2·030 | Noise: thermal, coupled and self-inflicted | 35 | Predict–observe–explain ×5, Equation Bench ×3, Coding Bench ×2, Numeric answer ×2, Animation Bench ×2 |
 | 2·040 | Oversampling, dither and digital filtering | 40 | Coding Bench ×6, Predict–observe–explain ×5, Numeric answer ×2, Flash quiz ×1, Equation Bench ×1, Analogy ×1 |
 | 2·050 | Scaling, calibration and the maths that loses your precision | 35 | Draw Bench ×3, Predict–observe–explain ×3, Figure Bench ×2, Plot Bench ×2, Coding Bench ×2, Poll ×1, Equation Bench ×1, Checkpoint ×1, Numeric answer ×1, Analogy ×1, Multi-select ×1 |
 | 2·060 | Lab: the DC chain end to end, ideal vs non-ideal | 25 | Electronics Bench ×2, Checkpoint ×2, Plot Bench ×2, Predict–observe–explain ×2, Flash quiz ×1, Coding Bench ×1, Multi-select ×1, Draw Bench ×1 |
@@ -227,7 +227,7 @@ Plus on every card: wall text and **Flow**. Not authored, because the compiler e
 
 ### 2·030 Noise: thermal, coupled and self-inflicted · 35 min
 
-**Elements:** Predict–observe–explain ×4, Equation Bench ×3, Coding Bench ×2, Numeric answer ×2, Electronics Bench ×2, Circuit predict ×1.
+**Elements:** Predict–observe–explain ×5, Equation Bench ×3, Coding Bench ×2, Numeric answer ×2, Animation Bench ×2.
 
 | # | Card | What the wall shows (bench) | Learner action | Also |
 |---|---|---|---|---|
@@ -236,8 +236,8 @@ Plus on every card: wall text and **Flow**. Not authored, because the compiler e
 | 3 | Thermal noise: a floor set by resistance and bandwidth | ★ Equation Bench: v_n = √(4kTRB), T, R and B on dials, k fixed; | Predict–observe–explain, Numeric answer | S52, S10 |
 | 4 | The cost of high impedance | Equation Bench: the centrepiece Equation with R stepped from 10 kΩ to 1 MΩ, beside D1·040's loaded divider and D1·070's settli… | Numeric answer |  |
 | 5 | Independent noise adds as root-sum-of-squares | Equation Bench: v_total = √(v₁² + v₂²) with two dials (D1·020's RSS card, reused). | Predict–observe–explain |  |
-| 6 | Self-inflicted: switching noise through shared impedance | Electronics Bench: new fixture `ground-return` (also 090's centrepiece): a 10 V supply V1; | Circuit predict | Staged fault |
-| 7 | Return current makes voltage in the ground path | Electronics Bench: the same `ground-return` fixture with the Voltage overlay on and TR's `ir_drop` reveal, the drop drawn along a… | — | S23 |
+| 6 | Self-inflicted: switching noise through shared impedance | Animation Bench: scene library `ground-return` (also 090's centrepiece): a 10 V supply V1; | Predict–observe–explain | Staged fault |
+| 7 | Return current makes voltage in the ground path | Animation Bench: the same `ground-return` scene with its voltage view on, the drop drawn along a piece of copper labelled ground… | — | S23 |
 
 ### 2·040 Oversampling, dither and digital filtering · 40 min
 

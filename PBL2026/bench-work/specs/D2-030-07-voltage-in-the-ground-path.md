@@ -10,7 +10,7 @@ optional_benches: [Electronics]   # the PLAN's SHOW (deferred: the Electronics B
 real_thing: "the same board as card 6: 10.2 mm of 0.5 mm track in 35 µm copper between two copper areas both printed GND, carrying the load's 2 A; the voltage along it as a millivolt meter would find it, probed from the supply end to the far end"
 minutes: 0.7                      # on the bench (§2)
 card_minutes: 1.0                 # the whole card, the transition included (§2)
-status: spec-draft                # accuracy finding B1 and proposals Q1–Q7 open (§14); card 6's A1–A6 and P1–P10 bind the shared library
+status: spec-ready                # owner 2026-12-22: every recommended option (§14); the build is asked of Benches by crossing
 learner_action: none              # the PLAN has no ASK on this card (Q5 proposes a Study-only prediction)
 predictions: []
 seeds: [S23]                      # planted here, harvested in D2·090 card 1
@@ -326,6 +326,8 @@ lands. (The option not taken: the U021 brief's sketch with its *voltage along TR
 
 ## 14. Findings for the owner
 
+**Decided, 2026-12-22** (owner in the chat: *"Apply all recommended"*; the brief page's boxes left empty). B1 (a) applied (PLAN SHOW and Status; the profile's 25 mΩ per 100 mm told to Benches in the crossing); Q1–Q7 all (a); the demo cue names the Animation Bench (card 6's P8). Where the text below says *open*, *awaits* or *nothing is changed until the owner answers*, read it as the record of what was asked: `en.md` now carries every decision, and nothing in this section is open.
+
 Nothing below is changed in the course files until the owner answers. A1–A7 were run again on this card's text as it
 stands on 2026-12-22 (statement, PLAN SHOW / Drive / Look for / Status, the SEED, Flow q0–q4). The statement, the Flow
 and the SEED hold (§8). **One accuracy finding**, in the PLAN; card 6's A1–A6 bind the shared circuit.
@@ -395,5 +397,4 @@ was rendered; the brief's sketch (the line under the schematic's TR) is the acce
   visualization: the line lies on the copper it belongs to, flat then tilted at the throw of the switch, the two *GND*
   marks ringed at 0 mV and 19.96 mV ✓; (5) consistency: card 6's scene, palette, values and words; D2·090's numbers
   agree; the PLAN's Electronics wording named and kept; one finding raised as accuracy, nothing edited ✓; (6) design:
-  the crowded places named (§10), French drafted for every label, every value ≤ 4 significant figures ✓. **Open: B1,
-  and card 6's A1–A6, block the unit until the owner decides them.**
+  the crowded places named (§10), French drafted for every label, every value ≤ 4 significant figures ✓. **Spec-ready (2026-12-22)**: B1 and card 6's A1–A6 are decided and applied.

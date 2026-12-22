@@ -35,8 +35,8 @@ We meet noise where the room actually SEES it — in the firmware, as a last dig
 - Thermal noise: a floor set by resistance and bandwidth: Equation — v_n = √(4kTRB), T, R and B on dials, k fixed; graphed against R on log axes
 - The cost of high impedance: Equation — the centrepiece Equation with R stepped from 10 kΩ to 1 MΩ, beside D1·040's loaded divider
 - Independent noise adds as root-sum-of-squares: Equation — v_total = √(v₁² + v₂²) with two dials (D1·020's RSS card, reused). Then Coding Bench
-- Self-inflicted: switching noise through shared impedance: Electronics — new fixture `ground-return` (also 090's centrepiece): a 10 V supply V1; a sensor
-- Return current makes voltage in the ground path: Electronics — the same `ground-return` fixture with the Voltage overlay on and TR's `ir_drop` reveal,
+- Self-inflicted: switching noise through shared impedance: Animation — scene library `ground-return` (also 090's centrepiece): a 10 V supply V1; a sensor
+- Return current makes voltage in the ground path: Animation — the same `ground-return` scene with its voltage view on, the drop drawn along a piece
 
 ## Learner actions
 
@@ -46,7 +46,7 @@ We meet noise where the room actually SEES it — in the firmware, as a last dig
 - Thermal noise: a floor set by resistance and bandwidth: numeric (after the reveal) — "10 kΩ at 300 K, over a 10 kHz bandwidth: what is the thermal noise, in
 - The cost of high impedance: numeric (before the statement) — "A 1 MΩ source instead of 10 kΩ, same bandwidth. How many times
 - Independent noise adds as root-sum-of-squares: poe (before the statement) — "Two truly independent noise sources of equal size meet at one node. Is
-- Self-inflicted: switching noise through shared impedance: circuit + predict (before the load switches) — "When M1 switches the load on, what does the DMM do?"
+- Self-inflicted: switching noise through shared impedance: poe (before the load switches) — "When M1 switches the load on, what does the DMM do?"
 
 ## Hand-off
 
