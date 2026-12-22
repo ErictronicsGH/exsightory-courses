@@ -30,8 +30,8 @@ We meet noise where the room actually SEES it — in the firmware, as a last dig
 
 ## What the wall shows
 
-- The last digit will not stand still: Coding Bench — `bobble`: a modelled 12-bit converter reading a perfectly steady input set at 2047.4
-- Bobble at a threshold: Coding Bench — `threshold`: the `bobble` stream (input 2047.4 LSB, σ = 0.3 LSB, 1,000 samples a
+- The last digit will not stand still: Coding Bench — `bobble`: a modelled 12-bit converter reading a perfectly steady input set at 2047.9
+- Bobble at a threshold: Coding Bench — `threshold`: the `bobble` stream (input 2047.9 LSB, σ = 0.3 LSB, 1,000 samples a
 - Thermal noise: a floor set by resistance and bandwidth: Equation — v_n = √(4kTRB), T, R and B on dials, k fixed; graphed against R on log axes
 - The cost of high impedance: Equation — the centrepiece Equation with R stepped from 10 kΩ to 1 MΩ, beside D1·040's loaded divider
 - Independent noise adds as root-sum-of-squares: Equation — v_total = √(v₁² + v₂²) with two dials (D1·020's RSS card, reused). Then Coding Bench

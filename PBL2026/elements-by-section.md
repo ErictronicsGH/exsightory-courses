@@ -231,8 +231,8 @@ Plus on every card: wall text and **Flow**. Not authored, because the compiler e
 
 | # | Card | What the wall shows (bench) | Learner action | Also |
 |---|---|---|---|---|
-| 1 | The last digit will not stand still | Coding Bench: `bobble`: a modelled 12-bit converter reading a perfectly steady input set at 2047.4 LSB, with seeded Gaussian… | Predict–observe–explain | S7 |
-| 2 | Bobble at a threshold | Coding Bench: `threshold`: the `bobble` stream (input 2047.4 LSB, σ = 0.3 LSB, 1,000 samples a second) into `if (code >= 204… | Predict–observe–explain | S53 |
+| 1 | The last digit will not stand still | Coding Bench: `bobble`: a modelled 12-bit converter reading a perfectly steady input set at 2047.9 LSB, with seeded Gaussian… | Predict–observe–explain | S7 |
+| 2 | Bobble at a threshold | Coding Bench: `threshold`: the `bobble` stream (input 2047.9 LSB, σ = 0.3 LSB, 1,000 samples a second) into `if (code >= 204… | Predict–observe–explain | S53 |
 | 3 | Thermal noise: a floor set by resistance and bandwidth | ★ Equation Bench: v_n = √(4kTRB), T, R and B on dials, k fixed; | Predict–observe–explain, Numeric answer | S52, S10 |
 | 4 | The cost of high impedance | Equation Bench: the centrepiece Equation with R stepped from 10 kΩ to 1 MΩ, beside D1·040's loaded divider and D1·070's settli… | Numeric answer |  |
 | 5 | Independent noise adds as root-sum-of-squares | Equation Bench: v_total = √(v₁² + v₂²) with two dials (D1·020's RSS card, reused). | Predict–observe–explain |  |

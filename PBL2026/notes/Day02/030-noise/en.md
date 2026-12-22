@@ -21,23 +21,23 @@ concepts: [noise]
 ## The last digit will not stand still
 
 On a digital readout the least significant digit often flips back and forth between two values:
-the last-digit bobble. It happens when the actual value sits midway between the two indicated values.
+the last-digit bobble. It happens when the actual value sits at the boundary between the two indicated values.
 
 <!-- PLAN
-SHOW     Coding Bench — `bobble`: a modelled 12-bit converter reading a perfectly steady input set at 2047.4
-         LSB, with seeded Gaussian noise of σ (in LSB) added before rounding; the screen shows the codes
+SHOW     Coding Bench — `bobble`: a modelled 12-bit converter reading a perfectly steady input set at 2047.9
+         LSB, with seeded Gaussian noise of σ (in LSB) added before the course's truncating converter; the screen shows the codes
          scrolling, the latest one large, and a live histogram. Drive: σ = 0 (the code sits at 2047) → σ =
-         0.3 LSB (2047 and 2048, roughly 63 % and 37 %) → σ = 1 LSB (four or five codes) → back to 0.3 and move
-         the input to 2047.0 (the bobble mostly stops) and to 2047.5 (half and half).
+         0.3 LSB (2047 and 2048, roughly 63 % and 37 %) → σ = 1 LSB (four codes carry most of it, six show) → back to 0.3 and move
+         the input to 2047.5 (the bobble mostly stops) and to 2048.0 (half and half).
          Look for: the bobble depending on where the value sits between two codes as much as on the noise.
          Status: needs Coding Bench: `bobble` (ADC model with seeded noise, scrolling codes, histogram)
 ASK      poe (before the statement) — "The input is not changing at all. So why is the last digit?"
          options: The input is changing a little after all | The converter is faulty | Noise, and a value
          sitting between two codes | The firmware is printing it wrong
          answer: Noise, and a value sitting between two codes
-         reveal: σ to 0 and the digit freezes; σ back to 0.3 and it bobbles; input to 2047.0 and it calms
+         reveal: σ to 0 and the digit freezes; σ back to 0.3 and it bobbles; input to 2047.5 and it calms
          explain: Noise smaller than a step changes the code only when the value is near a boundary, so the
-         same noise bobbles a reading at 2047.5 and barely touches one at 2047.0.
+         same noise bobbles a reading at 2048.0 and barely touches one at 2047.5.
          depth: understand    practice: constructing explanations
 HARVEST  S7 — "Yesterday, on the meter, there was a last digit that would not sit still, and we filed it as a
          reading error. Here is what it is: noise, and a value that sits between two codes."
@@ -46,7 +46,7 @@ HARVEST  S7 — "Yesterday, on the meter, there was a last digit that would not 
 ```flow
 The code has left the converter, crossed the bus, and arrived in our firmware. So let us look at it.
 
-[[demo]] Noise & averaging widget — a perfectly steady input, and the code it produces.
+[[demo]] Coding Bench: a perfectly steady input, and the code it produces.
 
 [[ask]] The input is not changing at all. So why is the last digit?
 
@@ -54,7 +54,8 @@ The code has left the converter, crossed the bus, and arrived in our firmware. S
 
 There is a reading error we see on digital readouts called the **last-digit bobble**. On digital
 displays, the least significant digit will often flip back and forth between two values. This
-happens when the actual voltage is midway between the two indicated voltages.
+happens when the actual voltage sits at the boundary between the two: midway between the indicated
+voltages on a display that rounds, right on the upper one on a converter that truncates, like ours.
 
 We are going to meet noise exactly where you meet it on your own bench: in the code, in that
 flickering last digit. And then we are going to trace it back up the path, stage by stage, to where
@@ -69,10 +70,10 @@ Bobble matters most when an action is taken as a value crosses a threshold. A re
 above and below the critical value turns a measurement problem into a decision problem.
 
 <!-- PLAN
-SHOW     Coding Bench — `threshold`: the `bobble` stream (input 2047.4 LSB, σ = 0.3 LSB, 1,000 samples a
+SHOW     Coding Bench — `threshold`: the `bobble` stream (input 2047.9 LSB, σ = 0.3 LSB, 1,000 samples a
          second) into `if (code >= 2048) relay = ON; else relay = OFF;`, the relay drawn as a lamp beside a
          counter of switchings per second. Drive: input well below the set point (lamp steady) → input at
-         2047.4 (lamp flickers, counter near 470 a second) → σ = 0 (lamp steady again).
+         2047.9 (lamp flickers, counter near 470 a second) → σ = 0 (lamp steady again).
          Look for: a steady input making hundreds of decisions a second.
          Status: needs Coding Bench: `threshold` (reuses `bobble`'s ADC model)
 ASK      poe (before the statement) — "Your firmware switches a relay when the reading crosses a set point,
@@ -121,19 +122,19 @@ ASK      poe (before the re-runs) — "Raise the resistance a hundredfold. Then 
          options: × 100, then × 4 | × 10, then × 2 | × 100, then × 2 | Unchanged both times
          answer: × 10, then × 2
          reveal: the Equation's R and B dials, then the four marked points
-         explain: Thermal noise power is 4kTRB, so its voltage grows as the square root of resistance and of
-         bandwidth.
+         explain: The mean-square thermal noise voltage is 4kTRB, so the voltage grows as the square root of
+         resistance and of bandwidth.
          depth: understand    practice: developing models
 ASK      numeric (after the reveal) — "10 kΩ at 300 K, over a 10 kHz bandwidth: what is the thermal noise, in
          µV RMS?"
          answer: 1.29 µV ± 0.05 µV
          reveal: the Equation's worked example
          explain: √(4 × 1.38×10⁻²³ × 300 × 10⁴ × 10⁴) ≈ 1.29 µV, about 1/600 of a 12-bit, 3.3 V step (806 µV)
-         but a sixth of the ADS1115's 7.8 µV step, so on an MCU's own converter most of the bobble comes from
+         but, over the same bandwidth, a sixth of the ADS1115's 7.8 µV step, so on an MCU's own converter most of the bobble comes from
          elsewhere.
          depth: use    practice: computational thinking
 HARVEST  S52 — "The ADS1115's table, explained: a faster data rate means a wider bandwidth, and noise grows as
-         the square root of bandwidth."
+         the square root of bandwidth, wherever it stands above one count."
 HARVEST  S10 — "On Day 1 we said analog does not mean accurate. Here is the part of that no design removes:
          every resistor at room temperature is a noise source."
 -->
@@ -154,7 +155,7 @@ result do each time?
 twice the noise.
 
 Every resistor above absolute zero makes noise. Its electrons jiggle with heat, and that random motion
-appears as a tiny random voltage across the resistor. The noise power is 4kTRB: Boltzmann's constant,
+appears as a tiny random voltage across the resistor. The mean-square noise voltage is 4kTRB: Boltzmann's constant,
 the absolute temperature, the resistance, and the bandwidth you measure over. The voltage is the
 square root of that, which is why it grows as the square root of R and of B.
 
@@ -168,7 +169,7 @@ derived, not asserted.
 
 About 1.3 µV RMS. Now compare it with one step of a 12-bit converter on 3.3 V: about 806 µV. The
 resistor's thermal noise is roughly a six-hundredth of a step. On the ADS1115's most sensitive range,
-though, one step is 7.8 µV, and the same noise is about a sixth of it.
+though, one step is 7.8 µV, and over the same bandwidth the same noise is about a sixth of it.
 
 So on your microcontroller's own converter, most of the flicker comes from somewhere else: the
 converter's own noise, the supply, the board. Thermal noise is the floor, not the whole story.
@@ -207,7 +208,7 @@ ASK      numeric (before the statement) — "A 1 MΩ source instead of 10 kΩ, s
 On Day 1 we met high source impedances, in dividers and in sensors themselves, and we learnt to
 count their cost: in loading (040) and in acquisition time (070).
 
-[[ask]] Given what `.noise` just showed us, what else did those high resistances cost?
+[[ask]] Given what the equation just showed us, what else did those high resistances cost?
 
 [[pause]]
 
@@ -231,7 +232,8 @@ root of the sum of their squares (RSS).
 
 <!-- PLAN
 SHOW     Equation — v_total = √(v₁² + v₂²) with two dials (D1·020's RSS card, reused). Then Coding Bench
-         `bobble` with a second, independent seeded noise source and a measured-σ readout. Drive: v₂ = 0 →
+         `bobble` with a second, independent seeded noise source and a measured-σ readout, run at 3 LSB per
+         source so that the converter's own step does not mask the rule. Drive: v₂ = 0 →
          v₂ = v₁ (measured σ 1.41 × one source) → v₂ = 3·v₁ (3.16 × v₁: the smaller one nearly vanishes).
          Look for: equal sources giving √2, not 2.
          Status: ready (Equation) · needs Coding Bench: `bobble` with a second noise source and σ readout
@@ -313,8 +315,8 @@ for the ADC's ground pin, both land at the far end of one short piece of track, 
 meter has no wire to the load. The only thing they share is that piece of track.
 
 That is coupling through a shared impedance. The load's current flows through copper the measurement
-also uses as its reference, and the voltage that current makes is added to the reading. On a real
-board the load switches thousands of times a second, so the reading carries a pattern that follows the
+also uses as its reference, and the voltage that current makes ends up in the reading. On a real
+board the load may switch many times a second, even thousands, so the reading carries a pattern that follows the
 switching: a motor, a relay, a PWM-dimmed LED, a radio transmitting.
 ```
 
@@ -331,7 +333,7 @@ SHOW     Electronics — the same `ground-return` fixture with the Voltage overl
          Look for: a voltage across "ground".
          Status: ready (the `ir_drop` reveal exists on trace-cu-0r5mm, as in `net-sizing`)
 SEED     plants S23 — "Return current makes a voltage in the ground path, and the converter reads it as signal.
-         Keep that sentence. This afternoon ground gets a module of its own, and we put a number on it."
+         Keep that sentence. Later today ground gets a module of its own, and we put a number on it."
 -->
 
 <!-- FILLED 2026-10-07: drafted from training-overview Day 2 Module 1; tutor to review -->
@@ -344,7 +346,7 @@ ground. Return current makes a voltage in the ground path, and the converter rea
 
 Keep that sentence.
 
-We will come back to this one this afternoon, when ground gets a module of its own.
+We will come back to this one later today, when ground gets a module of its own.
 
 [[transition]] So noise is everywhere on the path, some of it from physics and some of it from us.
 So far we have treated it as the enemy. Next, the firmware starts to *use* it: averaging, and the
