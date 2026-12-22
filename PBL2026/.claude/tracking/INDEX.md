@@ -20,8 +20,8 @@ One line each. Status: `done` · `in-progress` · `paused` · `not-started` · `
 | U018 | Bench specs, D1·090 The reference voltage, and ratiometric measurement (30 min) | done | U002, U003 |
 | U019 | Bench specs, D2·010 The code leaves the converter: open-drain, pull-ups and I²C (30 min) | done | U002, U003 |
 | U020 | Bench specs, D2·020 External ADCs as a design choice: ADS1115 and INA226 (30 min) | done | U002, U003 |
-| U021 | Bench specs, D2·030 Noise: thermal, coupled and self-inflicted (35 min) | in-progress | U002, U003 |
-| U022 | Bench specs, D2·040 Oversampling, dither and digital filtering (40 min) | not-started | U002, U003 |
+| U021 | Bench specs, D2·030 Noise: thermal, coupled and self-inflicted (35 min) | done | U002, U003 |
+| U022 | Bench specs, D2·040 Oversampling, dither and digital filtering (40 min) | in-progress | U002, U003 |
 | U023 | Bench specs, D2·050 Scaling, calibration and the maths that loses your precision (35 min) | not-started | U002, U003 |
 | U024 | Bench specs, D2·060 Lab: the DC chain end to end, ideal vs non-ideal (25 min) | not-started | U002, U003 |
 | U025 | Bench specs, D2·070 AC as the quantity: RMS and crest factor (30 min) | not-started | U002, U003 |
