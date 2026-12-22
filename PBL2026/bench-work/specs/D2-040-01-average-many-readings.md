@@ -12,7 +12,7 @@ optional_benches: []
 real_thing: "a firmware loop averaging N readings of the course's 12-bit converter"
 minutes: 1
 card_minutes: 2.2
-status: spec-ready   # owner 2026-12-22: "Apply all recommended" (F1–F13, D1–D4); text proposals T1, T3 and T5 are optional
+status: spec-ready   # owner 2026-12-22: "Apply all recommended" (F1–F13, D1–D4); text proposals T1, T3 and T5 declined, the Flow stays as it is
 learner_action: flash quiz
 predictions: []
 seeds: [S58]
@@ -244,7 +244,7 @@ The program as four recorded text cells, one per N, on the released bench; or th
 
 ## 14. Findings for the owner
 
-**Text proposal T1 (not accuracy).** The Flow ends on the question; nothing is scripted for the answer or for S58's harvest. A draft for the owner: *"[[reveal]] The spread. The centre never moved. Four times the readings, half the spread, every time. The INA226 had an averaging register, from 1 to 1024. This is what it does."* (30 words.)
+**Text proposal T1 (not accuracy): declined** (owner, 2026-12-22: *"Leave them out"*); the presenter speaks these moments unscripted. The record: The Flow ends on the question; nothing is scripted for the answer or for S58's harvest. A draft for the owner: *"[[reveal]] The spread. The centre never moved. Four times the readings, half the spread, every time. The INA226 had an averaging register, from 1 to 1024. This is what it does."* (30 words.)
 
 ## 15. Acceptance: how we know it is built right
 

@@ -51,3 +51,4 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
   **Left with the owner, optional, not accuracy**: T1 (card 1: 30 words for the reveal and S58), T3 (card 5: 36 words for the reveal
   and S24), T5 (card 7: a bare `[[demo]]` cue for the relay); each in its spec's §14. The parked appendix of `transcript.en.md` still
   calls the geometric mean of the cedis example the median (its own CHECK note says so; not taught live). D3·070-F1 logged for U034.
+- 2026-12-22 (T1, T3, T5): owner *"Leave them out"*. No text added to cards 1, 5 or 7; nothing of U022 is left with the owner.

@@ -12,7 +12,7 @@ optional_benches: []
 real_thing: "a quiet input with dither added before the course's 12-bit converter"
 minutes: 1.8
 card_minutes: 2.7
-status: spec-ready   # owner 2026-12-22: "Apply all recommended" (F1–F13, D1–D4); text proposals T1, T3 and T5 are optional
+status: spec-ready   # owner 2026-12-22: "Apply all recommended" (F1–F13, D1–D4); text proposals T1, T3 and T5 declined, the Flow stays as it is
 learner_action: predict–observe–explain
 predictions: []
 seeds: [S7]

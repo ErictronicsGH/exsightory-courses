@@ -12,7 +12,7 @@ optional_benches: []
 real_thing: "three firmware filters on one stream, and D2·030's relay line fed by each"
 minutes: 2.3
 card_minutes: 3.2
-status: spec-ready   # owner 2026-12-22: "Apply all recommended" (F1–F13, D1–D4); text proposals T1, T3 and T5 are optional
+status: spec-ready   # owner 2026-12-22: "Apply all recommended" (F1–F13, D1–D4); text proposals T1, T3 and T5 declined, the Flow stays as it is
 learner_action: predict–observe–explain
 predictions: []
 seeds: [S53]
@@ -357,7 +357,7 @@ The three programs' text output carries every figure; or the three stills from t
 
 ## 14. Findings for the owner
 
-**Text proposal T5 (not accuracy).** The relay's run (D4) has no cue in the Flow. Proposed: a bare `[[demo]]` before *"Remember the relay chattering…"*; no word changes.
+**Text proposal T5 (not accuracy): declined** (owner, 2026-12-22: *"Leave them out"*); the presenter speaks these moments unscripted. The record: The relay's run (D4) has no cue in the Flow. Proposed: a bare `[[demo]]` before *"Remember the relay chattering…"*; no word changes.
 
 ## 15. Acceptance: how we know it is built right
 

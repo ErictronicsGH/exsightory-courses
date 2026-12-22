@@ -12,7 +12,7 @@ optional_benches: []
 real_thing: "seven codes from the course's converter, in a firmware buffer"
 minutes: 1.1
 card_minutes: 2.5
-status: spec-ready   # owner 2026-12-22: "Apply all recommended" (F1–F13, D1–D4); text proposals T1, T3 and T5 are optional
+status: spec-ready   # owner 2026-12-22: "Apply all recommended" (F1–F13, D1–D4); text proposals T1, T3 and T5 declined, the Flow stays as it is
 learner_action: numeric answer
 predictions: []
 seeds: [S24]
@@ -203,7 +203,7 @@ The program and its text output, which carries every number.
 
 ## 14. Findings for the owner
 
-**Text proposal T3 (not accuracy).** The Flow ends on the pause; the answer and S24's seed have no words. A draft: *"[[reveal]] The mean is 2047.43. The median and the mode are both 2047. Three answers to one question: what is the typical value? After the break a fourth one turns up, and the mains is quoted in it."* (36 words.)
+**Text proposal T3 (not accuracy): declined** (owner, 2026-12-22: *"Leave them out"*); the presenter speaks these moments unscripted. The record: The Flow ends on the pause; the answer and S24's seed have no words. A draft: *"[[reveal]] The mean is 2047.43. The median and the mode are both 2047. Three answers to one question: what is the typical value? After the break a fourth one turns up, and the mains is quoted in it."* (36 words.)
 
 ## 15. Acceptance: how we know it is built right
 

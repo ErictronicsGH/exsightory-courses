@@ -12,7 +12,7 @@ optional_benches: []
 real_thing: "the relation n = log₄ N for averaged independent samples"
 minutes: 1.6
 card_minutes: 4.3
-status: spec-ready   # owner 2026-12-22: "Apply all recommended" (F1–F13, D1–D4); text proposals T1, T3 and T5 are optional
+status: spec-ready   # owner 2026-12-22: "Apply all recommended" (F1–F13, D1–D4); text proposals T1, T3 and T5 declined, the Flow stays as it is
 learner_action: predict–observe–explain, numeric answer
 predictions: []
 seeds: [S19, S20, S54]

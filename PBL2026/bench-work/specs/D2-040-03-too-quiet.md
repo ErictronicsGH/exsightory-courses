@@ -12,7 +12,7 @@ optional_benches: []
 real_thing: "256 readings of the course's 12-bit converter, averaged in firmware"
 minutes: 2.1
 card_minutes: 2.9
-status: spec-ready   # owner 2026-12-22: "Apply all recommended" (F1–F13, D1–D4); text proposals T1, T3 and T5 are optional
+status: spec-ready   # owner 2026-12-22: "Apply all recommended" (F1–F13, D1–D4); text proposals T1, T3 and T5 declined, the Flow stays as it is
 learner_action: predict–observe–explain
 predictions: []
 seeds: []
