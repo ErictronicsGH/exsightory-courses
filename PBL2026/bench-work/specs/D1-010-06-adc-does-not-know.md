@@ -159,7 +159,7 @@ on the same circuit: 8.996 kΩ → 1.563 V → 1939, card 5's F6.)
 **The seven, under their stages**: *the sensor* and *the sensor's characteristics* belong to SENSOR (the
 temperature-to-resistance curve); *the signal conditioning* to CONDITIONING (the divider, any gain);
 *the ADC reference* and *the ADC configuration* to the converter; *calibration* and *scaling* to FIRMWARE
-(D2·050 splits FIRMWARE into filter → calibrate → scale, at the same place on the library).
+(D2·050 splits FIRMWARE into filter → scale → calibrate, at the same place on the library).
 
 **Section D, Draw rows**
 - [x] Proportions: a block diagram, *not to scale*.

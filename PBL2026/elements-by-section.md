@@ -255,20 +255,20 @@ Plus on every card: wall text and **Flow**. Not authored, because the compiler e
 
 ### 2·050 Scaling, calibration and the maths that loses your precision · 35 min
 
-**Elements:** Draw Bench ×3, Predict–observe–explain ×3, Figure Bench ×2, Plot Bench ×2, Coding Bench ×2, Poll ×1, Equation Bench ×1, Checkpoint ×1, Numeric answer ×1, Analogy ×1, Multi-select ×1.
+**Elements:** Draw Bench ×3, Predict–observe–explain ×3, Maths Bench ×3, Figure Bench ×2, Coding Bench ×2, Poll ×1, Checkpoint ×1, Numeric answer ×1, Analogy ×1, Multi-select ×1.
 
 | # | Card | What the wall shows (bench) | Learner action | Also |
 |---|---|---|---|---|
-| 1 | The code has arrived | Draw Bench: the course path drawing with FIRMWARE lit and split into its three boxes, filter → calibrate → scale, the filt… | — |  |
+| 1 | The code has arrived | Draw Bench: the course path drawing with FIRMWARE lit and split into its three boxes, filter → scale → calibrate, the filt… | — |  |
 | 2 | "Conversion" means many things | Figure Bench: nine small cards, one per kind of conversion (transduction, conditioning, ADC, DAC, unit, scaling, calibration… | Poll |  |
 | 3 | Unit conversion is not ADC conversion | Show: None: the three examples are the card. | — |  |
-| 4 | Scaling: from code to engineering unit | Equation Bench: the scaling chain with each stage coloured to its place on the path: V = code × V_ref / 4096, then T = (V − V₀… | — | S1 |
-| 5 | Nonlinear sensors: compensate, don't straighten | Plot Bench: a 10 kΩ NTC (β = 3950) in a divider with 10 kΩ from 3.3 V, the divider voltage against temperature from 0 to 1… | — | S11 |
+| 4 | Scaling: from code to engineering unit | Maths Bench: Graph: the scaling chain with each stage coloured to its place on the path: V = code × V_ref / 4096, then T = (V − V₀… | — | S1 |
+| 5 | Nonlinear sensors: compensate, don't straighten | Maths Bench: Graph: the course's 10 kΩ NTC (β = 3950) under 10 kΩ on 3.3 V, its voltage against temperature, and the error in °C… | — | S11 |
 | 6 | Real systems are never ideal | Draw Bench: the course path drawing, each departure the room names pinned to its stage as it is called out. | Checkpoint | S10 |
-| 7 | Calibration: compare with a known reference | ★ Plot Bench: the calibration table as a data series, reference 0, 25, 50, 75 °C against indication 1.8, 26.2, 51.1, 76.5 °C… | Predict–observe–explain | S2 |
+| 7 | Calibration: compare with a known reference | ★ Maths Bench: Graph: the calibration table as a data series, reference 0, 25, 50, 75 °C against indication 1.8, 26.2, 51.1, 76.5 °C… | Predict–observe–explain | S2 |
 | 8 | What two points can fix | Coding Bench: `two-point`: a modelled temperature channel whose raw indication follows the table (offset, a −0.4 % gain erro… | Predict–observe–explain, Numeric answer | S21, S22, S55 |
 | 9 | Calibration is not correction | Draw Bench: Reference → Compare → Characterise error → Establish relationship → Apply correction, five boxes drawn left to… | — | Analogy |
-| 10 | Code, indication, corrected value, result | Figure Bench: the chain 3102 → 72.4 °C → calibration correction → 71.8 °C, with numbered labels (code, indication, corrected… | Predict–observe–explain |  |
+| 10 | Code, indication, corrected value, result | Figure Bench: the chain 3102 → 75.7 °C → calibration correction → 74.2 °C, with numbered labels (code, indication, corrected… | Predict–observe–explain |  |
 | 11 | Four ways to write one conversion | Coding Bench: `four-ways`: one conversion, code → millivolts at 3.3 V and 12 bits, written four ways and run on a modelled 8… | Multi-select | S54, Staged fault |
 
 ### 2·060 Lab: the DC chain end to end, ideal vs non-ideal · 25 min

@@ -10,7 +10,7 @@ concepts: [oversampling, digital-filtering]
 
 # Oversampling, dither and digital filtering
 
-<!-- PATH: [ … → DIGITAL INTERFACE → **FIRMWARE: filter** → calibrate → scale → NUMBER ]
+<!-- PATH: [ … → DIGITAL INTERFACE → **FIRMWARE: filter** → scale → calibrate → NUMBER ]
      TOOL: Coding Bench (centrepiece: `oversample` — noisy, too quiet, dithered; `filters` — mean, median,
            moving average, IIR, median filter) · Maths Bench's Graph (N = 4ⁿ and what it costs in time).
      SOURCES: transcripts/Chapter 13 - factors_in_making_measurements.md ("Techniques to reduce the effect

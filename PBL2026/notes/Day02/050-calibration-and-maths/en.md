@@ -10,9 +10,9 @@ concepts: [scaling, calibration, fixed-point-maths]
 
 # Scaling, calibration and the maths that loses your precision
 
-<!-- PATH: [ … → DIGITAL INTERFACE → FIRMWARE: filter → **calibrate → scale** → **NUMBER** ]
-     TOOL: Plot (centrepiece: the calibration table with a linear fit and its residuals; the NTC curve) ·
-           Coding Bench (`two-point`, `four-ways`) · Equation (the scaling chain) · Draw (the path's firmware
+<!-- PATH: [ … → DIGITAL INTERFACE → FIRMWARE: filter → **scale → calibrate** → **NUMBER** ]
+     TOOL: Maths Bench's Graph (centrepiece: the calibration table with a linear fit and its residuals;
+           the NTC curve; the scaling chain) · Coding Bench (`two-point`, `four-ways`) · Draw (the path's firmware
            stage; the calibration chain) · Figure (kinds of conversion; code → indication → result).
      SOURCES: transcripts/Chapter 11 - Conversion.md (opening, the kinds of conversion, §18, §19);
               Chapter 12 - Calibration.md; Chapter 03 - Signal conditioning.md "Linearization";
@@ -26,8 +26,8 @@ Now that the data has reached the microcontroller, we can compute on it, and rel
 representation to the physical quantity we are actually interested in.
 
 <!-- PLAN
-SHOW     Draw — the course path drawing with FIRMWARE lit and split into its three boxes, filter → calibrate
-         → scale, the filtered code from 040 arriving at "calibrate". Look for: the code one stage from being
+SHOW     Draw — the course path drawing with FIRMWARE lit and split into its three boxes, filter → scale
+         → calibrate, the filtered code from 040 arriving at "scale". Look for: the code one stage from being
          a number.
          Status: needs Draw: path drawing, firmware stage split into three steps (reuse)
 -->
@@ -131,7 +131,8 @@ The context tells us what kind of conversion is actually taking place.
 
 ## Unit conversion is not ADC conversion
 
-10 m → 1,000 cm changes only the unit. 2.5 V → code 3102 is a measurement represented digitally.
+10 m → 1,000 cm changes only the unit. About 2.5 V → code 3102 is a measurement represented
+digitally.
 Temperature → thermistor resistance is a sensor relationship. Not every conversion is a unit
 conversion.
 
@@ -145,7 +146,7 @@ This distinction deserves special attention.
 Consider **10 m → 1,000 cm**. The physical quantity is still **length**. Only the unit used to express
 it has changed.
 
-Now consider **2.5 V → ADC code 3102**. That is different. The analog voltage has been **measured and
+Now consider **about 2.5 V → ADC code 3102**. That is different. The analog voltage has been **measured and
 represented digitally**.
 
 Now consider **temperature → thermistor resistance**. That is different again. The sensor establishes
@@ -167,12 +168,12 @@ sensor relationship, to the physical quantity and its unit. For a simple linear 
 scaling equation.
 
 <!-- PLAN
-SHOW     Equation — the scaling chain with each stage coloured to its place on the path: V = code × V_ref /
-         4096, then T = (V − V₀) / S. Worked example: a linear sensor with V₀ = 500 mV at 0 °C and S =
+SHOW     Maths Bench: Graph — the scaling chain with each stage coloured to its place on the path:
+         V = code × V_ref / 4096, then T = (V − V₀) / S. Worked example: a linear sensor with V₀ = 500 mV at 0 °C and S =
          10 mV/°C on a 3.3 V, 12-bit converter: code 1241 → 1.000 V → 50.0 °C. Drive: change V_ref from 3.3 V
          to 3.0 V and watch the same code become a different temperature.
          Look for: the code meaning nothing until every stage's constant is known.
-         Status: ready
+         Status: needs Maths Bench: Graph work `scaling-chain`
 HARVEST  S1 — "On Day 1 the driver from Kumasi to Accra never asked why his passengers travelled. Here is who
          does ask: the scaling equation is where the code finally learns what it means."
 -->
@@ -201,7 +202,7 @@ quantity the engineer or user actually wants.**
 A value such as **3102** has little meaning by itself. We need to know **what produced it, how it was
 measured, what reference and scaling were used, and how the sensor relates the electrical signal to
 the physical quantity**. Only then can we turn the raw digital representation into something
-meaningful, such as **72.4 °C**.
+meaningful, such as **75.7 °C**, for a sensor whose 0 to 100 °C fills the converter's range.
 
 And this brings us back to the larger measurement chain:
 
@@ -221,11 +222,13 @@ Linearisation does not make the sensor itself linear; it compensates so that the
 a predictable result.
 
 <!-- PLAN
-SHOW     Plot — a 10 kΩ NTC (β = 3950) in a divider with 10 kΩ from 3.3 V, the divider voltage against
-         temperature from 0 to 100 °C as data points every 10 °C, with a linear fit and then a quadratic fit;
-         the straight line through the end points as a curve. Look for: the curve bowing away from the line
-         and the quadratic following it much more closely: firmware fits the system, not the sensor.
-         Status: ready
+SHOW     Maths Bench: Graph — the course's 10 kΩ NTC (β = 3950) under 10 kΩ on 3.3 V (030's divider), its voltage
+         against temperature from 0 to 100 °C with data points every 10 °C, and beside it the error in °C of the
+         temperature the firmware would report. Drive: the straight line through the end points (up to 22 °C out) →
+         the best straight line (15 °C) → a quadratic (7 °C) → the thermistor's own equation (none, in this model).
+         Look for: the curve bowing away from the line; the quadratic closer, but still up to 7 °C out when hot; the
+         thermistor's own equation or a lookup table is what firmware uses.
+         Status: needs Maths Bench: Graph work `ntc-linearise`
 HARVEST  S11 — "On Day 1 the last of the five defences against interference was mathematical correction:
          measure the interfering variable, compensate in firmware, the smart sensor's trick. This is where it
          lives."
@@ -306,14 +309,14 @@ reference, repeated at several points across the range. Plotted against the inpu
 the calibration curve.
 
 <!-- PLAN
-SHOW (centrepiece) Plot — the calibration table as a data series, reference 0, 25, 50, 75 °C against
+SHOW (centrepiece) Maths Bench: Graph — the calibration table as a data series, reference 0, 25, 50, 75 °C against
          indication 1.8, 26.2, 51.1, 76.5 °C, with the ideal line y = x as a curve, then a linear fit with R²,
          then the residuals (indication − fit) as a second series on their own axis.
          Drive: points → ideal line (every point above it) → linear fit (offset 1.55 °C, slope 0.996,
          R² = 0.9999) → residuals (+0.25, −0.25, −0.25, +0.25 °C).
          Look for: offset and gain read straight off the fitted line, and a bow left over that no straight
          line can take out.
-         Status: ready
+         Status: needs Maths Bench: Graph work `calibration-line`
 ASK      poe (before the fit is drawn) — "Work out the error on each row. Is it a constant offset, or does it
          change across the range?"
          options: A constant offset | It grows steadily across the range | It changes, but not steadily |
@@ -375,15 +378,18 @@ The exact calibration process depends on the instrument and the quantity being m
 
 ## What two points can fix
 
-Offset and gain errors are separately correctable; INL and DNL are not. Two-point calibration
-measures offset and gain, and the firmware stores the constants.
+Offset and gain errors are separately correctable; INL and DNL are not, by any pair of constants.
+Two-point calibration measures offset and gain, and the firmware stores the constants.
 
 <!-- PLAN
 SHOW     Coding Bench — `two-point`: a modelled temperature channel whose raw indication follows the table
          (offset, a −0.4 % gain error, a small bow), plus a V_ref setting; the program takes two reference
          points, computes and stores offset and gain, and prints corrected readings at 0, 25, 50 and 75 °C with
-         their errors. Drive: points at 0 and 75 °C (errors 0, −0.5, −0.5, 0 °C) → points at 25 and 50 °C
-         instead (+0.5, 0, 0, +0.5 °C) → V_ref set 1 % high: every raw voltage 1 % low → recalibrate: back.
+         their errors; beside it, the corrected error drawn at every temperature.
+         Drive: points at 0 and 75 °C (errors 0, −0.5, −0.5, 0 °C) → points at 25 and 50 °C
+         instead (+0.5, 0, 0, +0.5 °C) → V_ref set 1 % high: every raw voltage 1 % low
+         (corrected errors −0.5, −1.3, −1.5, −1.3 °C) → recalibrate: back, both constants moved
+         (offset 1.80 → 1.29 °C, gain 0.996 → 0.986: 500 mV at 0 °C makes 1 % a shift as well as a tilt).
          Look for: two constants removing the line's errors wherever the points are put, and the bow moving
          to wherever they are not.
          Status: needs Coding Bench: `two-point`
@@ -403,9 +409,10 @@ ASK      numeric (after the demo) — "Calibrate at 0 °C and 75 °C, where the 
          0.5 °C left over is the bend that two points cannot straighten.
          depth: use    practice: computational thinking
 HARVEST  S21 — "Yesterday: offset and gain shift and tilt the line, INL and DNL bend it. Two points put the
-         line back. The bow left behind is this system's INL, and no pair of constants removes it."
+         line back. The bow left behind is this system's nonlinearity, the same kind of error as the
+         converter's INL, and no pair of constants removes it."
 HARVEST  S22 — "Reference error passes through one-for-one, we said: a reference 1 % high makes every reading
-         1 % low. That is a pure gain error, so the gain constant absorbs it."
+         1 % low. In volts that is a pure gain error, and it holds still, so recalibrating absorbs it."
 SEED     plants S55 — "Keep this card's question for the lab: which of the errors we inject can two points
          remove, and which will still be there afterwards?"
 -->
@@ -418,7 +425,7 @@ error?
 
 [[pause]]
 
-[[demo]] Firmware sandbox — two reference points in, two constants out, and the corrected readings
+[[demo]] Coding Bench: two reference points in, two constants out, and the corrected readings
 across the whole range.
 
 [[reveal]] One point for an offset. Two for an offset and a gain. A straight line has two unknowns,
@@ -441,7 +448,7 @@ Yesterday we read an ADC's error table: offset and gain shift and tilt the line;
 and make its steps unequal. Offset and gain are separately correctable. INL and DNL are what remains.
 
 [[demo]] One more. Set the reference 1 % high, and every raw voltage reads 1 % low: reference error,
-passing through one-for-one. Recalibrate, and the gain constant absorbs it.
+passing through one-for-one. Recalibrate, and the two constants absorb it.
 
 Keep this question for the lab: which of the errors we inject can two points remove, and which will
 still be there afterwards?
@@ -458,9 +465,9 @@ knowledge to compensate. A calibrated system has not made every error disappear.
 SHOW     Draw — Reference → Compare → Characterise error → Establish relationship → Apply correction, five
          boxes drawn left to right, the last arrow dashed (if required).
          Status: needs Draw: calibration chain, five boxes, last arrow dashed
-ANALOGY  A watch you find is three minutes fast. Finding that out is calibration; adding three minutes in your
-         head, or setting the watch, is correction, and you might do neither. It maps the separation; it breaks
-         because a watch's error is a pure offset, with no gain and no bend.
+ANALOGY  A watch you find is three minutes fast. Finding that out is calibration; taking three minutes off in
+         your head, or setting the watch, is correction, and you might do neither. It maps the separation; it breaks
+         because this watch is only offset: it has no gain error and no bend.
 -->
 
 ```flow
@@ -481,19 +488,19 @@ and the quantity being measured, and we can use that information to improve the 
 
 ## Code, indication, corrected value, result
 
-ADC code 3102 → calculated indication 72.4 °C → calibration correction → measurement result 71.8 °C.
+ADC code 3102 → calculated indication 75.7 °C → calibration correction → measurement result 74.2 °C.
 The number from the ADC is not automatically the final measurement.
 
 <!-- PLAN
-SHOW     Figure — the chain 3102 → 72.4 °C → calibration correction → 71.8 °C, with numbered labels (code,
+SHOW     Figure — the chain 3102 → 75.7 °C → calibration correction → 74.2 °C, with numbered labels (code,
          indication, corrected result) hidden until after the prediction.
          Status: needs asset: chain SVG with three hidden labels (ours to draw)
-ASK      poe (before the labels appear) — "3102, 72.4 °C, 71.8 °C: which one is the measurement result?"
-         options: 3102 | 72.4 °C | 71.8 °C
-         answer: 71.8 °C
+ASK      poe (before the labels appear) — "3102, 75.7 °C, 74.2 °C: which one is the measurement result?"
+         options: 3102 | 75.7 °C | 74.2 °C
+         answer: 74.2 °C
          reveal: the Figure's labels
-         explain: 3102 is the code, 72.4 °C the indication scaling computes from it, and 71.8 °C what remains
-         after the calibration correction is applied.
+         explain: 3102 is the code, 75.7 °C the indication scaling computes from it, and 74.2 °C what remains
+         after the calibration correction, (75.7 − 1.8) / 0.996, is applied.
          depth: use    practice: constructing explanations
 -->
 
@@ -507,8 +514,8 @@ which is the indication, and which is the result?
 
 [[pause]]
 
-**Sensor output → electrical signal → ADC code: 3102 → calculated indication: 72.4 °C → calibration
-correction → measurement result: 71.8 °C**
+**Sensor output → electrical signal → ADC code: 3102 → calculated indication: 75.7 °C → calibration
+correction → measurement result: 74.2 °C**
 
 The exact sequence will depend on the measurement system, but the important idea is that the number
 coming directly from the ADC is not automatically the final measurement. The ADC gives us a **digital
@@ -532,16 +539,17 @@ overflow, and floating point on a part with no FPU.
 
 <!-- PLAN
 SHOW     Coding Bench — `four-ways`: one conversion, code → millivolts at 3.3 V and 12 bits, written four ways
-         and run on a modelled 8-bit target with 16-bit `int` and no FPU:
+         and run on a modelled 8-bit target with a signed 16-bit `int` and no FPU:
          (A) `code / 4096 * 3300`  (B) `code * 3300 / 4096` in 16-bit `int`
-         (C) `(uint32_t)code * 3300 / 4096`, and its no-divide twin `((uint32_t)code * 52800) >> 16`
+         (C) `(uint32_t)code * 3300 / 4096`, and its twin `((uint32_t)code * 52800) >> 16`
          (D) `code * 3.3f / 4096.0f * 1000.0f`
          each with its result for code 3102, the exact 2499.17 mV, the error and a cycle count.
          Drive: the four listings → the prediction → live results → sweep the code from 0 to 4095 and plot each
          version's error. Look for: A gives 0 for every code; B gives 3 mV (the product, 10,236,600, wrapped at
-         65,536); C gives 2499 mV, within 1 mV, at integer cost; D gives 2499.17 mV at many times C's cycles.
-         Status: needs Coding Bench: `four-ways` (16-bit `int` target model, software float, cycle counts,
-                 error sweep)
+         65,536); C gives 2499 mV, within 1 mV, at integer cost; D gives 2499.17 mV at several times C's cycles
+         (published figures for an 8-bit part, shown as "about", with their source).
+         Status: needs Coding Bench: `four-ways` (the four lines of C shown; a Python program models the 16-bit
+                 `int`; error sweep)
 ASK      multi-select (before the live errors) — "Which of the four return 2499 mV for code 3102, to within
          1 mV?"
          options: A | B | C | D
@@ -552,7 +560,8 @@ ASK      multi-select (before the live errors) — "Which of the four return 249
          depth: understand    practice: computational thinking
 HARVEST  S54 — "In oversampling, 256 samples needed a twenty-bit sum. Here is the same trap in the conversion: a
          product that outgrows its variable, silently."
-FAULT    Version B in production: small, plausible readings (3 mV) and no error flag anywhere; found by
+FAULT    Version B in production: small readings that wander between −7 and +7 mV whatever the input, and
+         no error flag anywhere; found by
          checking one code by hand.
 -->
 
@@ -562,9 +571,9 @@ FAULT    Version B in production: small, plausible readings (3 mV) and no error 
 There is one more place the number can be spoilt, and it is the last place anyone looks: the
 arithmetic.
 
-[[demo]] Fixed-point precision-loss sandbox — the same conversion written four ways.
+[[demo]] Coding Bench: the same conversion written four ways.
 
-[[ask]] Which of these four loses precision, and which is exact? Commit before I switch on the live
+[[ask]] Which of these four give 2499 mV, to within a millivolt? Commit before I switch on the live
 error.
 
 [[pause]]
@@ -575,12 +584,13 @@ Version A divides first. In integer arithmetic, 3102 divided by 4096 is zero, so
 for every code the converter can produce.
 
 Version B multiplies first, which is the right order, but on an 8-bit part an `int` is 16 bits.
-3102 × 3300 is 10,236,600, and a 16-bit variable holds at most 65,535. The product wraps round and
+3102 × 3300 is 10,236,600, and a 16-bit `int` holds at most 32,767. The product wraps round and
 the answer comes out as 3 mV. No error, no warning: just a small, plausible number.
 
 Version C does the same multiplication in 32 bits: 2499 mV, within a millivolt, for the cost of one
-integer multiply and one divide. Because 3300 / 4096 × 65,536 is exactly 52,800, you can even replace
-the divide with a multiply by 52,800 and a shift right by sixteen.
+integer multiply and a shift, because 4096 is a power of two. And because 3300 / 4096 × 65,536 is
+exactly 52,800, you can multiply by 52,800 instead and shift right by sixteen, which on an 8-bit part
+is just dropping two bytes.
 
 Version D uses floating point: 2499.17 mV, more digits than the converter supports. But on a part
 with no FPU every float operation is a software routine. [[demo]] Look at the cycle counts.

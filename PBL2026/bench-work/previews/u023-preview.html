@@ -32,7 +32,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px
 @media (max-width:600px){main{padding:10px}}
 </style><style>section{scroll-margin-top:64px}@media (max-width:600px){section{scroll-margin-top:96px}.scroll svg{min-width:760px}}</style></head><body><main>
 <h1>U023 brief: D2·050 Scaling, calibration and the maths that loses your precision</h1>
-<p class="note">35 minutes, eleven cards, Day 2 at 14:30 GMT. Each card below shows the visual this unit proposes, live, with real numbers. Nothing is built on a bench yet, and none of your text has been changed. <b>The accuracy check ran first.</b> Every number was recomputed. These hold: the fit (1.55 °C, 0.996, R² 0.9999), the residuals (± 0.25), 49.5 °C, 50.0 °C, 10,236,600, 3 mV, 2499.17 mV and 52,800. <b>Twelve accuracy points are open (F1–F12)</b> and block the module until you choose. Three matter most. <b>F3:</b> the watch that is three minutes fast is “corrected” by adding three minutes, which makes it six minutes wrong. <b>F2:</b> 3102 → 72.4 °C matches no sensor in the module. <b>F4:</b> on the module's own sensor, the gain constant alone does not absorb a reference error. Three design questions follow (D1–D3).</p>
+<p class="note">35 minutes, eleven cards, Day 2 at 14:30 GMT. Each card below shows the visual this unit proposes, live, with real numbers. Nothing is built on a bench yet. <b>All decided on 2026-12-22:</b> your choices are applied to the text, and this page is kept as it was put to you. <b>The accuracy check ran first.</b> Every number was recomputed. These hold: the fit (1.55 °C, 0.996, R² 0.9999), the residuals (± 0.25), 49.5 °C, 50.0 °C, 10,236,600, 3 mV, 2499.17 mV and 52,800. <b>Twelve accuracy points were found (F1–F12).</b> Three matter most. <b>F3:</b> the watch that is three minutes fast is “corrected” by adding three minutes, which makes it six minutes wrong. <b>F2:</b> 3102 → 72.4 °C matches no sensor in the module. <b>F4:</b> on the module's own sensor, the gain constant alone does not absorb a reference error. Three design questions follow (D1–D3).</p>
 <div class="top"><span class="note">Feedback</span><button onclick="showFb()">Show what I've entered</button><button onclick="clearFb()">Clear</button><a href="#find" style="color:var(--teal);font-size:13px">Go to the decisions</a><span id="fbsum" class="note"></span></div>
 <pre id="fbout" style="display:none;white-space:pre-wrap;background:#0B0F14;border:1px solid var(--faint);border-radius:8px;padding:10px;font-size:13px"></pre>
 <section><h2>The module at a glance</h2><div class="map">
@@ -44,7 +44,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px
 <a href="#c8">Card 8<b>What two points can fix</b><span class="tag t-code">Coding</span><span class="tag t-act">poe, numeric</span><span class="tag t-acc">F4, F5, F12</span></a>
 <a href="#c9">Cards 9 and 10<b>Correction; code to result</b><span class="tag t-el">Draw, Figure</span><span class="tag t-act">poe</span><span class="tag t-acc">F2, F3</span></a>
 <a href="#c11">Card 11<b>Four ways to write it</b><span class="tag t-code">Coding</span><span class="tag t-act">multi-select</span><span class="tag t-acc">F6, F7, F8, F9, F12</span></a>
-<a href="#find">Decisions<b>twelve accuracy, three design</b><span class="tag t-acc">open</span></a></div>
+<a href="#find">Decisions<b>twelve accuracy, three design</b><span class="tag t-act">applied</span></a></div>
 <p class="note"><b>Time: close to the budget.</b> The Flow is 2,657 words, 20.4 min at 130 wpm; card 2 alone is 571 words, 4.4 min. The seven activities add an estimated 7 min and moving the benches about 3. That makes <b>about 31 of 35 minutes</b>. Reported only.</p>
 <p class="note"><b>Cross-references checked (A4).</b> ✓ S1 (the driver), S2 (sugar), S10, S11 (mathematical correction is the last of D1·030's five), S21, S54 (the twenty-bit sum of D2·040) and S55 (D2·060 answers it). S22: <b>F4</b>. The path's order against D2·060: <b>F10</b>.</p></section>
 
@@ -107,17 +107,17 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px
 <p class="note">The model: <code>int</code> is 16 bits and signed, and an overflow wraps, which is what an 8-bit part's arithmetic usually does (the C standard promises nothing). B is right only up to code 9; above that it stays between − 7 and + 7 mV whatever the input. C is never more than 1 mV low, for all 4,096 codes. Its 52,800 twin gives the same answer for every code ✓.</p>
 <div class="fb"><label>Your feedback on card 11</label><textarea data-k="c11"></textarea></div></section>
 
-<section id="find"><h2>Decisions</h2><p class="note">Press the option you want, or say “apply all recommended” in the chat. A button lights only when you press it.</p><div id="fd"></div>
+<section id="find"><h2>Decisions: all decided</h2><p class="note"><b>You chose the recommended option on every point, in the chat, on 2026-12-22.</b> F1–F12 are applied and re-checked. The ten specs are written, and the builds are asked of the Benches lane in crossings 2799, 2800 and 2801. The text below is kept as it was put to you.</p><div id="fd"></div>
 <div class="fb"><label>Anything else on this unit</label><textarea data-k="general"></textarea></div></section>
 
 <section id="gates"><h2>Six-gate report for this page</h2><table><tr><th>Gate</th><th>Result</th><th>This pass</th></tr>
 <tr><td>1 Realism ≥ 95 %</td><td class="pass">pass (plot level)</td><td>The course's thermistor (10 k, B = 3950 K) in the course's divider; card 7's table; 16-bit integer arithmetic run in full. No physical objects are drawn.</td></tr>
-<tr><td>2 Science 100 %</td><td class="pass">pass</td><td>Between card 7's four points the system is drawn as the one smooth curve through all four; the drawing says so. The twelve points in your text are raised, not fixed.</td></tr>
+<tr><td>2 Science 100 %</td><td class="pass">pass</td><td>Between card 7's four points the system is drawn as the one smooth curve through all four; the drawing says so. The twelve points in your text were raised first, then applied on your word.</td></tr>
 <tr><td>3 Maths 100 %</td><td class="pass">pass</td><td>Recomputed in Python and again on this page: 49.98 and 40.89 °C; the fits; 49.50 °C; ± 0.50; 1.29 and 0.986; 21.8 °C, 14.9 °C and 7.3 °C; all 4,096 codes in all four versions.</td></tr>
 <tr><td>4 Visualization 100 %</td><td class="pass">pass</td><td>Cards 7 and 8 give the error its own scale. Card 8's bend stays while the points move. Card 11 shows every code, not just one.</td></tr>
 <tr><td>5 Consistency</td><td class="pass">pass</td><td>Cards 7, 8 and 10 are one system. Card 5's divider is D1·030's. The reference 1 % high follows D1·090. The error is rose and the ideal white and dashed, throughout.</td></tr>
 <tr><td>6 Professional design</td><td class="pass" id="g6">pass (EN only)</td><td>Checked in the browser at desktop and phone width (on a phone the drawings scroll sideways). French comes with the libraries.</td></tr></table>
-<p class="note">Sources for card 11's cycles: avr-libc's benchmark table (float multiply 138 cycles, float divide 465, on an 8-bit AVR with a hardware multiplier); a published Uno timing test (about 100 cycles for a 32-bit multiply, loop included).</p></section>
+<p class="note">Sources for card 11's cycles: avr-libc's benchmark table (float multiply 138 cycles, float divide 465, on an 8-bit AVR with a hardware multiplier); a published timing test on a 16 MHz ATmega32u4 board (151 32-bit multiplies a millisecond, so about 106 cycles each, loop included).</p></section>
 </main>
 <script>
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';

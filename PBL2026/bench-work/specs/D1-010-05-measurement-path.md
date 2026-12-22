@@ -128,7 +128,7 @@ each step introduces one form as it is drawn (the `say` names it).
 
 D1·040 adds SOURCE & LOADING between SENSOR and CONDITIONING; D1·070–090 split ADC into ADC INPUT,
 CONVERSION, REFERENCE; D2·010 adds DIGITAL INTERFACE over `a4` (exactly where *ADC code → Binary data*
-crosses the chip's boundary); D2·040–050 split FIRMWARE into *filter → calibrate → scale* over `a5`–`a6`;
+crosses the chip's boundary); D2·040–050 split FIRMWARE into *filter → scale → calibrate* over `a5`–`a6`;
 D2·090 and D3·010 put *wiring and returns* and *probes & wiring* on the arrows. Each is a new item in the
 `stages` layer, so earlier variants never change. **Adding a stage re-spaces the stage lane** in that
 module's variant (six boxes fit 1600 units at pitch 260; eleven need pitch ≈ 140 or two rows), so later

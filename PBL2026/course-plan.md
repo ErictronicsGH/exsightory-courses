@@ -125,7 +125,7 @@ should only half-notice it, until it comes back.
 | S19 | D1·080 | A sigma-delta oversamples inside itself. | D2·040 (oversampling in firmware is the same kind of trick) |
 | S20 | D1·080 | More bits are not more accuracy; ENOB is the honest number. | D2·020 (the ADS1115 noise table); D2·040 (buying bits with time) |
 | S21 | D1·080 | Offset and gain shift the line; INL and DNL bend it. | D2·050 (two points fix the first, no pair of constants fixes the second) |
-| S22 | D1·090 | Reference error passes through one-for-one. | D2·050 (a gain calibration absorbs it) |
+| S22 | D1·090 | Reference error passes through one-for-one. | D2·050 (recalibrating absorbs it: both constants move) |
 | S23 | D2·030 | Return current makes a voltage in the ground path. | D2·090 (ground as an impedance) |
 | S24 | D2·040 | Mean, median, mode: which "average"? | D2·070 (RMS is another average); D3·040 (an average-responding meter) |
 | S25 | D2·070 | 0.707 belongs to the sine only. | D3·040 (the meter that assumes a sine) |
@@ -170,7 +170,7 @@ Day 1, S50 for Day 2, S70 for Day 3), and list them in their report.
 | **2·020** External ADCs as a design choice: ADS1115 and INA226 | Figure — the ADS1115 datasheet (TI SBAS444) as a tour: block diagram (AIN0–AIN3 → MUX → | 3 numeric, 2 poe, 1 flash, 1 checkpoint, 1 poll | 3 understand, 3 create, 2 use |
 | **2·030** Noise: thermal, coupled and self-inflicted | Equation — v_n = √(4kTRB), T, R and B on dials, k fixed; graphed against R on log axes | 5 poe, 2 numeric | 5 understand, 2 use |
 | **2·040** Oversampling, dither and digital filtering | Coding Bench — `oversample`: input 2047.9 LSB, N = 256, result (the average plus half a step) printed to 1/100 LSB | 5 poe, 2 numeric, 1 flash | 6 understand, 2 use |
-| **2·050** Scaling, calibration and the maths that loses your precision | Plot — the calibration table as a data series, reference 0, 25, 50, 75 °C against | 3 poe, 1 poll, 1 checkpoint, 1 numeric, 1 multi-select | 5 understand, 2 use |
+| **2·050** Scaling, calibration and the maths that loses your precision | Maths Bench: Graph — the calibration table as a data series, reference 0, 25, 50, 75 °C against | 3 poe, 1 poll, 1 checkpoint, 1 numeric, 1 multi-select | 5 understand, 2 use |
 | **2·060** Lab: the DC chain end to end, ideal vs non-ideal | Electronics + Plot — inject in order, one row each, every row keeping the ones before: | 2 checkpoint, 2 poe, 1 flash, 1 multi-select | 5 understand, 1 use |
 | **2·070** AC as the quantity: RMS and crest factor | Plot — v(t) = 325.3·sin(2π·50·t) over two cycles; v²(t) on a second axis with its area | 3 poe | 3 understand |
 | **2·080** Isolation and electrical safety | Electronics — `overpower` (existing): V1 across R1 (470 Ω) in series with R2 (2.2 kΩ), | 2 poll, 2 numeric, 1 flash, 1 poe, 1 circuit | 3 understand, 3 use, 1 create |

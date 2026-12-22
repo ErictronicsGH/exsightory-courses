@@ -95,7 +95,7 @@ Layout as rendered in `bench-work/previews/d1-060-02-conditioning-pins.svg`:
 | `c-attenuation` | **1 Attenuation** · *met · 040* | pin, `contrast`, head numeral **1** | SOURCE & LOADING (D1·040 card 7, the divider) |
 | `c-buffering` | **2 Buffering** · *met · 040* | pin, `contrast`, **2** | SOURCE & LOADING (D1·040 card 9, the follower) |
 | `c-levelshift` | **3 Level shifting** · *logic families · D2·010* | pin, `azure`, **3** | on the arrow ADC → FIRMWARE, where the code crosses the chip's boundary (D2·010's DIGITAL INTERFACE, which D1-010-05 §3c places over `a4`) |
-| `c-linearize` | **4 Linearization** · *firmware · D2·050* | pin, `azure`, **4** | FIRMWARE (D2·050's *calibrate → scale*) |
+| `c-linearize` | **4 Linearization** · *firmware · D2·050* | pin, `azure`, **4** | FIRMWARE (D2·050's *scale → calibrate*) |
 | `c-isolation` | **5 Isolation** · *at the mains · D2·080* | pin, `azure`, **5** | SENSOR (D2·080's PATH: *SENSOR at the mains*) (F2) |
 | `c-filtering` | **6 Filtering** · *the sampler · D3·020* | pin, `violet`, **6** | the ADC's input edge, **at the same place as D1·030 card 9's pin 4** (consistency, A7) |
 | `c-gain` | **7 Amplification** · *here · 060* | pin, `teal`, **7**, head ringed | CONDITIONING (this module) |
