@@ -238,6 +238,8 @@ serving several cards; a control's value as its decimal; a program's words in tw
 
 **Missing, new here**: (n) several runs of one program kept side by side on the stage, each with its own setting and its own printed figures.
 
+**Benches' answer (crossing 2793, 2026-12-22; nothing built, the stand-in stays)**: (n) one picture repeated over a control's values, on one scale, each run with its tiles: COD14d. The rest as D2-030-01 §12.
+
 ## 13. Stand-in for the lecture
 
 The program as four recorded text cells, one per N, on the released bench; or the still of s4 from the brief page (`draw1`). It loses the arrival of the dots.

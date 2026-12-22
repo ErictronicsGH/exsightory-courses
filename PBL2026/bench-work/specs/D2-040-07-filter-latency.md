@@ -351,6 +351,8 @@ serving several cards; a control's value as its decimal; a program's words in tw
 
 **Missing, new here**: (t) several outputs advancing together against the sample number, with a ring and a number at a crossing; (u) a two-valued row per filter with its count (2788's (i), four rows here); (v) a section that reads another work's seeded stream (`noise-bobble`), or the same seed, as `relay-run` does today.
 
+**Benches' answer (crossing 2793, 2026-12-22; nothing built, the stand-in stays)**: (t) several lines in one paced play, each crossing found by the bench from the data, and (u) four step rows with four tiles: COD14d. (v) **the same program text with seed 673**: no work reads another's data.
+
 ## 13. Stand-in for the lecture
 
 The three programs' text output carries every figure; or the three stills from the brief page (`draw7`).

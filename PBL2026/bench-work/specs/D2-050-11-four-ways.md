@@ -238,6 +238,8 @@ re-checked 2026-12-22); A8 ✓ (sources above).
 **New here**: (y) lines of another language shown on the stage as text, with the program's results set beside them; (z) a sweep of several results over every input as one picture, with a zoomed window.
 **Would help, later**: a C machine with a chosen `int` width and a cycle count.
 
+**Benches' answer (crossing 2799, 2026-12-22; nothing built, the stand-in stays)**: (y) a `lines` mark: rows of C as text, each with a name's value beside it, plain until COD20a, the word *modelled* always shown: COD14d. (z) `line` marks with an `inset` window: COD14d. The wall is sent at most a few hundred points a line, extremes kept, so over all 4,096 codes B's sawtooth reads there as its band, −7 to +7 mV; the inset is where single codes are read. The sweep's steps fit (a million is the default).
+
 ## 13. Stand-in for the lecture
 
 The same program as text on today's Coding Bench. It loses the drawn part; the numbers are all there.

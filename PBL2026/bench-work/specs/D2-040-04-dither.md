@@ -203,6 +203,8 @@ serving several cards; a control's value as its decimal; a program's words in tw
 
 **Missing, new here**: (p) a three-way choice bound to a name in the program (`dither`), beside sliders.
 
+**Benches' answer (crossing 2793, 2026-12-22; nothing built, the stand-in stays)**: (p) the three-way choice is in the format; its reader is COD14c. The curve as D2-040-03 §12.
+
 ## 13. Stand-in for the lecture
 
 As D2-040-03 §13, with three recorded cells (`off`, `uniform`, `gaussian`).

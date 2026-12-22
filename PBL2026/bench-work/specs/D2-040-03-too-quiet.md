@@ -258,6 +258,8 @@ serving several cards; a control's value as its decimal; a program's words in tw
 
 **Missing, new here**: (o) a second panel beside the histogram: a computed curve (the expected average against the input) that redraws when σ, the dither or N changes, with a dashed diagonal, one point and its error bar. The leader computes it; the wall draws it.
 
+**Benches' answer (crossing 2793, 2026-12-22; nothing built, the stand-in stays)**: (o) the curve is a `line` mark on two of the program's lists: COD14d, and the card Benches takes first there. The wall is sent at most a few hundred points a line, extremes kept: **enough here**, the curve covers only 2046 to 2050 LSB, four steps. The bench adds nothing to the program's figures: the half step is the program's.
+
 ## 13. Stand-in for the lecture
 
 The program as recorded text cells, one per σ, printing the result, its error and text bars; beside it a still of the staircase from the brief page (`draw3`). It loses the melting.

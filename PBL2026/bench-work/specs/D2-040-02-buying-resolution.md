@@ -79,8 +79,8 @@ added bench time that these tables count under the speech. Reported, not trimmed
 
 ## 3. The scene: what is on the bench
 
-One Graph instrument, `extra-bits`. Axes: **x**, samples averaged per reading N, log, 1 to 1,024, ticks at the powers of four; **y**,
-extra bits n, linear, 0 to 5.
+One Graph instrument, `extra-bits`. Axes: **x**, samples averaged per reading N, log, ticks at the powers of four from 1 to 1,024; **y**,
+extra bits n, linear, 0 to 5. Window: x from 0.7 to 1,500 and y from −0.5 to 5.5, so the end points and the axis numbers are not cut (Benches, 2794).
 
 | Part (id) | What it is | Source |
 |---|---|---|
@@ -200,6 +200,8 @@ words and a unit (M2: here the five of `price`); a parameter on a list of stops 
 parameter (M5); words or `from` on an authored point (M6); the equation typeset (M7); a step that sets parameters (M9).
 
 **Missing, new here**: (E1) log-axis ticks at powers of four; (E2) the derivation's lines revealed by step beside the Graph.
+
+**Benches' answer (crossing 2794, 2026-12-22; a one-step version passes the bench's checker; the Equation block stays)**: the straight rule, the points at the powers of four (labelled with their pairs) and the marker work today, the marker with **the extra bits n on the slider** (0 to 5) and `x = 4^n` drawn dashed. Missing, in Maths' unit MTH19c, no date: the `price` readouts, a slider that shows N, drop lines on a point, a step that sets the marker, the typeset line, ticks at the powers of four (E1), the derivation by step (E2). Until E2, each line goes in its step's `say`. A step can show a graph without the rule (s0), but **that is not a lock**: the bench does not know the poe or the numeric was answered, so the presenter holds Next. The window of §3 is Benches' advice, not yet drawn.
 
 ## 13. Stand-in for the lecture
 

@@ -510,6 +510,8 @@ histogram and the relay lamp (cards 1 and 2); thermal noise itself (card 3).
 
 **Benches' answer (crossing 2789, 2026-12-22)**: the work is buildable today as the stand-in; the missing features wait for their unit MTH19c. Linear axes keep one scale for x and y, so a wide screen shows x from about −4.6: **`total`, `sum` and `larger` take `domain: [0, 6]`**.
 
+**Benches' answer (crossing 2788, the Coding part, 2026-12-22; nothing built, the stand-in stays)**: C1 and C8 (folded lines): COD14e. C2, C4 and C5 (`random.gauss` and `statistics.pstdev` at one step an element; the ceiling stays 10 million): COD14c. C6: COD14d. C3: COD19, after the first release, so each program repeats the converter until then. C7: a program's text is not translated.
+
 ## 13. Stand-in for the lecture
 
 - **Coding**: no stand-in needed. The three cells run today as text; with `recorded` the output shows without a run, which

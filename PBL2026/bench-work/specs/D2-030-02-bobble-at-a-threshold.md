@@ -445,6 +445,8 @@ it).
 **Not this bench's**: a relay that behaves as a relay (coil, armature, contact bounce, wear) is the Breadboard Bench's
 kind of part; the lamp here is an indicator of the firmware's output. Filters and hysteresis are D2·040's programs.
 
+**Benches' answer (crossing 2788, 2026-12-22; nothing built, the stand-in stays)**: (i) the two-valued row, (j) the level with a tinted side, (k) the lamp (at most four changes a second, the bench's own limit), (l) the tiles: COD14d. (m) lines marked by a stop: COD14e. The rest as D2-030-01 §12.
+
 ## 13. Stand-in for the lecture
 
 1. **The Coding Bench released without its stage** (text only): the section `threshold` as the note and **three `code`

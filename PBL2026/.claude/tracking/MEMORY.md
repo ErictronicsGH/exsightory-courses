@@ -37,6 +37,11 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
 - 2026-12-22: A1–A7 run; every number holds; **F1–F11 open** in `ACCURACY.md`. **Brief ready: `bench-work/previews/u024-preview.html`**
   (served on 8795; choices in localStorage `u024:*`, read with `u024Feedback()`), with design questions D1–D4: cards 1–2 as one
   Animation scene by Benches; budget bands held back until card 4; card 3's error graph; Explore on card 2.
+- 2026-12-22 (later): owner said *"continue"*; the brief page holds **no choices** (`u024Feedback()` is `{}` on localhost and on
+  127.0.0.1), so F1–F11 and D1–D4 stay open. Done meanwhile: Benches' answers **2788, 2793, 2794, 2799** read and recorded in §12 of the
+  twelve specs they touch (D2-030-01, -02, -05; D2-040-01 to -07; D2-050-08, -11); nothing is built, so the pairs stay in `answered/`.
+  Use them in this unit's Coding spec (`dc-lab`, card 3): a picture reads the program's names, controls set them, no program text is
+  translated, `stage` is left out. Still await Benches: 2778, 2781, 2790, 2800, 2801.
 - **Next: wait for the owner's choices.** Then apply them to `en.md` (F2 also touches D1·020 and D2·050's transition), sync
   `transcript.en.md`, `elements-by-section.md`, `course-plan.md`; re-check; write the five specs and the README rows; send the crossings
   (next id: list first); mark DAY23-F1's D2·060 line applied.

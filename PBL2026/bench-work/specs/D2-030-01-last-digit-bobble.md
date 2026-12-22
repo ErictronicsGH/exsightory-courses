@@ -562,6 +562,8 @@ honest and reads well).
 wired to it, would be the hardware version of this card; not asked here). The sources of the noise are card 3's (the
 Maths Bench's Graph).
 
+**Benches' answer (crossing 2788, 2026-12-22; nothing built, the stand-in stays)**: A picture reads the program's own names and a control sets them; the program imports nothing of the bench's. (a), (b) the picture of marks and its paced play: COD14d. (c), (d), (e), (f) state stops, layers and locks, a run at a reveal stage, one work opened at a named section and stop: COD14e. (g) a control's decimal with its unit: COD14c. (h) **ruled: a program's text is not translated**; the stage's labels, stop titles and notes are. `random.gauss` comes in COD14c with CPython's own numbers, not our Box–Muller's: **keep the program's four lines, or choose the seeds (673, 217) again**. A `.codebook` written today leaves `stage` out.
+
 ## 13. Stand-in for the lecture
 
 Two cases, by what exists when the card is presented.

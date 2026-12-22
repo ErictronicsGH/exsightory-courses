@@ -241,6 +241,8 @@ None in the PLAN. s4 is D1·090's reference fault, D2·060's row 5.
 
 **New here**: (w) two marks on an axis that set two names in the program; (x) a yes/no control.
 
+**Benches' answer (crossing 2799, 2026-12-22; nothing built, the stand-in stays)**: (w) a control placed on the picture's axis as a handle, dragged or moved by the arrow keys; two handles never cross: COD14c and COD14d. (x) a `switch` set to True or False: COD14c.
+
 ## 13. Stand-in for the lecture
 
 The same program as text on today's Coding Bench, one recorded cell per state. It loses the drawn part; the numbers are all there.

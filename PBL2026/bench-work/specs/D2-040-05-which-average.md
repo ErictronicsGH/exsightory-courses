@@ -197,6 +197,8 @@ serving several cards; a control's value as its decimal; a program's words in tw
 
 **Missing, new here**: (q) a number line of stacked values with three kinds of mark (upright, ring, bracket). The same picture could be asked of the Figure or Maths Bench if the lane prefers.
 
+**Benches' answer (crossing 2793, 2026-12-22; nothing built, the stand-in stays)**: (q) `stack`, `upright`, `ring`, `bracket` on a one-axis picture: COD14d. `statistics` (`mean`, `median`, `mode`) comes in COD14c.
+
 ## 13. Stand-in for the lecture
 
 The program and its text output, which carries every number.
