@@ -48,5 +48,5 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
   `python-p3@1` and CPython, same output. Crossings **2803** (Animation `dc-chain`), **2804** (Graph `dc-budget`), **2805** (Coding `dc-lab`) pushed.
   Corrected in our own work: the brief called the 5.6 kΩ an *input filter*; it is a series resistor with no capacitor, or row 4 shows nothing.
   **The course's own to make**: card 5's layer of pins on `every-stage`, once `measurement-chain` is released.
-- **Next: F12, open with the owner** (card 4's heading, *"the Day 1 budget"*). On the answer: change the heading in `en.md`, `transcript.en.md` (three
+- **Next: F12, open with the owner** (`notes/Day02/transcript.en.md` l. 20 and card 4's heading, *"the Day 1 budget"*). On the answer: change the heading in `en.md`, `transcript.en.md` (three
   places), `elements-by-section.md`, spec 04 and its README row; close F12; archive U024; load U025 (D2·070), listing the crossings first.
