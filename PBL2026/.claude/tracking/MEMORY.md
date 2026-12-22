@@ -37,3 +37,11 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
   course's converter truncates), then **brief the owner** on `bench-work/previews/u022-preview.html` and wait for
   direction. D2·040 reuses U021's converter model and its Coding work `noise-bobble` (specs D2-030-01, 02, 05): read
   them before specifying; the chattering relay of D2·030 card 2 (seed S53) is harvested here.
+- 2026-12-22 (later): crossings listed (nothing owed; 2778, 2781, 2788, 2789, 2790 still open with Benches). **A1–A7 run on
+  D2·040**: the arithmetic holds; F3–F13 logged beside F1 and F2, **all thirteen open** in `ACCURACY.md`. **Brief sent**:
+  `bench-work/previews/u022-preview.html` (live sketches, F1–F13, D1–D4 with recommendations, six gates), checked in the
+  browser pane. About 26 of 40 min. `en.md` is untouched and no spec is written. **Waiting for the owner's direction**: the
+  chat, or `u022Feedback()` on the page (a button lights only when pressed; `F2:choice` = 1 is the recommendation).
+  Then: apply the decisions to `en.md`, sync `transcript.en.md`, `elements-by-section.md` and `course-plan.md`, re-check
+  A1–A7, and write seven specs (Coding works `oversample` and `filters` on `noise-bobble`'s converter; card 2 a Maths Graph).
+  F5, if taken, also touches D3·070.
