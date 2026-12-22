@@ -44,3 +44,12 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
   `en.md` (sync `transcript.en.md`, `elements-by-section.md`), then read the Coding Bench's codebook fields
   (`benches/coding/work/codebook.schema.json`) and the Graph's (`benches/maths/work/maths.schema.json`: log scale,
   params, points, references, play) and write the specs. No spec is written yet.
+- 2026-12-22 (round one decided): owner *"Apply all recommended"*. F1–F10 applied to `en.md` (panel and elements synced),
+  re-checked; D1–D4 decided (Coding work `noise-bobble`; Maths Graph works; scene library `ground-return`; the model
+  stated on the stage). D2·040-F2 logged (its `bobble` rounds too). **Seven specs written** (D2-030-01 to 07,
+  spec-draft; README lists them; 19.5 of 35 min). **Round two is with the owner** on the brief page (`#specs`):
+  F11–F25 open in `ACCURACY.md`, proposals C1–C7. Next: read the answer (`u021Feedback()`), apply the accuracy
+  decisions to `en.md` and the specs, mark the specs spec-ready, then raise **three crossings** to Benches (Coding:
+  `noise-bobble`, each spec's §12 list; Maths Graph: D2-030-03 §12 M1–M10 and D2-030-05 G1–G6; Animation:
+  `ground-return`, D2-030-06 §12d, with the two errors found in Benches' own files), then archive U021. Datasheet
+  figures in specs 02 and 06 are from memory: confirm before spec-ready.
