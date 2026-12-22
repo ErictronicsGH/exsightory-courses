@@ -508,6 +508,8 @@ note; (c) `twinPart: curve` and the `parts` entry are spelled as the bench's fix
 **Not this card's**: a spectrum or a correlation control (a source partly correlated with another: said, not shown); the
 histogram and the relay lamp (cards 1 and 2); thermal noise itself (card 3).
 
+**Benches' answer (crossing 2789, 2026-12-22)**: the work is buildable today as the stand-in; the missing features wait for their unit MTH19c. Linear axes keep one scale for x and y, so a wide screen shows x from about −4.6: **`total`, `sum` and `larger` take `domain: [0, 6]`**.
+
 ## 13. Stand-in for the lecture
 
 - **Coding**: no stand-in needed. The three cells run today as text; with `recorded` the output shows without a run, which

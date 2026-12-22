@@ -349,6 +349,8 @@ operator lists; not driven here); the points (a) to (c) of `D2-030-03` §12.
 **Not this card's**: the circuits themselves (D1·040's divider and D1·070's sampler are their own cards' scenes: this card
 shows their equations, as its PLAN says).
 
+**Benches' answer (crossing 2789, 2026-12-22)**: the work is buildable today as the stand-in; the missing features wait for their unit MTH19c. `ln` and `2^13` are read by the parser; `settling` itself was not drawn. `max(a, x)` stopped a graph at its first sweep and is fixed in ES-Tools 0.122.2, not yet in a release.
+
 ## 13. Stand-in for the lecture
 
 Until M10 exists, the wall shows **`noise` alone at s0 and `together` from s1** (both buildable on the Graph today, §3c):

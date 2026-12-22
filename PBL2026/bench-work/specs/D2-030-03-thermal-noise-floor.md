@@ -449,6 +449,8 @@ lines; (f) the tracer on the wall.
 **Not this card's**: the on-circuit version (Electronics: resistor thermal noise and a noise analysis); a spectrum; the
 `bobble` stream (cards 1, 2, 5: the Coding Bench).
 
+**Benches' answer (crossing 2789, 2026-12-22)**: the work is buildable today as the stand-in; the missing features wait for their unit MTH19c. Card 3, `s6-two-steps`: the Readings card hides the 806 µV line's label, so **the window's top is raised from 1 000 to 10 000 µV** (one empty decade; nothing else moves).
+
 ## 13. Stand-in for the lecture
 
 If a Maths work cannot be shown in the course on the day: **the PLAN's own Equation block**, which exists in Studio

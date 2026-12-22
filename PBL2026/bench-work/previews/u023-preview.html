@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U023 brief — D2·050 calibration</title>
+<style>
+:root{color-scheme:dark;--bg:#0E1217;--panel:#151B22;--ink:#E8EAED;--muted:#9AA3AD;--faint:#3A424C;--teal:#2DD4BF;--amber:#F5B942;--violet:#A78BFA;--lime:#A3E635;--rose:#F472B6;--azure:#60A5FA}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:16px}h1{font-size:22px;margin:8px 0 4px}h2{font-size:18px;margin:0 0 6px}h3{font-size:15px;margin:12px 0 4px}
+section{background:var(--panel);border:1px solid var(--faint);border-radius:10px;padding:14px 16px;margin:14px 0}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--faint)}
+button{background:#1C242D;color:var(--ink);border:1px solid var(--faint);border-radius:6px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--muted)}button.on{border-color:var(--teal);color:var(--teal)}
+.tag{display:inline-block;font-size:12px;border-radius:4px;padding:1px 7px;margin-right:6px;border:1px solid}
+.t-code{color:var(--teal);border-color:var(--teal)}.t-eq{color:var(--violet);border-color:var(--violet)}.t-el{color:var(--amber);border-color:var(--amber)}
+.t-act{color:var(--lime);border-color:var(--lime)}.t-acc{color:var(--rose);border-color:var(--rose)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.map a{display:block;background:#10161C;border:1px solid var(--faint);border-radius:8px;padding:8px;color:var(--ink);text-decoration:none;font-size:13px}
+.map a b{display:block;font-size:14px;margin:2px 0}
+svg{width:100%;height:auto;display:block;background:#0B0F14;border-radius:8px}
+.sl{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0}
+.sl label{flex:1 1 220px;font-size:13px;color:var(--muted)}.sl label span{float:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.sl input{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.note{color:var(--muted);font-size:13px}
+textarea{width:100%;min-height:54px;background:#0B0F14;color:var(--ink);border:1px solid var(--faint);border-radius:6px;padding:6px;font:inherit;font-size:14px}
+.fb label{font-size:13px;color:var(--amber)}
+.q{margin:14px 0 4px}.block{display:inline-block;font-size:11px;color:#0E1217;background:var(--rose);border-radius:3px;padding:0 5px;margin:0 6px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--faint);padding:5px 6px;text-align:left;vertical-align:top}
+.pass{color:var(--lime)}.wait{color:var(--amber)}
+.ro{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ro div{background:#10161C;border:1px solid var(--faint);border-radius:6px;padding:6px 10px;font-size:12px;color:var(--muted)}.ro b{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+@media (max-width:600px){main{padding:10px}}
+</style><style>section{scroll-margin-top:64px}@media (max-width:600px){section{scroll-margin-top:96px}.scroll svg{min-width:760px}}</style></head><body><main>
+<h1>U023 brief: D2·050 Scaling, calibration and the maths that loses your precision</h1>
+<p class="note">35 minutes, eleven cards, Day 2 at 14:30 GMT. Each card below shows the visual this unit proposes, live, with real numbers. Nothing is built on a bench yet, and none of your text has been changed. <b>The accuracy check ran first.</b> Every number was recomputed. These hold: the fit (1.55 °C, 0.996, R² 0.9999), the residuals (± 0.25), 49.5 °C, 50.0 °C, 10,236,600, 3 mV, 2499.17 mV and 52,800. <b>Twelve accuracy points are open (F1–F12)</b> and block the module until you choose. Three matter most. <b>F3:</b> the watch that is three minutes fast is “corrected” by adding three minutes, which makes it six minutes wrong. <b>F2:</b> 3102 → 72.4 °C matches no sensor in the module. <b>F4:</b> on the module's own sensor, the gain constant alone does not absorb a reference error. Three design questions follow (D1–D3).</p>
+<div class="top"><span class="note">Feedback</span><button onclick="showFb()">Show what I've entered</button><button onclick="clearFb()">Clear</button><a href="#find" style="color:var(--teal);font-size:13px">Go to the decisions</a><span id="fbsum" class="note"></span></div>
+<pre id="fbout" style="display:none;white-space:pre-wrap;background:#0B0F14;border:1px solid var(--faint);border-radius:8px;padding:10px;font-size:13px"></pre>
+<section><h2>The module at a glance</h2><div class="map">
+<a href="#c1">Cards 1 and 6<b>The code arrives; real systems</b><span class="tag t-el">Draw</span><span class="tag t-act">checkpoint</span><span class="tag t-acc">F10</span></a>
+<a href="#c2">Cards 2 and 3<b>“Conversion” means many things</b><span class="tag t-el">Figure</span><span class="tag t-act">poll</span><span class="tag t-acc">F1</span></a>
+<a href="#c4">Card 4<b>Scaling</b><span class="tag t-eq">Graph</span><span class="tag t-acc">F2</span></a>
+<a href="#c5">Card 5<b>Nonlinear sensors</b><span class="tag t-eq">Graph</span><span class="tag t-acc">F11</span></a>
+<a href="#c7">Card 7<b>Calibration (centrepiece)</b><span class="tag t-eq">Graph</span><span class="tag t-act">poe</span></a>
+<a href="#c8">Card 8<b>What two points can fix</b><span class="tag t-code">Coding</span><span class="tag t-act">poe, numeric</span><span class="tag t-acc">F4, F5, F12</span></a>
+<a href="#c9">Cards 9 and 10<b>Correction; code to result</b><span class="tag t-el">Draw, Figure</span><span class="tag t-act">poe</span><span class="tag t-acc">F2, F3</span></a>
+<a href="#c11">Card 11<b>Four ways to write it</b><span class="tag t-code">Coding</span><span class="tag t-act">multi-select</span><span class="tag t-acc">F6, F7, F8, F9, F12</span></a>
+<a href="#find">Decisions<b>twelve accuracy, three design</b><span class="tag t-acc">open</span></a></div>
+<p class="note"><b>Time: close to the budget.</b> The Flow is 2,657 words, 20.4 min at 130 wpm; card 2 alone is 571 words, 4.4 min. The seven activities add an estimated 7 min and moving the benches about 3. That makes <b>about 31 of 35 minutes</b>. Reported only.</p>
+<p class="note"><b>Cross-references checked (A4).</b> ✓ S1 (the driver), S2 (sugar), S10, S11 (mathematical correction is the last of D1·030's five), S21, S54 (the twenty-bit sum of D2·040) and S55 (D2·060 answers it). S22: <b>F4</b>. The path's order against D2·060: <b>F10</b>.</p></section>
+
+<section id="c1"><h2>Cards 1 and 6 · The code arrives, and real systems are never ideal</h2>
+<p><span class="tag t-el">Draw Bench</span>One drawing, the course path, used twice. Card 1 opens FIRMWARE into its three boxes. Card 6 pins what the room calls out to the stage it belongs to.</p>
+<div class="scroll"><svg id="p1" viewBox="0 0 1100 250"></svg></div>
+<div class="row"><button id="b1a" class="on">Card 1: the code arrives</button><button id="b1b">Card 6: the room's answers</button></div>
+<p class="note" id="n1"></p>
+<div class="fb"><label>Your feedback on cards 1 and 6</label><textarea data-k="c1"></textarea></div></section>
+
+<section id="c2"><h2>Cards 2 and 3 · “Conversion” means many things</h2>
+<p><span class="tag t-el">Figure Bench</span>The PLAN's nine cards. Each lights as the Flow reaches it, with one line that says what changes and what stays. Card 3 shows no bench, as your PLAN says.</p>
+<div class="scroll"><svg id="p2" viewBox="0 0 1100 330"></svg></div>
+<div class="row"><button id="b2p">Back</button><button id="b2n">Next</button></div>
+<div class="fb"><label>Your feedback on cards 2 and 3</label><textarea data-k="c2"></textarea></div></section>
+
+<section id="c4"><h2>Card 4 · Scaling: from code to engineering unit</h2>
+<p><span class="tag t-eq">Maths Bench: Graph</span>The chain as two lines the eye can follow: code to volts, then volts to degrees. Change the reference and the same code lands on a different temperature.</p>
+<div class="scroll"><svg id="p4" viewBox="0 0 1100 340"></svg></div>
+<div class="sl"><label>Code <span id="v4c"></span><input id="s4c" type="range" min="621" max="1861" step="1" value="1241"></label><label>V_ref used in the firmware's sum <span id="v4v"></span><input id="s4v" type="range" min="3.0" max="3.6" step="0.01" value="3.3"></label></div>
+<div class="ro"><div>electrical quantity<b id="o4v"></b></div><div>physical quantity<b id="o4t"></b></div></div>
+<p class="note">Code 1241 gives 0.99983 V and 49.98 °C, shown as 1.000 V and 50.0 °C ✓. At 3.0 V the same code reads 40.9 °C. A single code also stands for the middle of its step (D2·040): half a step is 0.04 °C here, too small to see, and calibration takes it out with the offset.</p>
+<div class="fb"><label>Your feedback on card 4</label><textarea data-k="c4"></textarea></div></section>
+
+<section id="c5"><h2>Card 5 · Nonlinear sensors: compensate, don't straighten</h2>
+<p><span class="tag t-eq">Maths Bench: Graph</span>The course's own thermistor divider (the 10 k NTC <i>under</i> 10 kΩ, as in D1·030), so its voltage falls as it warms. <b>Proposed</b> on the right: the same fits read as an error in °C, which is what the firmware's user sees.</p>
+<div class="scroll"><svg id="p5" viewBox="0 0 1100 370"></svg></div>
+<div class="row"><button id="b5a">Straight line through the ends</button><button id="b5b">Best straight line</button><button id="b5c">Quadratic</button><button id="b5d" class="on">The thermistor's own equation</button></div>
+<p class="note" id="n5"></p>
+<div class="fb"><label>Your feedback on card 5</label><textarea data-k="c5"></textarea></div></section>
+
+<section id="c7"><h2>Card 7 · Calibration: compare with a known reference (centrepiece)</h2>
+<p><span class="tag t-eq">Maths Bench: Graph</span>Your table, in the PLAN's four steps. Indication against reference looks almost perfect on the left, so the error is drawn on the right, on its own scale.</p>
+<div class="scroll"><svg id="p7" viewBox="0 0 1100 370"></svg></div>
+<div class="row"><button id="b7a">The four points</button><button id="b7b">The ideal line</button><button id="b7c">The best line</button><button id="b7d" class="on">What is left</button></div>
+<p class="note">Errors + 1.8, + 1.2, + 1.1, + 1.5 °C. Fit: offset 1.55 °C, slope 0.996, R² 0.99992. Left over: + 0.25, − 0.25, − 0.25, + 0.25 °C ✓. For the teacher tip: the best line's offset is 1.55 °C, but card 8's two-point offset is 1.8 °C. Both are right. One line passes near four points, the other exactly through two.</p>
+<div class="fb"><label>Your feedback on card 7</label><textarea data-k="c7"></textarea></div></section>
+
+<section id="c8"><h2>Card 8 · What two points can fix</h2>
+<p><span class="tag t-code">Coding Bench</span>The PLAN's <code>two-point</code>, on card 7's own system. The graph is the corrected reading's error at every temperature: move the two calibration points and watch the bend stay.</p>
+<div class="scroll"><svg id="p8" viewBox="0 0 1100 350"></svg></div>
+<div class="sl"><label>First reference point <span id="v8a"></span><input id="s8a" type="range" min="0" max="35" step="5" value="0"></label><label>Second reference point <span id="v8b"></span><input id="s8b" type="range" min="40" max="75" step="5" value="75"></label></div>
+<div class="row"><button id="b8a" class="on">Reference as calibrated</button><button id="b8b">Reference 1 % high, old constants</button><button id="b8c">Reference 1 % high, recalibrated</button></div>
+<div class="ro"><div>gain<b id="o8g"></b></div><div>offset<b id="o8o"></b></div><div>corrected errors at 0, 25, 50, 75 °C<b id="o8e"></b></div></div>
+<p class="note"><b>F4:</b> with the points at 0 and 75 °C, press the third button and watch both constants. The offset goes from 1.80 to 1.29 °C and the gain from 0.996 to 0.986. This sensor gives 500 mV at 0 °C, so 1 % of that is also a shift.</p>
+<div class="fb"><label>Your feedback on card 8</label><textarea data-k="c8"></textarea></div></section>
+
+<section id="c9"><h2>Cards 9 and 10 · Calibration is not correction; code, indication, result</h2>
+<p><span class="tag t-el">Draw Bench, Figure Bench</span>Card 9's five boxes, the last arrow dashed. Below it, card 10's chain, with its labels hidden until the room has answered.</p>
+<div class="scroll"><svg id="p9" viewBox="0 0 1100 310"></svg></div>
+<div class="row"><button id="b9">Show card 10's labels</button><button id="b9b">Swap F2: your numbers / proposed numbers</button></div>
+<p class="note" id="n9"></p>
+<div class="fb"><label>Your feedback on cards 9 and 10</label><textarea data-k="c9"></textarea></div></section>
+
+<section id="c11"><h2>Card 11 · Four ways to write one conversion</h2>
+<p><span class="tag t-code">Coding Bench</span>The PLAN's <code>four-ways</code>. Left: the four lines of C and what each returns for this code. Right: what each returns for <i>every</i> code.</p>
+<div class="scroll"><svg id="p11" viewBox="0 0 1100 370"></svg></div>
+<div class="sl"><label>ADC code <span id="v11"></span><input id="s11" type="range" min="0" max="4095" step="1" value="3102"></label></div>
+<div class="row"><button id="b11a" class="on">Whole range</button><button id="b11b">Zoom on A and B</button></div>
+<p class="note">The model: <code>int</code> is 16 bits and signed, and an overflow wraps, which is what an 8-bit part's arithmetic usually does (the C standard promises nothing). B is right only up to code 9; above that it stays between − 7 and + 7 mV whatever the input. C is never more than 1 mV low, for all 4,096 codes. Its 52,800 twin gives the same answer for every code ✓.</p>
+<div class="fb"><label>Your feedback on card 11</label><textarea data-k="c11"></textarea></div></section>
+
+<section id="find"><h2>Decisions</h2><p class="note">Press the option you want, or say “apply all recommended” in the chat. A button lights only when you press it.</p><div id="fd"></div>
+<div class="fb"><label>Anything else on this unit</label><textarea data-k="general"></textarea></div></section>
+
+<section id="gates"><h2>Six-gate report for this page</h2><table><tr><th>Gate</th><th>Result</th><th>This pass</th></tr>
+<tr><td>1 Realism ≥ 95 %</td><td class="pass">pass (plot level)</td><td>The course's thermistor (10 k, B = 3950 K) in the course's divider; card 7's table; 16-bit integer arithmetic run in full. No physical objects are drawn.</td></tr>
+<tr><td>2 Science 100 %</td><td class="pass">pass</td><td>Between card 7's four points the system is drawn as the one smooth curve through all four; the drawing says so. The twelve points in your text are raised, not fixed.</td></tr>
+<tr><td>3 Maths 100 %</td><td class="pass">pass</td><td>Recomputed in Python and again on this page: 49.98 and 40.89 °C; the fits; 49.50 °C; ± 0.50; 1.29 and 0.986; 21.8 °C, 14.9 °C and 7.3 °C; all 4,096 codes in all four versions.</td></tr>
+<tr><td>4 Visualization 100 %</td><td class="pass">pass</td><td>Cards 7 and 8 give the error its own scale. Card 8's bend stays while the points move. Card 11 shows every code, not just one.</td></tr>
+<tr><td>5 Consistency</td><td class="pass">pass</td><td>Cards 7, 8 and 10 are one system. Card 5's divider is D1·030's. The reference 1 % high follows D1·090. The error is rose and the ideal white and dashed, throughout.</td></tr>
+<tr><td>6 Professional design</td><td class="pass" id="g6">pass (EN only)</td><td>Checked in the browser at desktop and phone width (on a phone the drawings scroll sideways). French comes with the libraries.</td></tr></table>
+<p class="note">Sources for card 11's cycles: avr-libc's benchmark table (float multiply 138 cycles, float divide 465, on an 8-bit AVR with a hardware multiplier); a published Uno timing test (about 100 cycles for a 32-bit multiply, loop included).</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const C={bg:'#0B0F14',ink:'#E8EAED',muted:'#9AA3AD',faint:'#3A424C',grid:'#1E262F',teal:'#2DD4BF',amber:'#F5B942',violet:'#A78BFA',lime:'#A3E635',rose:'#F472B6',azure:'#60A5FA'};
+function el(p,t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function tx(p,x,y,s,o={}){const e=el(p,'text',{x,y,fill:o.fill||C.muted,'font-size':o.size||13,'text-anchor':o.anchor||'middle','font-family':o.mono?'ui-monospace,Consolas,monospace':'system-ui,Segoe UI,sans-serif'});if(o.weight)e.setAttribute('font-weight',o.weight);e.textContent=s;return e}
+function path(p,d,col,w,dash){return el(p,'path',{d,fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'none','stroke-linejoin':'round'})}
+function box(p,x,y,w,h,col,fill){return el(p,'rect',{x,y,width:w,height:h,rx:6,fill:fill||'#10161C',stroke:col||C.faint,'stroke-width':2})}
+function radio(ids,cb){ids.forEach(id=>$(id).onclick=()=>{ids.forEach(j=>$(j).classList.toggle('on',j===id));cb(id)})}
+/* ---------- storage ---------- */
+const ST={get(k){try{return localStorage.getItem('u023:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('u023:'+k,v)}catch(e){}},keys(){try{return Object.keys(localStorage).filter(k=>k.startsWith('u023:'))}catch(e){return[]}}};
+window.u023Feedback=()=>Object.fromEntries(ST.keys().sort().map(k=>[k.slice(5),ST.get(k.slice(5))]));
+function sum(){const n=ST.keys().length;$('fbsum').textContent=n?n+' saved':''}
+function showFb(){const f=u023Feedback(),k=Object.keys(f);$('fbout').style.display='block';$('fbout').textContent=k.length?k.map(x=>x+': '+f[x]).join('\n'):'Nothing entered yet.'}
+function clearFb(){ST.keys().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});document.querySelectorAll('textarea').forEach(t=>t.value='');document.querySelectorAll('.bar').forEach(b=>b.querySelectorAll('button').forEach(x=>x.classList.remove('on')));sum()}
+
+/* ---------- maths ---------- */
+function erf(x){const t=1/(1+0.3275911*Math.abs(x));const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:-y}
+const Phi=x=>0.5*(1+erf(x/Math.SQRT2));
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(n,seed){const r=rng(seed),o=[];while(o.length<n){const u=Math.max(r(),1e-12),v=r();o.push(Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v))}return o}
+const G=gauss(1000,2037);
+const pct=p=>(100*p).toFixed(1)+' %';
+
+const f2=(v,d=2)=>(v>=0?'+ ':'− ')+Math.abs(v).toFixed(d);
+function axes(s,x0,x1,y0,y1,xs,ys,X,Y,fx=v=>v,fy=v=>v){xs.forEach(v=>{el(s,'line',{x1:X(v),y1:y0,x2:X(v),y2:y1,stroke:C.grid});tx(s,X(v),y1+18,fx(v),{size:12})});ys.forEach(v=>{el(s,'line',{x1:x0,y1:Y(v),x2:x1,y2:Y(v),stroke:C.grid});tx(s,x0-8,Y(v)+4,fy(v),{size:12,anchor:'end'})})}
+const curve=(s,f,a,b,X,Y,col,w,dash)=>{let d='';for(let i=0;i<=200;i++){const v=a+(b-a)*i/200;d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(f(v)).toFixed(1)}return path(s,d,col,w,dash)};
+/* cards 1 and 6 */
+let m1='b1a';function draw1(){const s=$('p1');s.innerHTML='';const on=m1==='b1a';
+ [['SENSOR',60],['CONDITIONING',205],['ADC INPUT',350],['CONVERSION',495]].forEach(([n,x],i)=>{box(s,x,90,120,46,on?C.faint:C.teal);tx(s,x+60,118,n,{size:12,fill:on?C.muted:C.ink,weight:600});path(s,`M${x+120} 113H${x+145}`,C.muted,1.5)});
+ box(s,640,62,330,102,on?C.teal:C.faint);tx(s,805,82,'FIRMWARE',{size:12,fill:on?C.teal:C.muted,weight:600});
+ ['filter','scale','calibrate'].forEach((n,i)=>{const x=652+i*104;box(s,x,94,94,42,on?(i===1?C.amber:C.faint):C.faint);tx(s,x+47,120,n,{fill:on?C.ink:C.muted});if(i)path(s,`M${x-10} 115H${x}`,C.muted,1.5)});path(s,'M970 113H1000',C.muted,1.5);tx(s,1040,118,'NUMBER',{fill:on?C.ink:C.muted,weight:600,size:12});
+ if(on){tx(s,803,190,'the filtered code waits here, at “scale”',{fill:C.amber});path(s,'M803 176V140',C.amber,1.5,'4 3')}
+ else{box(s,552,28,126,34,C.teal);tx(s,615,50,'REFERENCE',{size:12,fill:C.ink,weight:600});path(s,'M590 62V90',C.muted,1.5);[['tolerance, drift',120],['offset, gain error',265],['not yet settled',410],['INL, DNL',555]].forEach(([n,x])=>{path(s,`M${x} 136V170`,C.rose,1.5);tx(s,x,188,n,{fill:C.rose})});tx(s,690,22,'tolerance, drift',{fill:C.rose,anchor:'start'});tx(s,60,228,'examples of what the room may call out; the pins stay empty until it does',{anchor:'start',size:12})}
+ $('n1').innerHTML=on?'<b>F10:</b> your PLAN draws filter → calibrate → scale. Cards 4 to 10 and D2·060 scale first and calibrate the result, so the boxes are drawn here in that order.':'The checkpoint\'s five stages, one pin each: sensor, conditioning, ADC input, conversion, reference.'}
+radio(['b1a','b1b'],id=>{m1=id;draw1()});
+/* cards 2 and 3 */
+const K=[['Transduction','temperature → resistance','another physical quantity now carries it'],['Conditioning','5 mV → 2 V','still analog; its size changed'],['ADC','2.0 V → code','analog to digital'],['DAC','code → voltage','digital to analog'],['Unit','25 °C → 77 °F','same temperature, another unit'],['Scaling','code → volts','one number to another, by a known rule'],['Calibration','indication → corrected result','compared with a reference'],['Encoding','25 → 11001','same number, another form'],['Protocol','UART ↔ CAN','same information, another carrier']];let k2=0;
+function draw2(){const s=$('p2');s.innerHTML='';K.forEach(([a,b,c],i)=>{const x=20+(i%3)*357,y=12+Math.floor(i/3)*104,on=i===k2;box(s,x,y,346,92,on?C.teal:C.faint);tx(s,x+16,y+26,a,{anchor:'start',weight:600,size:15,fill:on?C.teal:C.ink});tx(s,x+16,y+52,b,{anchor:'start',size:15,fill:i<=k2?C.ink:C.muted});if(i<=k2)tx(s,x+16,y+76,c,{anchor:'start',size:12.5})})}
+$('b2n').onclick=()=>{k2=Math.min(8,k2+1);draw2()};$('b2p').onclick=()=>{k2=Math.max(0,k2-1);draw2()};
+/* card 4 */
+function draw4(){const s=$('p4');s.innerHTML='';const c=+$('s4c').value,vr=+$('s4v').value,v=c*vr/4096,t=(v-.5)/.01;$('v4c').textContent=c;$('v4v').textContent=vr.toFixed(2)+' V';$('o4v').textContent=v.toFixed(3)+' V';$('o4t').textContent=t.toFixed(1)+' °C';
+ const Y=q=>290-(q-.4)*190,X=q=>90+(q-500)*.27,X2=q=>640+q*3.6;
+ axes(s,90,480,40,290,[500,1000,1500],[.5,1,1.5],X,Y,x=>x,y=>y.toFixed(1)+' V');axes(s,640,1070,40,290,[0,25,50,75,100],[.5,1,1.5],X2,Y,x=>x,()=>'');
+ curve(s,q=>q*3.3/4096,500,1900,X,Y,C.faint,2);curve(s,q=>q*vr/4096,500,vr>3.4?1850:1900,X,Y,C.violet,2.6);curve(s,q=>.5+.01*q,-8,118,X2,Y,C.amber,2.6);
+ path(s,`M${X(c)} 290V${Y(v)}H${X2(t)}V290`,C.teal,1.6,'5 4');el(s,'circle',{cx:X(c),cy:Y(v),r:6,fill:C.teal});el(s,'circle',{cx:X2(t),cy:Y(v),r:6,fill:C.teal});
+ tx(s,90,24,'V = code × V_ref / 4096',{anchor:'start',fill:C.violet,weight:600,size:14});tx(s,640,24,'T = (V − 500 mV) / 10 mV per °C',{anchor:'start',fill:C.amber,weight:600,size:14});tx(s,285,331,'ADC code');tx(s,850,331,'temperature (°C)')}
+$('s4c').oninput=$('s4v').oninput=draw4;
+/* least squares */
+function lsq(x,y,d){const n=d+1,A=[...Array(n)].map((_,i)=>[...Array(n+1)].map((_,j)=>j<n?x.reduce((q,a)=>q+a**(i+j),0):x.reduce((q,a,k)=>q+y[k]*a**i,0)));for(let i=0;i<n;i++)for(let r=0;r<n;r++)if(r!==i){const f=A[r][i]/A[i][i];A[r]=A[r].map((u,k)=>u-f*A[i][k])}return A.map((r,i)=>r[n]/r[i])}
+const pol=(c,x)=>c.reduce((a,k,i)=>a+k*x**i,0);
+/* card 5 */
+const vT=T=>{const R=1e4*Math.exp(3950*(1/(T+273.15)-1/298.15));return 3.3*R/(R+1e4)},T5=[...Array(11)].map((_,i)=>i*10),V5=T5.map(vT);
+const tV={b5a:v=>(V5[0]-v)/(V5[0]-V5[10])*100,b5b:(c=>v=>pol(c,v))(lsq(V5,T5,1)),b5c:(c=>v=>pol(c,v))(lsq(V5,T5,2)),b5d:v=>1/(1/298.15+Math.log(v/(3.3-v))/3950)-273.15};let m5='b5d';
+function draw5(){const s=$('p5');s.innerHTML='';const X=t=>90+t*3.9,Y=v=>310-v*90,X2=t=>640+t*4.1,Y2=e=>180-e*5.4,g=tV[m5];
+ axes(s,90,480,40,310,[0,25,50,75,100],[0,1,2,3],X,Y,x=>x,y=>y+' V');axes(s,640,1050,40,310,[0,25,50,75,100],[-20,-10,0,10,20],X2,Y2,x=>x,y=>(y>0?'+':y<0?'−':'')+Math.abs(y));
+ curve(s,vT,0,100,X,Y,C.muted,1.2);let d='',pen=0;for(let v=3;v>=.1;v-=.01){const t=g(v);if(t<0||t>100){pen=0;continue}d+=(pen?'L':'M')+X(t).toFixed(1)+' '+Y(v).toFixed(1);pen=1}path(s,d,C.violet,2.4);T5.forEach((t,i)=>el(s,'circle',{cx:X(t),cy:Y(V5[i]),r:5,fill:C.teal}));
+ path(s,`M640 ${Y2(0)}H1050`,C.ink,1.2,'6 4');curve(s,t=>g(vT(t))-t,0,100,X2,Y2,C.rose,2.6);T5.forEach((t,i)=>el(s,'circle',{cx:X2(t),cy:Y2(g(V5[i])-t),r:4.5,fill:C.rose}));
+ tx(s,90,24,'divider voltage: points every 10 °C, and the formula tried',{anchor:'start',fill:C.ink,weight:600,size:14});tx(s,640,24,'error in the temperature the formula reports (°C)',{anchor:'start',fill:C.ink,weight:600,size:14});tx(s,285,352,'temperature (°C)');tx(s,845,352,'temperature (°C)');
+ const w=Math.max(...T5.map((t,i)=>Math.abs(g(V5[i])-t)));$('n5').innerHTML={b5a:'A straight line through the two ends is right at 0 and 100 °C and about '+w.toFixed(0)+' °C wrong in the middle.',b5b:'The best straight line (temperature from volts) is still up to '+w.toFixed(1)+' °C out.',b5c:'<b>F11:</b> the firmware needs temperature from volts, so the quadratic is fitted that way round. It hugs the points far better than a line does, yet the reading is still up to '+w.toFixed(1)+' °C out, because the curve is so flat when hot. Following the curve closely is not the same as reading the temperature closely.',b5d:'The thermistor\'s own equation, 1/T = 1/298.15 + ln(R/10 kΩ)/3950 (T in kelvin), has no error in this model. A real part adds its tolerance. A lookup table is the other common answer.'}[m5]}
+radio(['b5a','b5b','b5c','b5d'],id=>{m5=id;draw5()});
+/* card 7 */
+const X7=[0,25,50,75],Y7=[1.8,26.2,51.1,76.5],ind=t=>1.8+.966*t+.0004*t*t,L7=lsq(X7,Y7,1);let m7=3;
+function draw7(){const s=$('p7');s.innerHTML='';const X=t=>90+t*4.7,Y=v=>310-v*3.3,X2=t=>650+t*5,Y2=e=>230-e*85;
+ axes(s,90,466,40,310,X7,[0,25,50,75],X,Y);axes(s,650,1050,40,310,X7,[-.5,0,.5,1,1.5,2],X2,Y2,x=>x,y=>y===0?'0':f2(y,1));
+ if(m7>0){path(s,`M${X(0)} ${Y(0)}L${X(78)} ${Y(78)}`,C.ink,1.4,'6 4');tx(s,X(78),Y(28),'dashed, ideal: indication = reference',{size:12,anchor:'end'});if(m7<3)path(s,`M650 ${Y2(0)}H1050`,C.ink,1.4,'6 4')}
+ if(m7>1)path(s,`M${X(0)} ${Y(L7[0])}L${X(77)} ${Y(pol(L7,77))}`,C.amber,1.8);if(m7===2){path(s,`M${X2(0)} ${Y2(L7[0])}L${X2(78)} ${Y2(L7[0]-.004*78)}`,C.amber,2.4);tx(s,X2(39),Y2(1.62),'best line: offset 1.55 °C, slope 0.996',{fill:C.amber})}
+ X7.forEach((t,i)=>{el(s,'circle',{cx:X(t),cy:Y(Y7[i]),r:6,fill:C.teal});if(m7<3){if(m7>0)path(s,`M${X2(t)} ${Y2(0)}V${Y2(Y7[i]-t)}`,C.rose,1.4);el(s,'circle',{cx:X2(t),cy:Y2(Y7[i]-t),r:6,fill:C.rose});tx(s,X2(t)+(i<3?10:-10),Y2(Y7[i]-t)+(i===1||i===2?22:-10),f2(Y7[i]-t,1),{fill:C.rose,anchor:i<3?'start':'end',weight:600})}
+  else{const r=Y7[i]-pol(L7,t);el(s,'circle',{cx:X2(t),cy:Y2(r),r:6,fill:C.rose});tx(s,X2(t),Y2(r)+(r>0?-12:24),f2(r),{fill:C.rose,weight:600,anchor:i?'middle':'start'})}});
+ if(m7===3){path(s,`M650 ${Y2(0)}H1050`,C.amber,2);curve(s,t=>ind(t)-pol(L7,t),0,75,X2,Y2,C.rose,1.6,'4 4');tx(s,X2(39),Y2(1.2),'the line is taken out; a bend is left',{fill:C.ink,size:14});tx(s,X2(39),Y2(1.0),'dotted: one smooth curve through the four points',{size:12})}
+ tx(s,90,24,'indication against reference (°C)',{anchor:'start',fill:C.ink,weight:600,size:14});tx(s,650,24,m7===3?'indication − best line (°C)':'error: indication − reference (°C)',{anchor:'start',fill:C.ink,weight:600,size:14});tx(s,280,352,'reference (°C)');tx(s,850,352,'reference (°C)')}
+radio(['b7a','b7b','b7c','b7d'],id=>{m7='abcd'.indexOf(id[2]);draw7()});
+/* card 8 */
+let m8='b8a';const hi=t=>((.5+.01*ind(t))/1.01-.5)/.01;
+function draw8(){const s=$('p8');s.innerHTML='';const a=+$('s8a').value,b=+$('s8b').value,raw=m8==='b8a'?ind:hi,cal=m8==='b8c'?hi:ind,g=(cal(b)-cal(a))/(b-a),o=cal(a)-g*a,e=t=>(raw(t)-o)/g-t;
+ $('v8a').textContent=a+' °C';$('v8b').textContent=b+' °C';$('o8g').textContent=g.toFixed(3);$('o8o').textContent=o.toFixed(2)+' °C';$('o8e').textContent=X7.map(t=>{const v=e(t);return Math.abs(v)<.005?'0':f2(v,1)}).join(' · ')+' °C';
+ const X=t=>110+t*12,Y=v=>200-v*72;axes(s,96,1010,40,310,[0,25,50,75],[-2,-1,0,1,2].filter(v=>v>-2),X,Y,x=>x,y=>y===0?'0':(y>0?'+':'−')+Math.abs(y));path(s,`M110 ${Y(0)}H1010`,C.ink,1.4,'6 4');
+ curve(s,t=>ind(t)-t,0,75,X,Y,C.muted,1.6);tx(s,X(38),Y(1.0)-26,'before correction',{size:12});curve(s,e,0,75,X,Y,C.rose,2.8);X7.forEach(t=>el(s,'circle',{cx:X(t),cy:Y(e(t)),r:5,fill:C.rose}));
+ [a,b].forEach(t=>{path(s,`M${X(t)} 40V310`,C.teal,1.4,'4 4');el(s,'circle',{cx:X(t),cy:Y(0),r:9,fill:'none',stroke:C.teal,'stroke-width':2.5})});tx(s,110,24,'error of the corrected reading (°C); rings: the two calibration points',{anchor:'start',fill:C.ink,weight:600,size:14});tx(s,560,345,'true temperature (°C)')}
+radio(['b8a','b8b','b8c'],id=>{m8=id;draw8()});$('s8a').oninput=$('s8b').oninput=draw8;
+/* cards 9 and 10 */
+let l9=false,p9=true;function draw9(){const s=$('p9');s.innerHTML='';tx(s,30,24,'Card 9',{anchor:'start',fill:C.ink,weight:600,size:14});
+ ['Reference','Compare','Characterise error','Establish relationship','Apply correction'].forEach((n,i)=>{const x=30+i*212;box(s,x,40,190,54,i<4?C.teal:C.amber);tx(s,x+95,72,n,{fill:C.ink,size:14});if(i)path(s,`M${x-22} 67H${x}`,i<4?C.teal:C.amber,2,i<4?'none':'4 4')});path(s,'M30 112H848',C.teal,1.5);tx(s,439,130,'calibration',{fill:C.teal});path(s,'M878 112H1068',C.amber,1.5);tx(s,973,130,'correction, if required',{fill:C.amber});
+ tx(s,30,176,'Card 10',{anchor:'start',fill:C.ink,weight:600,size:14});const N=p9?['3102','75.7 °C','74.2 °C']:['3102','72.4 °C','71.8 °C'];
+ [[60,N[0],'code'],[440,N[1],'indication'],[820,N[2],'measurement result']].forEach(([x,v,l])=>{box(s,x,190,220,58,C.teal);tx(s,x+110,227,v,{fill:C.ink,size:22,weight:600});tx(s,x+110,274,l9?l:'?',{fill:l9?C.lime:C.faint,weight:600,size:15})});[[280,'scaling'],[660,'calibration']].forEach(([x,n])=>{path(s,`M${x} 219H${x+152}`,C.muted,1.6);el(s,'path',{d:`M${x+150} 213L${x+160} 219L${x+150} 225Z`,fill:C.muted});tx(s,x+78,208,n,{size:13})});
+ $('n9').innerHTML=p9?'<b>Proposed (F2):</b> a sensor whose 0 to 100 °C fills the converter\'s range, as card 4\'s Flow describes, gives 3102 / 4096 × 100 = 75.7 °C. Card 8\'s constants then give (75.7 − 1.8) / 0.996 = 74.2 °C. Every number in the chain can be worked out by the room.':'<b>As written:</b> 72.4 and 71.8 °C cannot be reached from 3102 with either sensor in the module, or with card 8\'s constants.'}
+$('b9').onclick=()=>{l9=!l9;$('b9').textContent=l9?"Hide card 10's labels":"Show card 10's labels";draw9()};$('b9b').onclick=()=>{p9=!p9;draw9()};
+/* card 11 */
+let z11=false;const s16=v=>{v&=65535;return v>32767?v-65536:v},W=[['A','code / 4096 * 3300',c=>Math.trunc(c/4096)*3300,C.rose],['B','code * 3300 / 4096',c=>Math.trunc(s16(c*3300)/4096),C.amber],['C','(uint32_t)code * 3300 / 4096',c=>Math.floor(c*3300/4096),C.lime],['D','code * 3.3f / 4096.0f * 1000.0f',c=>c*3300/4096,C.violet]];
+function draw11(){const s=$('p11');s.innerHTML='';const c=+$('s11').value,ex=c*3300/4096;$('v11').textContent=c;tx(s,30,24,'the line of C, and what it returns (mV)',{anchor:'start',fill:C.ink,weight:600,size:14});
+ W.forEach(([n,src,f,col],i)=>{const y=42+i*72,v=f(c),bad=Math.abs(v-ex)>=1;box(s,30,y,560,60,bad?C.rose:C.faint);tx(s,50,y+37,n,{fill:col,weight:700,size:18,anchor:'start'});tx(s,84,y+36,src,{anchor:'start',mono:true,size:14,fill:C.ink});tx(s,510,y+28,n==='D'?v.toFixed(2):String(v).replace('-','−'),{anchor:'end',fill:C.ink,size:19,weight:600});tx(s,510,y+48,bad?'off by '+Math.abs(v-ex).toFixed(0):'within 1 mV',{anchor:'end',size:12,fill:bad?C.rose:C.lime});tx(s,560,y+37,bad?'✗':'✓',{fill:bad?C.rose:C.lime,size:20})});
+ tx(s,30,352,'exact: '+c+' × 3300 / 4096 = '+ex.toFixed(2)+' mV',{anchor:'start',fill:C.ink,size:14});
+ const X=q=>680+q*.0925,Y=z11?v=>175-v*12:v=>310-v*.078;axes(s,680,1060,40,310,[0,1000,2000,3000,4000],z11?[-8,-4,0,4,8]:[0,1000,2000,3000],X,Y,x=>x,y=>String(y).replace('-','−'));tx(s,680,24,'what each returns for every code (mV)',{anchor:'start',fill:C.ink,weight:600,size:14});tx(s,870,352,'ADC code');
+ let d='';for(let q=0;q<4096;q+=z11?1:8)d+=(q?'L':'M')+X(q).toFixed(1)+' '+Y(W[1][2](q)).toFixed(1);path(s,d,C.amber,z11?.7:3);path(s,`M680 ${Y(0)}H${X(4095)}`,C.rose,2,'6 4');if(!z11){path(s,`M${X(0)} ${Y(0)}L${X(4095)} ${Y(3299)}`,C.lime,2.6);tx(s,X(2000),Y(2050),'C and D',{fill:C.lime,anchor:'end',weight:600});tx(s,X(2600),Y(160),'A and B, flat on the floor',{fill:C.amber})}else tx(s,X(2050),58,'B wanders between − 7 and + 7; A (dashed) is always 0',{size:12,fill:C.amber});path(s,`M${X(c)} ${z11?68:40}V310`,C.teal,1.2,'4 4')}
+$('s11').oninput=draw11;radio(['b11a','b11b'],id=>{z11=id==='b11b';draw11()});
+/* decisions */
+const F=[
+['F3',true,'Card 9 ANALOGY: “A watch you find is three minutes fast … adding three minutes in your head … is correction”','A fast watch is corrected by taking three minutes off. Adding makes it six minutes wrong, on the card that defines correction. It also says a watch\'s error “is a pure offset”; a watch that gains time every day has a gain error too.',['“…taking three minutes off in your head, or setting the watch, is correction, and you might do neither. … it breaks because this watch is only offset: it has no gain error and no bend.”','“A watch you find is three minutes slow…”, and keep “adding”','Keep']],
+['F2',true,'Cards 4 and 10: “3102 … such as 72.4 °C”, then “71.8 °C”','Card 4\'s Flow describes 0 to 4095 shown as 0 to 100 °C, where 3102 is 75.7 °C. Its worked sensor (500 mV, 10 mV/°C) would put 3102 at 199.9 °C. Nothing in the module gives 72.4, and card 8\'s constants would not turn it into 71.8. A learner who checks the sum will not find it.',['3102 → 75.7 °C → 74.2 °C on both cards, their PLANs, the ask and the statement. Card 4 Flow: “…such as 75.7 °C, for a sensor whose 0 to 100 °C fills the converter\'s range.” The correction is then card 8\'s own','Keep 72.4 and 71.8, and add on both cards “for one particular sensor, with its own calibration”','Keep']],
+['F4',true,'Card 8 Flow and HARVEST S22: with the reference 1 % high, “the gain constant absorbs it”','True of the volts, as D1·090 says. In °C, on card 4\'s sensor with 500 mV at 0 °C, the 1 % also shifts the zero: recalibrating moves the gain from 0.996 to 0.986 and the offset from 1.80 to 1.29 °C. The room will see both constants move.',['Flow: “Recalibrate, and the two constants absorb it.” HARVEST: “In volts that is a pure gain error, and it holds still, so recalibrating absorbs it.” The course plan\'s S22 line follows','Give this bench a sensor with 0 V at 0 °C, so that the gain does nearly all of it, and keep the words','Keep']],
+['F5',true,'Card 8 statement: “INL and DNL are not [correctable]”; HARVEST S21: “this system\'s INL”','Card 5 has just taught tables and polynomials for exactly this kind of bend, and D1·080 now says “no pair of constants”. INL is also a converter\'s figure; this bend belongs to the whole system.',['Statement: “Offset and gain errors are separately correctable; INL and DNL are not, by any pair of constants.” HARVEST: “The bow left behind is this system\'s nonlinearity, the same kind of error as the converter\'s INL, and no pair of constants removes it.”','Only the statement','Keep']],
+['F6',true,'Card 11 Flow: “an int is 16 bits … a 16-bit variable holds at most 65,535”; FAULT: “small, plausible readings (3 mV)”','An int is signed: it holds at most 32,767. 65,535 is an unsigned variable\'s limit. The answer for 3102 is 3 mV either way ✓, but across the range version B wanders between − 7 and + 7 mV.',['Flow: “…an `int` is 16 bits, and holds at most 32,767. The product wraps round…” FAULT: “small readings that wander between − 7 and + 7 mV whatever the input, and no error flag anywhere”','Declare the code unsigned on this card, and keep 65,535 (B then gives 0 to 15 mV)','Keep']],
+['F7',true,'Card 11 Flow: version C costs “one integer multiply and one divide. … you can even replace the divide with a multiply by 52,800 and a shift”','4096 is a power of two, so there is no divide: the compiler turns it into a shift by twelve. The 52,800 form is still useful on an 8-bit part, because a shift by sixteen just drops two bytes.',['“…for the cost of one integer multiply and a shift, because 4096 is a power of two. And because 3300 / 4096 × 65,536 is exactly 52,800, you can multiply by 52,800 instead and shift right by sixteen, which on an 8-bit part is just dropping two bytes.”','“…one integer multiply and a shift.” and drop the 52,800 sentence','Keep']],
+['F9',true,'Card 11 Flow: “Which of these four loses precision, and which is exact?”','None of the four is exact. C drops 0.17 mV and D is rounded to a float. The multi-select asks a better question: which return 2499 mV, to within 1 mV.',['“Which of these four give 2499 mV, to within a millivolt? Commit before I switch on the live error.”','“Which of these four can you trust?”','Keep']],
+['F8',true,'Card 11 PLAN: D takes “many times C\'s cycles”','Published figures for an 8-bit AVR: about 100 cycles for a 32-bit multiply, against 138 for each float multiply and 465 for a float divide. That makes D several times dearer, not dozens. The exact ratio depends on the compiler, and the Coding Bench cannot count C cycles today.',['PLAN: “at several times C\'s cycles”, and the stage shows the published figures as “about”, with their source. The Flow does not change','Leave cycle counts off the stage, and only say it','Keep']],
+['F1',true,'Card 3 statement and Flow: “2.5 V → code 3102”','On the course\'s converter 2.5 V gives 3103 (2.5 / 3.3 × 4096 = 3103.03). Code 3102 is 2.4992 to 2.4999 V.',['“About 2.5 V → code 3102”: the code you use everywhere else stays','“2.5 V → code 3103”','Keep']],
+['F10',true,'PATH and card 1 PLAN: filter → calibrate → scale','Cards 4 to 10 scale the code to an indication first and then correct it, as card 10\'s chain and D2·060 (“scaled → calibrated”) do. Both orders work in practice, but the drawing and the lesson disagree.',['Draw filter → scale → calibrate, here and in D2·040\'s path line; card 1: the code arrives at “scale”','Keep the drawing, and let the teacher tip say that either order works','Keep']],
+['F11',true,'Card 5 PLAN: the quadratic follows the curve “much more closely: firmware fits the system”','True in volts (0.05 V against 0.31 V). Used to report temperature, the quadratic is still up to 7.3 °C out. The PLAN also leaves the divider\'s direction open; the course\'s thermistor sits under the resistor, so the voltage falls.',['Add the error in °C beside it, and end on the thermistor\'s own equation (or a table). PLAN: “the quadratic closer, but still up to 7 °C out when hot; the thermistor\'s own equation or a lookup table is what firmware uses”','Keep the voltage plot only, and say it in the teacher tip','Keep']],
+['F12',true,'Old tool names: “Firmware sandbox” (card 8), “Fixed-point precision-loss sandbox” (card 11)','The room sees the Coding Bench, as in D2·040.',['“Coding Bench: …” in both cues','Other wording (say below)']],
+['D1',false,'Which benches','The PLAN\'s Plot and Equation are now the Maths Bench\'s Graph.',['Graph works for cards 4, 5 and 7; Coding works for 8 and 11; Draw for 1, 6 and 9; Figure for 2 and 10','Other']],
+['D2',false,'Card 8: the error graph','The PLAN prints four corrected readings. The graph shows why the half degree moves.',['Add the graph beside the program, with the two points movable','Printed readings only']],
+['D3',false,'Card 11: the C program','The Coding Bench runs Python today, not C.',['The stage shows the four lines of C, and a Python program models the 16-bit int and gives the results; the stage says “modelled”','Wait for a C machine on the bench','Show it in Python only']]];
+$('fd').innerHTML=F.map(([k,acc,t,w,o])=>`<div><div class="q"><b>${k} · ${t}.</b>${acc?'<span class="block">accuracy</span>':''} ${w}</div><div class="bar" data-c="${k}">${o.map((x,i)=>`<button>${i?'':'(recommended) '}${x}</button>`).join('')}</div><textarea data-k="${k}" placeholder="Optional note"></textarea></div>`).join('');
+document.querySelectorAll('.bar').forEach(b=>{const k=b.dataset.c+':choice',bs=[...b.querySelectorAll('button')],v=ST.get(k);bs.forEach((x,i)=>{if(v===String(i+1))x.classList.add('on');x.onclick=()=>{bs.forEach(y=>y.classList.toggle('on',y===x));ST.set(k,String(i+1));sum()}})});
+document.querySelectorAll('textarea').forEach(t=>{t.value=ST.get(t.dataset.k)||'';t.oninput=()=>{t.value?ST.set(t.dataset.k,t.value):localStorage.removeItem('u023:'+t.dataset.k);sum()}});
+draw1();draw2();draw4();draw5();draw7();draw8();draw9();draw11();sum();
+</script></body></html>
