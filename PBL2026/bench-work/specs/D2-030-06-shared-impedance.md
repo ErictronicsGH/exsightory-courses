@@ -386,8 +386,8 @@ current through RL and TR in series; the meter between the tap and the far end.
 | Non-ideal thing | Value and source | Current | Drop on TR | Meter, load on |
 |---|---|---|---|---|
 | none (the stage's model) | — | 1.9960 A | 19.96 mV | 0.98004 V |
-| M1's on-resistance | 45 mΩ at V_GS = 10 V: a standard-level TO-220 part (IRF540N class: ≤ 44 mΩ at V_GS = 10 V, from memory of its datasheet; the Electronics Bench's `mosfet-typical` uses 45 mΩ) | 10 ÷ 5.055 = 1.9782 A (−0.9 %) | 19.78 mV | 0.98022 V |
-| the same, a logic-level part driven at 10 V | 22 mΩ (IRLZ44N class, from memory) | 1.9873 A | 19.87 mV | 0.98013 V |
+| M1's on-resistance | 45 mΩ at V_GS = 10 V: a standard-level TO-220 part (IRF540N class: ≤ 44 mΩ at V_GS = 10 V, I_D = 16 A, and 62 °C/W junction to ambient: its datasheet, confirmed 2026-12-22; the Electronics Bench's `mosfet-typical` uses 45 mΩ) | 10 ÷ 5.055 = 1.9782 A (−0.9 %) | 19.78 mV | 0.98022 V |
+| the same, a logic-level part driven at 10 V | 22 mΩ (IRLZ44N class: ≤ 22 mΩ at V_GS = 10 V, I_D = 25 A, its datasheet, confirmed 2026-12-22; that part's V_GS limit is ±16 V, so 10 V is inside it) | 1.9873 A | 19.87 mV | 0.98013 V |
 | M1 and the supply's regulation | `sw3005`: load regulation 0.1 % + 10 mV (its manifest, informative): at 10 V at most 20 mV over 0 → 5 A, 4 mΩ equivalent; at 2 A the 10 V falls ≤ 7.9 mV and the tap 0.79 mV | 1.9767 A | 19.77 mV | 0.97944 V |
 | the supply's leads (not in D4's line: P4) | 0.5 m of 1 mm² copper each way, 8.6 mΩ a lead before its contacts: the 10 V at the board falls 34 mV, the tap 3.4 mV | — | — | ≈ 0.9766 V with the ideal switch |
 | a warm track | IPC-2221 (external, I = 0.048·ΔT^0.44·A^0.725, A = 27.1 mil²): 2 A warms a long 0.5 mm track ≈ 21 °C; copper's 0.393 %/°C makes that +8.2 % | 1.9957 A | **21.59 mV** | 0.97841 V |
@@ -437,8 +437,7 @@ manifest (0.1 % + 10 mV gives 4 mΩ at 10 V); either way the meter moves by unde
 revealed effect matches the hand calculation to the meter's digits; limits from ratings (V1's limit, RL's 25 W, M1's
 V_GS); IEC symbols; current as an arrow with its value (Benches' rule).
 
-**A1–A8**: A1 ✓ (every value computed above or sourced; the MOSFET, RL and meter class figures are from memory of their
-datasheets and are **to be confirmed against named datasheets when Benches models the parts**); A2 **excepted by the
+**A1–A8**: A1 ✓ (every value computed above or sourced; the MOSFETs' figures, RL's ratings and 90 kΩ as a stocked 0.1 % value were **confirmed on 2026-12-22** (last section); the meter's selectable 10 MΩ / > 10 GΩ input is confirmed, its accuracy row is **still from memory, to be confirmed against a named datasheet when Benches models the part**); A2 **excepted by the
 owner's decision D4**: the scene computes the ideal case and says so on the stage; the non-ideal sizes are in the
 teacher tip and the Parts cards (§9); A3 ✓ (our own board, unbranded; one stated scale; a magnifier on the track); A4 ✓
 (a bench meter's digits, range, input resistance and accuracy); A5 ✓ (no time shown, said); A6 ✓; A7: findings A1–A6 in
@@ -598,8 +597,7 @@ The arithmetic holds to the digit (§8). **Six accuracy findings**, then the pro
   90.9 kΩ; E192 89.8 and 90.9 kΩ); it is a decade-divider value that precision ranges stock. And 1.000 V to four digits
   needs 0.1 % parts: with 1 % resistors the tap is anywhere from 0.982 to 1.018 V, as much as the effect shown. Options:
   **(a)** keep 90 kΩ and 10 kΩ, drawn as 0.1 % precision resistors at their nominal values, the Parts card saying so
-  (**recommended**; that 90 kΩ is stocked at 0.1 % is from memory, to be confirmed against a catalogue when the part is
-  modelled); (b) R1 as 68 kΩ + 22 kΩ in series (both E12, 90 kΩ exactly; one more part on the board and the schematic);
+  (**recommended**; 90 kΩ at 0.1 % is a stocked catalogue value as thin-film chips, seen in stock at a distributor on 2026-12-22 in 0805 and 1206; **as an axial five-band part it was not found**, so §11's item 5 is a question for Benches: chips on the board, or an axial pair); (b) R1 as 68 kΩ + 22 kΩ in series (both E12, 90 kΩ exactly; one more part on the board and the schematic);
   (c) E96 values 90.9 kΩ over 10 kΩ (0.991 V: every number of cards 6 and 7 and of D2·090 moves; not recommended).
 - **A5 — accuracy. Flow p4: *"one short piece of track, about 10 mΩ"*; PLAN: *"one 0.5 mm return trace TR, about
   10 mΩ"*, no length.** 10 mΩ is 10.2 mm of 0.5 mm track in 35 µm copper; a 2 mm track of that length is 2.5 mΩ. The
@@ -656,9 +654,15 @@ Proposals (each a question; the recommended option first):
   rise"* (the Electronics profile's figure); IPC-2221's external-layer formula gives **1.45 A** at 10 °C for 0.5 mm of
   35 µm copper (and ≈ 21 °C at 2 A). To be checked in that module's accuracy pass.
 
-**Could not be verified here**: the datasheet figures quoted from memory (the MOSFETs' on-resistances, the
-aluminium-clad resistor's size and its rating off a heatsink, the bench meter's accuracy and input settings, 90 kΩ as a
-stocked value): no datasheet was opened. Whether the Electronics Bench's solve includes its supply's 50 mΩ: computed,
+**Confirmed on 2026-12-22** (sources only; no product is named on any stage): the standard-level MOSFET's ≤ 44 mΩ at
+10 V and 62 °C/W, and the logic-level one's ≤ 22 mΩ at 10 V (their datasheets); a 25 W aluminium-clad resistor of the
+Arcol HS25 class: **25 W only on its standard heatsink, 535 cm² of 1 mm aluminium (about 231 mm square), 9 W with
+none**, body about 51 × 28 × 15 mm, 1 % offered (its datasheet and a distributor's listing): RL's 19.92 W therefore
+**needs a plate of about that size**, which at 1 mm = 2 px is about 460 px square, to be settled in Benches' brief
+(P1); the bench meter's selectable 10 MΩ or > 10 GΩ input (a 6½-digit bench meter's datasheet); 90 kΩ at 0.1 % in
+stock as thin-film chips. **Still not verified**: the meter's accuracy row, ±(0.0040 % of reading + 0.0007 % of
+range) on the 1 V range (the 0.0040 % is the datasheet's headline one-year figure; the range term could not be read),
+and 90 kΩ 0.1 % as an axial part. Whether the Electronics Bench's solve includes its supply's 50 mΩ: computed,
 not run. The caller's 2.7 mΩ for the supply's regulation: not reproduced. No preview of this layout was rendered: the
 accepted sketch stands as the picture until Benches' brief.
 

@@ -363,7 +363,7 @@ now it switches late. The steadiness and the delay are the same thing."*: the *"
 the next module ✓; D2·040's own open finding, D2·040-F2, is that module's); A5 with **F-c2-1** (a mechanical relay cannot
 follow several hundred commands a second); A6 ✓ (*"about a third"* for 36.9 %; *"several hundred"* for 466; *"matters
 most"*: s1 shows the same bobble mattering not at all three steps lower); A7: the relay's operate and release times in
-F-c2-1 are **from memory of a common PCB power relay's datasheet, not re-read in this session**; A8 ✓ (section D above).
+F-c2-1 are a common PCB power relay's datasheet maxima (operate 10 ms max, release 5 ms max: Omron G5LE's datasheet, **confirmed 2026-12-22**; cited as a source only, no product is named on the stage); A8 ✓ (section D above).
 
 **Simplifications and their on-bench labels** (A6), the exact words: card 1's two notes; *the relay's state, sample by
 sample: the first 0.2 s*; *relay output* on the lamp; and, with F-c2-1 (a), *switchings commanded in one second*.
@@ -468,7 +468,7 @@ Nothing here is changed in `en.md` until the owner answers. One is an **accuracy
 - **F-c2-1 (accuracy, A5 and A6) — a relay cannot switch several hundred times a second.** The poe's answer is *"Chatters
   on and off"* and its explain ends *"several hundred switchings a second at 1 kS/s"*. The firmware's output does change
   466 times in the second. A mechanical relay does not follow it: a common small power relay needs about 10 ms to operate
-  and 5 ms to release (figures from memory of such a part's datasheet, to be re-read before any is printed), and the
+  and 5 ms to release (datasheet maxima of such a part, confirmed 2026-12-22 against Omron G5LE's: 10 ms max, 5 ms max), and the
   commands come 2.1 ms apart on average, so the armature buzzes and the contacts arc and wear. The answer stands
   (chattering is the right word for it); the number is the firmware's, and the text gives it to the relay. Options:
   - (a) the explain ends *"…crosses it on about a third of the samples: several hundred switching commands a second at

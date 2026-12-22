@@ -53,3 +53,10 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
   `noise-bobble`, each spec's §12 list; Maths Graph: D2-030-03 §12 M1–M10 and D2-030-05 G1–G6; Animation:
   `ground-return`, D2-030-06 §12d, with the two errors found in Benches' own files), then archive U021. Datasheet
   figures in specs 02 and 06 are from memory: confirm before spec-ready.
+- 2026-12-22 (datasheets): owner said *"continue"*; the brief page holds **no round-two answer** (`u021Feedback()` is
+  `{}`; the lit first buttons are the page's defaults, not choices). Done meanwhile: the from-memory figures confirmed
+  and written into specs 02 and 06 (relay 10 ms / 5 ms max; MOSFETs ≤ 44 mΩ and ≤ 22 mΩ at 10 V, 62 °C/W; the 25 W
+  resistor is 25 W only on 535 cm² × 1 mm of aluminium, 9 W bare: RL's plate is about 231 mm square; meter's 10 GΩ
+  input; 90 kΩ 0.1 % stocked as chips). **Still open**: the meter's accuracy row (range term) and 90 kΩ 0.1 % as an
+  axial part. **Waiting for the owner on F11–F25 and C1–C7**; then as the entry above (apply, spec-ready, three
+  crossings from id ≥ 2787, archive).
