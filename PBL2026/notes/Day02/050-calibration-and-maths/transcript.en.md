@@ -70,4 +70,4 @@ FIRMWARE — scale and calibrate — and out the other end: the NUMBER.
 
 [[transition]] That is every stage of the DC path, from the quantity to a number with a unit, checked
 against a reference. We have walked it one stage at a time. Now we walk it end to end, in one go,
-and see whether the number we earn lands where Day 1's uncertainty budget said it would.
+and see whether the number we earn lands inside an uncertainty budget built the way we built one on Day 1.

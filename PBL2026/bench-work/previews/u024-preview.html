@@ -134,7 +134,7 @@ function circuit(s,n,on,st,hot){s.innerHTML='';const c=k=>on[k]?C.rose:C.ink,g=C
  el(s,'path',{d:'M380 156V252L470 204Z',fill:'#10161C',stroke:c(2),'stroke-width':2.2});tx(s,392,189,'+',{fill:C.ink,size:16});tx(s,392,230,'−',{fill:C.ink,size:16});tx(s,420,209,'× 100',{fill:C.ink,size:12});tx(s,425,276,'in-amp',{size:12});if(on[2]){tx(s,425,294,'offset + 100 µV',{fill:C.rose,size:12});tag(2,352,272)}
  path(s,'M470 204H520',g,2);tx(s,497,192,st.amp.toFixed(3)+' V',{fill:C.ink,weight:600,size:13});
  if(!show(4))return;
- res(s,552,204,58,20,C.ink);path(s,'M523 204H520M581 204H640',g,2);tx(s,552,236,'5.6 kΩ',{size:12});tx(s,552,252,'input filter',{size:12});
+ res(s,552,204,58,20,C.ink);path(s,'M523 204H520M581 204H640',g,2);tx(s,552,236,'5.6 kΩ',{size:12});tx(s,552,252,'series resistor',{size:12});
  box(s,640,120,232,150,C.faint);tx(s,652,290,'12-bit converter, inside the MCU',{size:12,anchor:'start'});
  const cc=c(3);path(s,'M640 204H662M700 204H726V222M726 230V248',g,2);path(s,'M662 204L696 188',cc,2.4);el(s,'circle',{cx:662,cy:204,r:3.5,fill:cc});el(s,'circle',{cx:700,cy:204,r:3.5,fill:cc});path(s,'M713 222H739M713 230H739',cc,2.6);path(s,'M716 248H736M721 254H731',g,2);tx(s,748,232,'10 pF',{size:12,anchor:'start'});tx(s,652,172,'window '+(on[3]?'0.35 µs':'1 µs'),{size:12,fill:cc,anchor:'start'});tx(s,652,140,'holds '+st.pin.toFixed(4)+' V',{size:12,fill:cc,anchor:'start',weight:600});tag(3,756,167);
  path(s,'M726 204H800',g,2);box(s,800,180,58,46,C.faint);tx(s,829,208,'code',{fill:C.ink,size:12});path(s,'M829 180V92',c(4),2);tx(s,829,64,'V_ref',{fill:c(4),size:12});tx(s,829,82,st.vr.toFixed(3)+' V',{fill:c(4),weight:600});tag(4,884,70);

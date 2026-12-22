@@ -55,7 +55,7 @@ widget (F1): **295 spoken = 2.27 min**.
 | s0–s4: the stages added one at a time (unscripted, ≈ 50 words: *"The sensor alone: half a per cent either way. Add the divider: worst case 1.5, RSS 1.1 …"*) | 0.38 | estimate |
 | the numeric (before the example evaluates): answer window and spread | 1.00 | estimate |
 | s5 the example evaluates | 0.05 | ≈ 3 s |
-| p5 *"Keep the budget…"* (26; S5) | 0.20 | 26 ÷ 130 |
+| p5 *"Keep the budget…"* (35; S5) | 0.27 | 35 ÷ 130 |
 | the checkpoint *"Your budget"*, four parts | 3.00 | estimate (create depth: stages, allowances, two sums) |
 | p6 *"[[transition]] We know what we want…"* (56) | 0.43 | 56 ÷ 130 |
 | **Card total / of which on the bench** | **6.7 / 1.6** | the bench driven for s0–s5 and the numeric |
@@ -112,8 +112,8 @@ The Equation's frame; title *Worst case and RSS*.
   and the root of 2.5 is 1.58; independent errors rarely line up, so the RSS sits near half the worst case
   of 3.0 %. · depth: use · practice: computational thinking.* Fires at **s3**; **s5 reveals it**.
   *checkpoint (after the reveal) — "Your budget": 1 take the stages from your 010 suspect list · 2 give
-  each an allowance · 3 combine them worst case and RSS · 4 save it — the DC lab (Day 2·060) has to land
-  inside it. · depth: create · practice: planning investigations.* After s5.
+  each an allowance · 3 combine them worst case and RSS · 4 save it, and how you built it — the DC lab
+  (Day 2·060) has to land inside a window built the same way. · depth: create · practice: planning investigations.* After s5.
 - **7b.** The numeric is the prediction.
 - **7c. After**: the checkpoint. Study done = both answered (the budget kept for D2·060: request X5).
 - **7d. Teacher tip** — **Proposal** (F4): *Expect the plain sum (3 %) or the average. Ask: if each error is

@@ -451,11 +451,11 @@ ASK      numeric (before the worked example evaluates) — "Four independent err
                   rarely line up, so the RSS sits near half the worst case of 3.0 %.
          depth: use    practice: computational thinking
 ASK      checkpoint (after the reveal) — "Your budget": 1 take the stages from your 010 suspect list ·
-         2 give each an allowance · 3 combine them worst case and RSS · 4 save it — the DC lab (Day 2·060)
-         has to land inside it.
+         2 give each an allowance · 3 combine them worst case and RSS · 4 save it, and how you built it — the DC
+         lab (Day 2·060) has to land inside a window built the same way.
          depth: create    practice: planning investigations
-SEED     plants S5 — "Keep this budget. Tomorrow the lab walks the whole path, and its final error has to land
-         inside the window you just drew."
+SEED     plants S5 — "Keep this budget, and how you built it. Tomorrow the lab walks the whole path, and its final
+         error has to land inside a window built the same way."
 -->
 
 ```flow
@@ -480,8 +480,8 @@ the individual error components.
 [[demo]] Equation Bench: add each stage of the path and watch the worst-case band and the
 RSS band grow.
 
-Keep the budget you build here. On Day 2, the DC lab walks the whole path and its final error has to
-land inside this window.
+Keep the budget you build here, and how you built it. On Day 2, the DC lab walks the whole path and its
+final error has to land inside a window built the same way.
 
 [[transition]] We know what we want to measure and what "right" would mean. But the quantity is
 temperature, or pressure, or light, and our circuits only understand electricity. Remember the eye:

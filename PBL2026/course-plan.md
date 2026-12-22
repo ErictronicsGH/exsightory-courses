@@ -108,7 +108,7 @@ should only half-notice it, until it comes back.
 | S2 | D1·010 | The child and the sugar: recognition is learned by association. | D2·050 (calibration is that association, against a reference) |
 | S3 | D1·010 | Three places information is spoiled: organ, pathway, processor. | D2·060 (the lab attributes each error to a place); D3·070 (staged faults, the checklist) |
 | S4 | D1·010 | "A number that appears is not a number you have earned." | D2·060; D3·060; D3·070 (closing line) |
-| S5 | D1·020 | The uncertainty budget, built and kept. | D2·060 (does the final error land inside it?) |
+| S5 | D1·020 | The uncertainty budget, built and kept, with the method. | D2·060 (does the final error land inside a window built the same way?) |
 | S6 | D1·020 | Insertion error: measuring changes the measurand. | D1·040 (the voltmeter, the ADC input); D1·050 (burden voltage) |
 | S7 | D1·020 | The last digit that will not sit still (reading error). | D2·030 (it is noise); D2·040 (and it is useful — dither) |
 | S8 | D1·030 | "Measurement is not free of energy transfer." | D1·040 (loading) |
