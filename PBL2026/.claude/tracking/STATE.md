@@ -100,3 +100,10 @@ Cross-unit facts: dates, budgets, standing rules, open questions. Consulted, not
     built, so a sequence cannot hold card 8's Draw drawing (B) and Figure tour (C). Benches asks the owner to take the
     fallback now: B and C as their own blocks on the card (a Studio multi-block card), with A and A′ as the `logic-io`
     sequence's units either side; B058 builds A and A′ either way. Spec `D2-010-08-two-outputs.md` to follow the answer.
+14. **D1·070: words to change when the `adc-sampler` scene replaces the Plot block** (owner, 2026-12-22: taken for that
+    day). Card 2 p1 *"[[demo]] Animation Bench: the sampling capacitor charging inside the acquisition window."*, p2 *"Here
+    is that capacitor on the bench."*; card 3 p2 *"[[demo]] The same bench."*; card 7 p4 *"On the bench, I set the window
+    to 4.6 µs."*; card 8 p1 *"[[demo]] Animation Bench: …"*, p3 *"On the bench, that is the source resistance down at 100 Ω
+    or less."* Until then the Flow stands as it is (true of the Plot stand-in). Sync `transcript.en.md` with it.
+15. **D2·010 card 2's figure** (crossing 2647, answered 2026-12-22): the built cumulative walk lights every line before the
+    first stop; the card needs them quiet. Awaiting Benches.

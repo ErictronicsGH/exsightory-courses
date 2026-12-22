@@ -10,7 +10,7 @@ optional_benches: [Electronics]   # the PLAN's ideal on-circuit demo (deferred: 
 real_thing: "the analog input of a 12-bit MCU SAR converter on a 3.3 V reference: a sampling switch of about 1 kΩ, a sampling capacitor of about 10 pF, a 1 µs acquisition window and 1 µs of conversion (500 kS/s), driven by a source of 1, 10 or 50 kΩ; drawn in IEC 60617 symbols, unbranded"
 minutes: 2.7                      # the scene is up for the whole card (§2)
 card_minutes: 2.7
-status: spec-draft                # two proposals open for the owner (§14)
+status: spec-ready                # P1, P2, P3 decided 2026-12-22 (§14)
 learner_action: none              # the PLAN has no ASK on this card; ANALOGY and FAULT are §7 and §9
 predictions: []
 seeds: []
@@ -31,8 +31,8 @@ not a chip), F5 (*2047 or 2048* on the edge), F7 (the full-scale ghost on (b)), 
   switch's resistance and the source's own impedance, and it may not get there.*
 - **SHOW** (verbatim from the PLAN): *(centrepiece) Plot — Demo #2, the switched-capacitor sampler, as two linked plots.
   (a) v_C(t) = V·(1 − e^(−min(t, t_acq)/τ)) with τ = (R_s + R_on)·C_s and V = 1.65 V, held flat once the window closes;
-  (b) the zoom: the shortfall in LSB, 2048·e^(−min(t, t_acq)/τ), on 0 to 20 LSB with a ½-LSB line. Sliders: R_s (0 to
-  100 kΩ), C_s (2 to 20 pF, 10 pF), t_acq (0.1 to 5 µs, 1 µs); R_on = 1 kΩ. The capacitor starts at 0 V (the previous
+  (b) the zoom: the shortfall in LSB, 2048·e^(−min(t, t_acq)/τ), on a logarithmic axis, 0.1 to 4,096 LSB, with a ½-LSB line (owner, 2026-12-22: on a linear 0 to 20 LSB the values that
+  matter could not be seen). Sliders: R_s (0 to 100 kΩ), C_s (2 to 20 pF, 10 pF), t_acq (0.1 to 5 µs, 1 µs); R_on = 1 kΩ. The capacitor starts at 0 V (the previous
   channel was at ground).* The PLAN names Plot (written before the owner chose the Animation Bench); the Plot block is the
   stand-in (§13).
 - **Drive** (verbatim): *in order: R_s = 1 kΩ (settles long before the window closes) → 10 kΩ (just inside ½ LSB, 0.23 LSB
@@ -108,7 +108,7 @@ settled in Benches' brief with the owner (505); this section says **what is on t
 | `code` | The code readout beside the converter: **code** (large) and *ideal n* (small) | exact on a code edge (§3c) | 505 (c); F5 |
 | `fw` | The MCU's firmware rows (as `ldr-chain`'s): **acquisition window t_acq 0.5–5 µs** (default 1 µs; the PLAN's slider said 0.1–5 µs) and **sample rate** = 1 ÷ (t_acq + t_conv), read-only | 500 kS/s at 1 µs + 1 µs | 505 (d); card 7 p5 |
 | `plot-a` | (a) the capacitor's voltage v_C against time, with the input dashed and the window shaded | x 0 to the sample's length (2 µs here; 6 µs on cards 3 and 7; 8 µs on card 5); y 0–2 V (0–3.5 V when the input is above 1.9 V) | PLAN (a) |
-| `plot-b` | (b) the shortfall in LSB against the same time axis, with the ½-LSB line and the full-scale ghost | y 0–20 LSB, linear (the PLAN's axis; a log axis is proposed, §14 P1); a value frozen above 20 is written at the top edge as *off scale: n LSB short* | PLAN (b); F7 |
+| `plot-b` | (b) the shortfall in LSB against the same time axis, with the ½-LSB line and the full-scale ghost | y **logarithmic, 0.1 to 4,096 LSB** (decided 2026-12-22, P1); gridlines at 0.1, 1, 10, 100, 1,000 and 4,096 LSB; the decay is a straight line, one equal step down per τ; a value under 0.1 LSB rests on the axis's floor and is written (*< 0.01 LSB*); every curve's end value is written beside it | PLAN (b); F7 |
 | `playhead` | One vertical line through (a) and (b), and the switch's blade, on one clock | — | 505 |
 | `readouts` | τ · time constants in the window · current into C_s · v_C · shortfall · code (with ideal) · sample rate | §3c | 505 |
 
@@ -142,7 +142,7 @@ converter measures* · *converter — turns the held voltage into a code* · *(a
   number K, as 1.65 V = 2048.000 LSB) with the capacitor within 0.01 LSB of the input, from below or from above (card 5's
   CH3 arrives from 3.00 V), the readout says
   ***K − 1 or K*** (*2047 or 2048*): the owner's F5. 0.01 LSB is the readout's own floor. Further below the input it
-  says K − 1 − ⌊shortfall⌋ (0.23 LSB → 2047); further above, K + ⌊excess⌋ (card 5's fault: 2048 + 235 = 2283). **Proposal** (§14 P2): the 0.01 LSB threshold is this spec's; 505 left it unsaid.
+  says K − 1 − ⌊shortfall⌋ (0.23 LSB → 2047); further above, K + ⌊excess⌋ (card 5's fault: 2048 + 235 = 2283). Decided 2026-12-22 (§14 P2): the 0.01 LSB threshold is this spec's; 505 left it unsaid.
 - Current into C_s = (V − v_C) ÷ (R_s + R_on): a readout, and an arrow with its value at the switch while it is closed. No
   charge dots or glows (owner, 2026-10-20; 505).
 - Sample rate = 1 ÷ (t_acq + t_conv).
@@ -173,7 +173,7 @@ t_acq and the rate on the firmware rows; the end values on the curves.
 | (a) capacitor voltage · input 1.65 V | (a) tension du condensateur · entrée 1.65 V |
 | (b) shortfall, LSB (12 bits, 3.3 V) | (b) écart, LSB (12 bits, 3.3 V) |
 | ½ LSB · full-scale step, 0 → 3.3 V | ½ LSB · échelon pleine échelle, 0 → 3.3 V |
-| off scale: 288 LSB short | hors échelle : 288 LSB en dessous |
+| 288 LSB short · < 0.01 LSB | 288 LSB en dessous · < 0.01 LSB |
 | time constants in the window · current into C_s · shortfall | constantes de temps dans la fenêtre · courant dans C_s · écart |
 | code · ideal 2048 · 2047 or 2048 | code · idéal 2048 · 2047 ou 2048 |
 | acquisition window · sample rate | fenêtre d'acquisition · cadence d'échantillonnage |
@@ -209,7 +209,7 @@ t_acq and the rate on the firmware rows; the end values on the curves.
 | 4 | the same run replays; on (b) the full-scale ghost is drawn dashed; marks where each curve crosses ½ LSB: 915 ns (the 1.65 V step, 8.3 τ) and 991 ns (the full-scale step, 9.0 τ) | 2 | rose and violet marks, each with its words | hold | whole | the ½-LSB rule |
 | 5 | R_s set to 1 kΩ on the part; one sample runs | 2 | the part's value changes; τ and *50 τ* in the readouts | hold | whole | 1 kΩ |
 | 6 | the 1 kΩ run stays as a grey ghost; R_s 10 kΩ; one sample runs | 2 | the ghost's tag *1 kΩ*; the ghost's end value on (b): 0.46 LSB under the ½-LSB line | hold | whole | — |
-| 7 | both earlier runs stay as ghosts; R_s 50 kΩ; one sample runs; on (b) the curve never enters the axis: *off scale: 288 LSB short* | 2 | the three curves together on (a); the code 1759 beside *ideal 2048* | hold | whole | the three sources |
+| 7 | both earlier runs stay as ghosts; R_s 50 kΩ; one sample runs; on (b) its line stops at 288 LSB, nearly three decades above the ½-LSB line | 2 | the three curves together on (a); the code 1759 beside *ideal 2048* | hold | whole | the three sources |
 
 Five stills (s0, s2, s3, s4, s7). Nothing flashes (B8). Every stop opens at its first frame and Play runs it (memory
 `views-arrive-at-first-frame`). The time scale is on the stage and follows Speed (A5).
@@ -309,10 +309,10 @@ ghost) · A5 ✓ · A6 ✓ (four labels) · A7 ✓ (`D1-070-01` §8) · A8 ✓.
 
 - Wall (C2): the readouts, the end values on the curves and the code at the Canvas's floor size or above, 7:1; checked at
   1920 × 1080 and 1024 × 768, English and French.
-- **Legibility of (b)** (gate 4): on a linear 0–20 LSB axis the ½-LSB line sits 2.5 % above the floor, and 0.23, 0.46 and
-  0.50 LSB are within 1.4 % of the plot's height of each other (about 4 px on a 300 px plot). The end values are therefore
-  **written beside the curves** (*0.23 LSB*, *0.46 LSB*) and the 50 kΩ run says *off scale: 288 LSB short*. A log axis
-  would show all of them as positions (§14 P1).
+- **Legibility of (b)** (gate 4): on the log axis, 0.1 to 4,096 LSB, every value the Flow turns on is a position on the
+  plot: ½ LSB, 0.46 and 0.23 LSB sit 0.04 and 0.34 of a decade apart (about 2 and 20 px on a 300 px plot, so the end
+  values are still written beside the curves), and 21.7, 177, 288 and 1,042 LSB are one to three decades above the line.
+  A linear 0–20 LSB axis put the first three within 4 px of the floor and the rest off its top (P1, decided).
 - Reduced motion (C3): every stop lands on its finished curves, marks and code.
 - Colour (C4): §3d's second channels; (a) and (b) read in greyscale.
 - Keyboard (C5): → ← R, Space.
@@ -342,7 +342,7 @@ its circuit on its own clock: **settled by 505 (a)**. Nothing is asked of the Pl
 sliders R (R_s, kΩ, 0–100, 10), C (C_s, pF, 2–20, 10), T (t_acq, µs, 0.1–5, 1):
 
 - (a) *y = 1.65·(1 − exp(−min(x, T) ÷ ((R + 1)·C ÷ 1000)))*, y 0–2 V, with *y = 1.65* dashed;
-- (b) *y = 2048·exp(−min(x, T) ÷ ((R + 1)·C ÷ 1000))*, y 0–20, with *y = 0.5* dashed and the ghost *y = 4096·exp(…)*.
+- (b) *y = 2048·exp(−min(x, T) ÷ ((R + 1)·C ÷ 1000))*, y logarithmic 0.1–4,096, with *y = 0.5* dashed and the ghost *y = 4096·exp(…)*.
 
 It keeps the *Look for*, the three sources and every number of §8. It loses the circuit and the switch (the cause), the
 playhead, the ghosts of earlier runs (the presenter moves the slider and the curve replaces itself), the code readout and
@@ -381,6 +381,8 @@ No accuracy finding is open on this card: F5 and F7 are re-checked here (§8). T
   less."* (D1·080 card 5 took the same change on 2026-10-20.)
 - **Reported**: the module uses about 19.6 of its 45 minutes (§2).
 
+**Decided 2026-12-22** (owner, in the course's chat, after seeing the ten recommendations listed: *"go with all your recommendations"*): **P1 (b)** plot (b) is **logarithmic, 0.1 to 4,096 LSB**, on every card of the module (§3a, §10, §13, §15); the PLAN's line in `en.md` now reads *"…on a logarithmic axis, 0.1 to 4,096 LSB, with a ½-LSB line"*; sent to Benches by crossing (it changes what 505 settled). **P2** the readout says *2047 or 2048* on a code edge when the capacitor is within 0.01 LSB of the input (§3c). **P3** the proposed wording is taken **for the day the scene replaces the Plot block**; nothing in the Flow changes until then (recorded in `tracking/STATE.md`). Every Proposal in this spec is now the spec.
+
 ## 15. Acceptance: how we know it is built right
 
 - The eight stops of §4a play on the wall, the presenter's window and Study Mode in order, each opening at its first
@@ -389,6 +391,8 @@ No accuracy finding is open on this card: F5 and F7 are re-checked here (§8). T
 - The blade, the playhead on (a) and (b), and the window's shading agree at every frame; the curves go flat at the
   instant the blade opens.
 - The τ marks at 110, 220, 550 ns; the ½-LSB marks at 915 and 991 ns.
+- Plot (b) is logarithmic, 0.1 to 4,096 LSB: the 1.65 V curve starts at 2,048 and the full-scale ghost at 4,096, both
+  straight and parallel, falling one decade every 2.303 τ; each goes flat where the blade opens.
 - Ghosts are grey, tagged, and cleared by Reset. No charge dots or glows. IEC by default; US on the Symbols switch.
 - The time-scale badge reads *2 500 000 ×* at 1× and follows Speed.
 - B1 one event per stop; B2 one new thing per stop; B3 s0–s1; B4 five stills; B5 each `say` on the strip; B6 the cues of
@@ -398,6 +402,6 @@ No accuracy finding is open on this card: F5 and F7 are re-checked here (§8). T
 
 **Six gates, this spec**: (1) realism: schematic level, real model values, sourced ✓; (2) science: the RC law, the
 truncating converter, the edge ✓, no open finding; (3) maths: every number recomputed (§8) ✓; (4) visualization: one event
-on four linked views; (b)'s linear axis is legible only through written values, said in §10 and put to the owner (P1);
+on four linked views; (b) on a log axis, so every value the Flow turns on is a position on the plot (P1, decided);
 (5) consistency: the scene, colours and values shared by seven cards; stops as approved ✓; (6) design: Benches' brief
 settles the look; strings in English and French ✓ on paper.

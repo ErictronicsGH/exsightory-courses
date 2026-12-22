@@ -83,8 +83,9 @@ switch's resistance and the source's own impedance, and it may not get there.
 <!-- PLAN
 SHOW (centrepiece) Plot — Demo #2, the switched-capacitor sampler, as two linked plots. (a) v_C(t) =
          V·(1 − e^(−min(t, t_acq)/τ)) with τ = (R_s + R_on)·C_s and V = 1.65 V, held flat once the window
-         closes; (b) the zoom: the shortfall in LSB, 2048·e^(−min(t, t_acq)/τ), on 0 to 20 LSB with a ½-LSB
-         line. Sliders: R_s (0 to 100 kΩ), C_s (2 to 20 pF, 10 pF), t_acq (0.1 to 5 µs, 1 µs); R_on = 1 kΩ.
+         closes; (b) the zoom: the shortfall in LSB, 2048·e^(−min(t, t_acq)/τ), on a logarithmic axis, 0.1 to
+         4,096 LSB, with a ½-LSB line (owner, 2026-12-22: on a linear 0 to 20 LSB the values that matter could
+         not be seen). Sliders: R_s (0 to 100 kΩ), C_s (2 to 20 pF, 10 pF), t_acq (0.1 to 5 µs, 1 µs); R_on = 1 kΩ.
          The capacitor starts at 0 V (the previous channel was at ground).
          Drive, in order: R_s = 1 kΩ (settles long before the window closes) → 10 kΩ (just inside ½ LSB,
          0.23 LSB short) → 50 kΩ (freezes about 290 LSB short); then hand the same plot to the next cards:

@@ -10,7 +10,7 @@ optional_benches: [Electronics]   # the PLAN: two dividers on two channels, code
 real_thing: "two resistor dividers of the same ratio on 3.3 V (1 kΩ / 1 kΩ and 100 kΩ / 100 kΩ) read by a 12-bit MCU SAR converter (R_on 1 kΩ, C_s 10 pF, 1 µs window, 1 µs of conversion, truncating), and by a 10 MΩ handheld meter; then the course's cold-open circuit and D1·040's 270 kΩ / 100 kΩ divider on 12 V; IEC 60617, unbranded"
 minutes: 2.7                      # the scene is up for the whole card, the poe included (§2)
 card_minutes: 2.7
-status: spec-draft                # two proposals open (§14); no accuracy finding
+status: spec-ready                # P1, P2 decided 2026-12-22 (§14); no accuracy finding
 learner_action: poe
 predictions: []                   # the PLAN's poe is the prediction; s2 reveals it
 seeds: [S31, S32]                 # harvested at s4
@@ -220,6 +220,8 @@ No accuracy finding is open on this card: F5, F6 and F8 are re-checked here (§8
 - **Carried from `D1-070-02`**: P1 (a log axis for (b); this card's 288, 177 and 1,042 LSB are off a 0–20 axis) and P3
   (p2's *"The same Plot"* on the day the scene replaces the Plot block).
 
+**Decided 2026-12-22** (owner, in the course's chat, after seeing the ten recommendations listed: *"go with all your recommendations"*): **P1** the course's handheld meter is on the stage at s3 (1.650 V and 1.642 V beside the two codes); **P2** the teacher tip taken. Plot (b) is card 2's log axis (`D1-070-02` P1): this card's 288, 177 and 1,042 LSB are on it. Every Proposal in this spec is now the spec.
+
 ## 15. Acceptance
 
 - The six stops play in order on the wall, the presenter's window and Study Mode, with §8's values exactly: codes *2047
@@ -232,5 +234,5 @@ No accuracy finding is open on this card: F5, F6 and F8 are re-checked here (§8
 
 **Six gates, this spec**: (1) realism: real dividers, the real meter, sourced model values ✓; (2) science ✓, no open
 finding; (3) maths: every number recomputed (§8) ✓; (4) visualization: the two dividers, their codes and the meter held
-side by side; the off-scale shortfalls written, P1 of card 2 carried; (5) consistency: D1·010's cold open and D1·040's
+side by side; 177, 288 and 1,042 LSB all on (b)'s log axis; (5) consistency: D1·010's cold open and D1·040's
 divider by their own numbers; the scene and colours of card 2 ✓; (6) design: Benches' brief; strings in both languages ✓.

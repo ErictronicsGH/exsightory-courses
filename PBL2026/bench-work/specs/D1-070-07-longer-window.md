@@ -10,7 +10,7 @@ optional_benches: [Equation]      # the PLAN's SHOW: Equation and Plot
 real_thing: "the 100 kΩ / 100 kΩ divider on 3.3 V (1.65 V behind 50 kΩ) read by the 12-bit MCU SAR input (R_on 1 kΩ, C_s 10 pF, 1 µs of conversion, truncating), with the firmware's sample time lengthened from 1 µs to 4.6 µs: 500 kS/s falls to 179 kS/s"
 minutes: 2.1                      # the scene is up for the whole card, the numeric included (§2)
 card_minutes: 2.1
-status: spec-draft                # two proposals open (§14); no accuracy finding
+status: spec-ready                # P1, P2 decided 2026-12-22 (§14); no accuracy finding
 learner_action: numeric
 predictions: []
 seeds: []
@@ -94,7 +94,7 @@ d'échantillonnage, en cycles d'horloge du CAN sur beaucoup de composants*; *the
 
 | # | Motion | Movers | Cue | Hold | Reduced motion | Still |
 |---|---|---|---|---|---|---|
-| 0 | none: the finished 1 µs run on the 0–6 µs axis | 0 | the code 1759 beside *ideal 2048*; (b) reads *off scale: 288 LSB short* | hold | whole | the problem |
+| 0 | none: the finished 1 µs run on the 0–6 µs axis | 0 | the code 1759 beside *ideal 2048*; (b)'s line stops at 288 LSB | hold | whole | the problem |
 | 1 | none | 0 | — | hold | whole | — |
 | 2 | the `arith` overlay's three lines arrive one by one | 1 | each line as p3 says it | hold | whole | the arithmetic |
 | 3 | (a) the 1 µs run stays as a ghost tagged *1 µs*; the firmware row counts 1.00 → 4.60 µs and the window's shading widens across both plots (2 s); (b) the run plays (5.6 µs, 14 s): v_C rises to the input; on (b) the 1.65 V curve crosses ½ LSB at 4.24 µs and the dashed full-scale curve at 4.60 µs, as the blade opens; the code reads 2047 | 2 | the rose and violet ½-LSB marks; the blade opening on the violet mark | hold | whole | settled at 4.6 µs |
@@ -177,6 +177,8 @@ No accuracy finding on this card: F1 and F7 are re-checked here (§8).
 - **P2 — Proposal: the teacher tip** (§7d), with the four-channel scan time.
 - **Carried from `D1-070-02`**: P1 (the log axis: here the two crossings, 4.24 and 4.60 µs, would be two points on two
   parallel lines) and P3 (p4's *"On the Plot, I drag the window"* on the day the scene replaces the Plot block).
+
+**Decided 2026-12-22** (owner, in the course's chat, after seeing the ten recommendations listed: *"go with all your recommendations"*): **P1** the arithmetic is an overlay on the scene and the Equation block sits beside it for Study; **P2** the teacher tip taken. Plot (b) is card 2's log axis: the 1.65 V curve and the full-scale ghost are two parallel lines crossing ½ LSB at 4.24 and 4.60 µs. Every Proposal in this spec is now the spec.
 
 ## 15. Acceptance
 

@@ -10,7 +10,7 @@ optional_benches: [Electronics]   # the PLAN's SHOW (deferred: the Electronics B
 real_thing: "the 100 kΩ / 100 kΩ divider on 3.3 V driving the 12-bit MCU SAR input (R_on 1 kΩ, C_s 10 pF, 1 µs window, 1 µs of conversion, 500 kS/s, truncating) directly, then through a unity-gain op-amp follower with about 100 Ω of output resistance; IEC 60617, unbranded"
 minutes: 3.3                      # the scene is up for the whole card, the multi-select included (§2)
 card_minutes: 3.3
-status: spec-draft                # three proposals open (§14); one accuracy note resolved on the bench (§8)
+status: spec-ready                # P1, P2, P3 and F12 decided 2026-12-22 (§14)
 learner_action: multi-select
 predictions: []
 seeds: [S13]                      # harvested at s3
@@ -223,6 +223,8 @@ touching the text (§8); say if the Flow should carry it too.
 - **P3 — The PLAN's FAULT is not played** (§9). Leave it named (**recommended**), or ask Benches for a settling model?
 - **Carried from `D1-070-02`**: P3 (p1's *"Electronics Bench:"* cue and p3's *"On the Plot, that is the source slider
   down at 100 Ω or less"* on the day the scene replaces the Plot block).
+
+**Decided 2026-12-22** (owner, in the course's chat, after seeing the ten recommendations listed: *"go with all your recommendations"*): **P1** the midpoint's voltage and the divider's current are live readouts; **P2** the small resistor and capacitor are drawn thin and dashed at s4, no values; **P3** the PLAN's FAULT stays named, not played (no settling model asked of Benches); **F12** the options table carries the size of the 4 µs window's miss and the Flow is unchanged. Every Proposal in this spec is now the spec.
 
 ## 15. Acceptance
 

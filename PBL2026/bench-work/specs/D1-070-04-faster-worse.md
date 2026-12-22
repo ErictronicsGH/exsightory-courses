@@ -10,7 +10,7 @@ optional_benches: []
 real_thing: "the same 12-bit MCU SAR input (R_on 1 kΩ, C_s 10 pF, 1 µs of conversion, truncating) and the same 10 kΩ source, with the firmware's acquisition window halved from 1 µs to 0.5 µs to raise the sample rate from 500 to 667 kS/s"
 minutes: 1.7                      # the scene is up for the whole card, the poe included (§2)
 card_minutes: 1.7
-status: spec-draft                # one proposal open (§14 P1, the axis of (b)); no accuracy finding
+status: spec-ready                # P1 decided 2026-12-22: the module's log axis (§14); no accuracy finding
 learner_action: poe
 predictions: []                   # the PLAN's poe is the prediction; s2 reveals it
 seeds: []
@@ -61,7 +61,7 @@ rate*, follows: 500 kS/s, then 667 kS/s.
 | id | Added by this card | Values |
 |---|---|---|
 | `log` | A two-row run log beside the code | *1 µs · 0.23 LSB short · 2047 · 500 kS/s* · *0.5 µs · 21.7 LSB short · 2026 · 667 kS/s* |
-| `plot-b` axis | **Proposal** (P1): 0–25 LSB on this card, so the 0.5 µs run's 21.7 LSB is on the plot | the PLAN's axis is 0–20 LSB: 21.7 would sit off its top |
+| `plot-b` axis | card 2's logarithmic axis, 0.1 to 4,096 LSB (decided 2026-12-22): both runs lie on one straight line, the second stopping half-way down it | 0.23 and 21.7 LSB are both on the plot, 1.97 decades apart |
 
 **Added strings** (`{en, fr}`): *window 1 µs → 0.5 µs* · *fenêtre 1 µs → 0.5 µs*; *same source, same capacitor* · *même
 source, même condensateur*.
@@ -124,7 +124,7 @@ it worse · Holding · stop n of 4 · Slowed 2 500 000 ×*.
 - Halving the window does not double the rate (500 → 667 kS/s, +33 %): the conversion's 1 µs does not shrink. The Flow
   does not say it doubles ✓; the rate row shows it.
 
-**Labels** (A6): card 2's. **A1–A8**: A1 ✓ · A2 ✓ · A3 ✓ (21.74 is above the PLAN's 20 LSB axis: P1) · A4 ✓ (card 2) ·
+**Labels** (A6): card 2's. **A1–A8**: A1 ✓ · A2 ✓ · A3 ✓ (21.74 LSB is on the log axis) · A4 ✓ (card 2) ·
 A5 ✓ · A6 ✓ · A7 ✓ · A8 ✓.
 
 ## 9. Faults and non-ideal behaviour
@@ -144,7 +144,7 @@ As `D1-070-02` §10 and §12. Print: the three stills with their `say` and §8's
 ## 13. Stand-in for the lecture
 
 Card 2's Plot block, `sampler-charge`, with R = 10 and the T slider moved from 1 to 0.5. It keeps §8's numbers (with (b)
-drawn 0–25 if P1 (a) is taken, otherwise the presenter reads 21.7 from the marker). It loses the ghost of the 1 µs run,
+on the log axis). It loses the ghost of the 1 µs run,
 the firmware row and the rate.
 
 ## 14. Findings for the owner
@@ -157,6 +157,8 @@ No accuracy finding on this card.
   module, and both runs lie on one straight line, the second stopping half-way); (c) the PLAN's 0–20 with the words *off
   scale*.
 
+**Decided 2026-12-22** (owner, in the course's chat, after seeing the ten recommendations listed: *"go with all your recommendations"*): **P1 (b)** the log axis of `D1-070-02` on every card; the 0–25 LSB axis written here first is withdrawn. Halving the window halves the line: log₁₀(21.74 ÷ 0.231) = 1.97 decades between the two ends.
+
 ## 15. Acceptance
 
 - The four stops play in order with §8's values exactly: 0.23 and 21.7 LSB short; codes 2047 and 2026; 500 and 667 kS/s;
@@ -167,5 +169,5 @@ No accuracy finding on this card.
   scale.
 
 **Six gates, this spec**: (1) realism ✓; (2) science ✓; (3) maths: recomputed (§8) ✓; (4) visualization: the same curve cut
-off earlier, on one scale; the axis put to the owner (P1); (5) consistency: card 2's scene and numbers ✓; (6) design:
+off earlier, on the module's log axis (decided); (5) consistency: card 2's scene and numbers ✓; (6) design:
 Benches' brief; strings in both languages ✓.
