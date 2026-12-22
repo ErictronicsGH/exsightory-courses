@@ -33,7 +33,10 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
 
 ## Progress
 
-- 2026-12-22: loaded after U023. Not started. **Start by listing the crossings** (2778, 2781, 2788, 2790, 2793, 2794, 2799, 2800, 2801 await Benches),
-  then run A1–A7 on D2·060, then **brief the owner** on `bench-work/previews/u024-preview.html` and wait. Watch for: DAY23-F1 (*"this morning"*, line 46); every
-  code under the truncating converter (1241, 1284, 12, 2557); S55's answer against D2·050 card 8; the order scaled → calibrated (now the course's);
-  whether calibrating at codes 12 and 2557 needs D2·040's half step; the uncertainty band against D1·020.
+- 2026-12-22: crossings listed: nothing new (2778, 2781, 2788, 2790, 2793, 2794, 2799, 2800, 2801 still await Benches).
+- 2026-12-22: A1–A7 run; every number holds; **F1–F11 open** in `ACCURACY.md`. **Brief ready: `bench-work/previews/u024-preview.html`**
+  (served on 8795; choices in localStorage `u024:*`, read with `u024Feedback()`), with design questions D1–D4: cards 1–2 as one
+  Animation scene by Benches; budget bands held back until card 4; card 3's error graph; Explore on card 2.
+- **Next: wait for the owner's choices.** Then apply them to `en.md` (F2 also touches D1·020 and D2·050's transition), sync
+  `transcript.en.md`, `elements-by-section.md`, `course-plan.md`; re-check; write the five specs and the README rows; send the crossings
+  (next id: list first); mark DAY23-F1's D2·060 line applied.
