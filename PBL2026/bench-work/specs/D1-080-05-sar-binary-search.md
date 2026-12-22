@@ -401,3 +401,34 @@ in our own earlier spec were fixed here before sending: the per-bit time and the
 - E1–E6 for the built bench; the six gates reported by the Benches lane with the library.
 - The Draw stand-in checked on the lecture laptop before Saturday, both themes, with the time scale
   and the simplification labels visible.
+
+## 16. Built: `sar-binary-search`, and what the card's `bench` block names (crossings 2639 and 2715, 2026-12-22)
+
+The Benches lane built this spec as a **scene** library of the Animation Bench while the course was paused, and released
+it: `@exsight/lib-animation-sar-binary-search`, in
+`C:\ExSightory\src\exsight-benches\benches\animation\libraries\sar-binary-search\`. Read it there; nothing is copied here.
+
+- **Pin `@exsight/lib-animation-sar-binary-search@0.1.1`** (released 2026-12-22, carried by Animation Bench 0.38.1;
+  0.1.0 was Animation 0.38.0). It plays only where the player carries that bench: Studio and Scope are asked by Benches
+  (crossings 2759, 2760). Until they take it, the Draw stand-in of §13 stays.
+- **The card sets no value**: `bits` (2–8), `vref` and `vin` default to this card's 4 bits, 3.3 V and 2.17 V, and every
+  value is computed in integers (1010 = 10 at 2.063 V; 2693 on the 12-bit converter, as §8). `compareBits` (12) and
+  `conversionUs` stay at their defaults for step 5's closing line (≈ 83 ns a bit).
+- **Each step's params** (the six steps of §4a):
+
+| Step (§4a) | Params |
+|---|---|
+| `s0-meet` | `step: 0` |
+| `s1-try-1000` | `step: 1` |
+| `s2-try-1100` | `step: 2, word: hidden` (the prediction of §7b), then its reveal `step: 2, word: reveal` |
+| `s3-try-1010` | `step: 3` |
+| `s4-try-1011` | `step: 4` |
+| `s5-result` | `step: 5` |
+
+- **The bench's, not the card's**: the path trace, the Ask, the time-scale badge, the Symbols switch (IEC | US, B064).
+- **Differences from this spec**: none in the steps, values or wording. The library is general where the spec was one
+  card's (bits 2–8); 0.1.1 says and draws an input at or above V_ref as over range, which this card never reaches
+  (2.17 V < 3.3 V). The `.benchdrawing` import (C69) named in the frontmatter was not the route: the scene is built
+  directly, and the Draw file is now only the stand-in.
+- **Not yet checked by the course**: the library's stills against §4a and §8, step by step (A1–A7 on what was built).
+  Until that check is recorded here, this section reports Benches' statement, not the course's own verification.

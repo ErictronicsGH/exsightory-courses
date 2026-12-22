@@ -96,3 +96,24 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
   each with the Plot block as stand-in; revise 01 and 05 to the family; update 06 for B060's shape; run A1–A7 on what is
   produced; render the round on `u016-preview.html` for the owner.
 
+- 2026-12-22 (the course resumed after two months): **session start.** The worktree `C:\ExSightory\lanes\pbl2026-x` was
+  gone; recreated (`git -C C:\ExSightory worktree add --detach lanes/pbl2026-x origin/main`). Benches had three requests
+  open to us, all **answered and pushed**: **2639** (`sar-binary-search` built and released: the six steps' params fit;
+  spec `D1-080-05` §16), **2647** (`tour-mode: cumulative`: fits, except that **card 2's opening must look quiet before
+  the first stop**: said to Benches; spec `D2-010-02` §16), **2715** (three libraries released: pin `@0.1.1`; 510 and 516
+  to close when D1·090 and D2·010's specs record the released libraries).
+- 2026-12-22: **the eight specs of D1·070 exist.** New, to 505's shape (one scene `adc-sampler`, defined in
+  `D1-070-02` §3; a sequence per card; Plot stand-ins): **02** (also the module's time table: ≈ 19.6 of 45 min), **03**,
+  **04**, **07**, **08**, all **spec-draft**. Revised with a §0: **01** and **05** (the scene is the target, their Draw
+  drawings the stand-ins; card 1 is 3.1 min, p7 is 35 words), **06** (the 5 kΩ `references` line as 506/526 built it on
+  the Maths Bench's Graph, unreleased). A1–A7 run on all of it, every number recomputed in Node: **F5, F6, F7
+  re-checked; no open finding**; **F12** (card 8: the 4 µs window misses ½ LSB by only 0.8 LSB) found and resolved on
+  the bench's options table, the owner may overrule. `bench-work/README.md` lists all eight.
+- 2026-12-22: **round two is on the brief page** (`u016-preview.html`, section *Round two*, with the linear and log axes
+  of plot (b) drawn side by side): ten choices, keys `r2-p1` (axis of (b): log recommended), `r2-p2` (the 0.01 LSB edge
+  rule), `r2-p3` (the words naming the bench when the scene lands), `r2-c3` (meter), `r2-c7` (overlay), `r2-c8a`, `r2-c8b`,
+  `r2-c8c`, `r2-f12`, `r2-tips`, and the box `round2`. **Crossing 2778** pushed to Benches: the specs, the correction to
+  505 (card 1 is one sample, F11), four things to confirm.
+  **Next:** read the owner's answers (`u016Feedback()` on http://localhost:8795/u016-preview.html, or the chat); apply
+  them; five specs → spec-ready; if the log axis is taken, a crossing to Benches and the specs' §3a/§10 rewritten; read
+  2778's answer. Then U016 is done (criteria below), archive it and load U021 (D2·030).

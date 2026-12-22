@@ -5,7 +5,7 @@ module: notes/Day01/070-adc-input/en.md
 bench: Equation                   # exists: statement, symbols, highlights, derivation, rearrangements, examples, boundaries, assumptions, graph with compare and markExamples
 library: "max-source-impedance: an Equation (R_s = t_acq/(C_s·ln 2^(N+1)) − R_on, derived from the PLAN's t_acq = (R_s + R_on)·C_s·ln(2^(N+1))), defined in the card's `equation` block, graphed against t_acq from 0.2 µs to 5 µs on linear axes as a family for N = 10, 12 and 16, with the three worked values at 1 µs marked"
 dimensions: 2D
-stand_in: "none for the Equation; the thermistor's 5 kΩ reference line (missing, F7) is read off the y axis in words until it lands"
+stand_in: "none for the Equation; the thermistor's 5 kΩ reference line is built (crossings 506, 526: the Maths Bench's Graph `references` with `from`), unreleased: read off the y axis in words until Maths 0.2.0 is released (§0)"
 optional_benches: []
 real_thing: "a 12-bit MCU converter's sample-and-hold input (switch on-resistance 1 kΩ, sampling capacitor 10 pF, 1 µs acquisition window) fed by a resistive source, and the source-impedance limits MCU datasheets state (about 10 kΩ, or a formula or table against the sample time)"
 minutes: 1.4                      # on the bench: from the [[reveal]] (p2) to the end of the card
@@ -18,6 +18,34 @@ key_variable: "N and t_acq: the window must hold ln 2^(N+1) time constants, so m
 time_scale: "none (no motion)"
 steps: 5                          # s0–s4
 ```
+
+## 0. Revised 2026-12-22: the 5 kΩ line is built, and the Equation is now the Maths Bench's Graph
+
+From Benches' answers to crossings **506** (2026-10-21) and **526** (2026-12-19):
+
+- **The reference line exists.** B060 landed on the Maths Bench's Graph instrument as *MTH19b-i* (exsight-benches
+  `be6c562fc`, gate green, **not released**: Maths 0.2.0 waits on its move to run-time views). The owner moved Plot and
+  Equation into the Maths Bench on 2026-12-18, so this card's graph is that instrument's.
+- **How this card writes it** (F7, X21), in the graph's own units, the line arriving at the harvest step:
+
+  ```yaml
+  references:
+    - { id: thermistor, axis: y, at: 5000, label: { en: "5 kΩ: the thermistor divider (040)", fr: "5 kΩ : diviseur à thermistance (040)" }, from: s4-thermistor }
+  ```
+
+  Three things differ from what this spec proposed in §12: **each line has an `id`**; **`from` names a step by its id**
+  (here §4a's `s4-thermistor`; the line is not drawn before it and goes when a learner steps back); **there is no
+  `dashed` field** (every reference line is dashed, in the axes' neutral ink, never a series colour). Labels are at most
+  40 characters in each language (the two above are 35 and 38).
+- **`at: 5000`** assumes the y axis is in ohms, as §3's axis (*Largest source impedance R_s (Ω)*) is written; if the
+  instrument's config takes kΩ, it is `at: 5`. To confirm when the card's block is written against the released
+  instrument.
+- **Until Maths 0.2.0 is released**, §4a's suggested words for s4 stand (*"Find 5 kΩ on the left-hand scale…"*).
+- **Card 7 reuses this work** with its rearrangement `solveFor: tacq` open (`D1-070-07-longer-window.md` §3): 51 kΩ ×
+  10 pF × ln 8192 = 4.596 µs.
+
+Everything else below is unchanged. The block's exact field names (it was written against Core's `equation` block of
+2026-10-20) are re-read against the Maths Bench's Graph when the course's blocks are written.
 
 The Equation's format as read on 2026-10-20 (`C:\ExSightory\src\insight\packages\insight-core\src\registry\equationBlock.ts`;
 `packages\canvas\src\benchGraph.ts`; the mirrored view `apps\desktop\src\shared\presentation.ts`, `CanvasView`):

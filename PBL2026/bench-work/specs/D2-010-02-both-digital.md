@@ -380,3 +380,27 @@ finding. **Nothing on this card is open**: the spec is **spec-ready**; the cumul
   F-c2-1 decided and applied, F-c2-2 resolved as it stands, both re-checked; the tip consistent with card 3's thresholds ✓;
   (6) design: nine labels at the floor checked by arithmetic, the fallback named, EN and FR ✓ on paper, to check
   on the render.
+
+## 16. The cumulative tour as built: `tour-mode: cumulative` (crossing 2647, answering 518; 2026-12-22)
+
+The Figure Bench has the walk this card asked for (B062; exsight-benches main, **unreleased** until the owner certifies
+it). §3b's *tour mode* row is written as the figure block's own field, beside `tour`:
+
+```yaml
+tour-mode: cumulative
+reveal: on-tour
+```
+
+- Every stop reached stays lit in its own colour and weight; Back takes the last one off and hides its name; only the
+  newest stop runs its effect. Before the first stop the walk reads *0 / 9*: no stop marked, none named. This is §4a's s0.
+- **Core's figure block** carries the field from the next insight-core minor (`exsightory/core` 2177aa22), which cannot
+  be published before 2027-01-01. Until then a compiled course drops the field and the walk plays one stop at a time:
+  §13's end state stands in, as before.
+- **One thing does not fit, and is said to Benches in the answer to 2647**: before the first stop a cumulative figure
+  draws **every part at full strength**. §4b's s0 is *"the nine quiet marks, unnamed"*, and s1 is *"the teal line comes
+  to full emphasis"*: if all nine lines are already at full strength at s0, stops 1–9 change only the names, and the
+  card's point (one agreement, then eight open questions counted as they are spoken) is not seen. The card needs the
+  parts still to come quiet from *0 / 9* on, as they are after the first stop.
+- **Labels**: Benches measured nine named lines clean at 1920 wide (58 px apart) and struck by the next line at 720 wide
+  (20 px apart). §10's fallback already covers it: `labels: numbers` with the key under the figure where the collision
+  check or the floor fails (a compact window, a phone).

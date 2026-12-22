@@ -2,10 +2,10 @@
 id: D1-070-05-one-capacitor-many-inputs
 card: "One capacitor, many inputs"
 module: notes/Day01/070-adc-input/en.md
-bench: Draw                       # the target, and it exists (M59): steps traced on the wall, function curves, zoom in Study
-library: "mux-one-capacitor (`mux-one-capacitor.benchdrawing`): four sensors → analog MUX → one sample-and-hold → one converter, with the one capacitor's voltage on a timeline beneath, CH1 at t₁ to CH4 at t₄; a last step makes CH3 a 50 kΩ source (the PLAN's crosstalk)"
+bench: Animation                  # revised 2026-12-22: the card joins crossing 505's family (Benches, 505 b). Draw, this spec's §3–§13 as first written, is now the stand-in
+library: "adc-sampler (the scene, `D1-070-02-charge-in-time.md` §3) with `channels: 4`, played by this card's sequence (working name `adc-mux-one-capacitor`; Benches' unit B055); §0 maps the steps. The stand-in's drawing: mux-one-capacitor (`mux-one-capacitor.benchdrawing`): four sensors → analog MUX → one sample-and-hold → one converter, with the one capacitor's voltage on a timeline beneath, CH1 at t₁ to CH4 at t₄; a last step makes CH3 a 50 kΩ source (the PLAN's crosstalk)"
 dimensions: 2D
-stand_in: none                    # the drawing plays all its steps today; the live toggle of the page waits for X1 (§12, F1)
+stand_in: "Draw (`mux-one-capacitor.benchdrawing`, eight steps: §3–§13 below)"
 optional_benches: []
 real_thing: "a microcontroller's multiplexed SAR ADC: one sample-and-hold capacitor shared by its analog inputs, selected in turn by an analog multiplexer, at the course's model (12 bits, 3.3 V, truncating; R_on 1 kΩ, C_s 10 pF, 1 µs window, 1 µs of conversion); drawn in IEC symbols"
 minutes: 1.7                      # on the bench: the drawing is up for the whole card, the crosstalk step included (1.35 without it, F1)
@@ -15,9 +15,39 @@ learner_action: none
 predictions: []
 seeds: [S17]                      # planted in the Flow's p3, over s6 held
 key_variable: "the one capacitor's voltage as the MUX hands it from input to input: each channel starts from the charge the last one left"
-time_scale: "none (no motion): a drawn timeline, 0 to 8 µs on one scale, 170 drawing units per µs"
+time_scale: "on the scene: slowed 2 500 000 × at 1× (each channel's 2 µs in 5 s), stated on the stage. On the Draw stand-in: none (no motion): a drawn timeline, 0 to 8 µs on one scale, 170 drawing units per µs"
 steps: 8                          # s0–s7
 ```
+
+## 0. Revised 2026-12-22: the target is the `adc-sampler` scene with four channels; this drawing is its stand-in
+
+Benches' answer to crossing 505 (2026-10-21, correction b): *"Card 5 is the scene with `channels: 4`: one MUX, one
+capacitor, the arm stepping CH1 → CH4. Its crosstalk fault needs no new model, because a capacitor that starts at the
+previous channel's voltage **is** the fault."* So the **target** is the Animation Bench scene of
+`D1-070-02-charge-in-time.md` §3, played by this card's own sequence; **everything below (§1–§15) stays true and is now
+the Draw stand-in**. The steps, `say` lines, Flow mapping, values, colours, strings and the owner's decisions carry over.
+
+**The eight steps on the scene** (four sources, each thevenin behind 1 kΩ: CH1 0.40 V, CH2 3.00 V, CH3 1.65 V, CH4
+2.20 V; R_on 1 kΩ, C_s 10 pF; t_acq 1 µs, t_conv 1 µs; the capacitor starts at 0 V; plot (a) alone as the timeline,
+0–8 µs, 0–3.5 V; plot (b) and the shortfall readout off):
+
+| Step (§4a) | The scene's setting |
+|---|---|
+| `s0-parts` | four sources, the MUX with its arm parked, one C_s, one converter; nothing sampled |
+| `s1-ch1` … `s4-ch4` | the arm on CH1 … CH4 in turn; each plays one sample (2 µs, 5 s at 1×): v_C goes from where the last channel left it to this input; the code lands in the converter's register: **496 · 3723 · 2047 or 2048 · 2730** |
+| `s5-four-moments` | the marks t₁ … t₄ at 1, 3, 5, 7 µs (the instants the switch opens), *2 µs apart* |
+| `s6-one-capacitor` | the carry cue: each window's starting value tagged *starts at 0.40 V*, *3.00 V*, *1.65 V* |
+| `s7-crosstalk` | **CH3's source resistance set to 50 kΩ on its own part** (505 d: the control is the hardware's); the scan replays: CH3 ends at 1.840 V, **+236 LSB, code 2283**; CH4 still settles (2730) |
+
+**Recomputed 2026-12-22** (Node, the course's models): 0.40 V = 496.48 LSB → 496; 3.00 V = 3723.64 → 3723; 1.65 V =
+2048.000 → *2047 or 2048* (approached from above, 3 × 10⁻¹⁹ LSB over the edge); 2.20 V = 2730.67 → 2730. With CH3 at
+50 kΩ: τ 510 ns, 1.96 τ, v_C = 1.65 + 1.35 × e^(−1.9608) = 1.8400 V, 235.8 LSB high, ⌊2048 + 235.84⌋ = **2283**; CH4 then
+starts from 1.840 V behind 1 kΩ (50 τ) and reads 2730. All as §8.
+
+**What changes with the scene**: the capacitor's voltage is played, not drawn (the arm and the playhead on one clock);
+s7 is the same law run live, where the drawing held a second layer; the time scale is stated (2 500 000 ×). **Not needed
+any more** for the target: X2's layers, `{en, fr}` text in a `.benchdrawing`, the live toggle waiting for X1 (§12, F1):
+the scene has it.
 
 The Draw block's format as read on 2026-10-20 (`C:\ExSightory\src\insight\packages\insight-core\src\registry\drawingBlock.ts`
 and `…\src\drawing\schema.ts`): the fence carries `title`, `src` (a `.benchdrawing`), `alt` and `caption` (these three

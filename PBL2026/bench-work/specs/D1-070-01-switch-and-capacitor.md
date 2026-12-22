@@ -2,22 +2,63 @@
 id: D1-070-01-switch-and-capacitor
 card: "The ADC input is a switch and a capacitor"
 module: notes/Day01/070-adc-input/en.md
-bench: Draw                       # the target, and it exists (M59): traces, steps with `say`, function curves
-library: "adc-input-inside-the-pin (`adc-input-inside-the-pin.benchdrawing`): the source seen from the board's pin, then the inside of the pin built one element per step (pad, MUX and sample switch, R_on 1 kΩ, C_s 10 pF, comparator), and under it the timing strip of one sample: switch closed (acquire), open (hold and convert), closed again"
+bench: Animation                  # revised 2026-12-22: the card joins crossing 505's family (Benches, 505 b). Draw, this spec's §3–§13 as first written, is now the stand-in
+library: "adc-sampler (the scene, `D1-070-02-charge-in-time.md` §3) with its `reveal` build-up, played by this card's sequence (working name `adc-inside-the-pin`; Benches' unit B055); §0 maps the steps. The stand-in's drawing: adc-input-inside-the-pin (`adc-input-inside-the-pin.benchdrawing`): the source seen from the board's pin, then the inside of the pin built one element per step (pad, MUX and sample switch, R_on 1 kΩ, C_s 10 pF, comparator), and under it the timing strip of one sample: switch closed (acquire), open (hold and convert), closed again"
 dimensions: 2D
-stand_in: none                    # traces and steps play on the wall today; what is lost without trace-by-x, the Symbols switch and French is in §13
+stand_in: "Draw (`adc-input-inside-the-pin.benchdrawing`, eleven steps: §3–§13 below)"
 optional_benches: []
 real_thing: "the analog input of a 12-bit MCU SAR converter on a 3.3 V reference (a sampling switch of about 1 kΩ, a sampling capacitor of about 10 pF, a 1 µs acquisition window and 1 µs of conversion, 500 kS/s), drawn in IEC 60617 symbols, unbranded"
-minutes: 1.4                      # on the bench: s0 at p4 to s10 under p7 (§2)
-card_minutes: 3.0                 # the whole card, the poe and the Flow before the bench included (§2)
+minutes: 1.5                      # on the bench: s0 at p4 to s10 under p7 (§2; 1.4 before p7 was counted at its 35 words, §0)
+card_minutes: 3.1                 # the whole card, the poe and the Flow before the bench included (§2; 3.0 before p7 was counted at its 35 words, §0)
 status: spec-ready
 learner_action: poe
 predictions: []                   # the PLAN's poe is the prediction (it fires before the bench; s6 reveals it)
 seeds: []
 key_variable: "the switch's state: closed, the capacitor charges towards the input; open, it holds what it has"
-time_scale: "none for the build (s0–s6); the strip (s7–s9) has a real time axis, 0–3 µs, traced slowed about 1.5 × 10⁶ × (1 µs in ≈ 1.5 s, stated on the strip; the exact factor is the one the bench plays, §15)"
+time_scale: "on the scene: slowed 2 500 000 × at 1× for the strip (s7–s9), stated on the stage. On the Draw stand-in: none for the build (s0–s6); the strip (s7–s9) has a real time axis, 0–3 µs, traced slowed about 1.5 × 10⁶ × (1 µs in ≈ 1.5 s, stated on the strip; the exact factor is the one the bench plays, §15)"
 steps: 11                         # s0–s10
 ```
+
+## 0. Revised 2026-12-22: the target is the `adc-sampler` scene; this drawing is its stand-in
+
+Benches' answer to crossing 505 (2026-10-21, correction b): *"Card 1 is the scene's own build-up: a `reveal` parameter
+brings in pad, switch, R_on, C_s and comparator one sentence at a time."* So the **target** is the Animation Bench scene
+defined in `D1-070-02-charge-in-time.md` §3, played by this card's own sequence; **everything below (§1–§15) stays true
+and is now the Draw stand-in**, which plays until the sequence lands. The steps, their `say` lines, the Flow mapping
+(§4a), the values (§8), the colours, the strings and the owner's decisions (§14) carry over unchanged.
+
+**The eleven steps on the scene** (source thevenin, 1.65 V behind 10 kΩ; R_on 1 kΩ, C_s 10 pF; t_acq 1 µs, t_conv 1 µs;
+the capacitor starts at 0 V):
+
+| Step (§4a) | The scene's setting |
+|---|---|
+| `s0-source-and-pin` | reveal: the source, its 10 kΩ, the pin; the chip closed |
+| `s1-pad` … `s5-comparator` | reveal: + pad · + switch (open, the other channels beside it) · + R_on · + C_s · + comparator (the conversion thin behind it) |
+| `s6-reveal` | the violet frames round the switch and C_s: *10 pF, through a switch* |
+| `s7-acquire` | the strip appears: plot (a) alone, 0–3 µs, with its *acquire* / *hold · convert* bands; the blade closes and the playhead runs 0 → 1 µs |
+| `s8-hold` | the blade opens; the playhead runs 1 → 2 µs, v_C flat |
+| `s9-closes-again` | the blade closes at 2 µs; the run stops there |
+| `s10-charging-path` | the violet frames round R_s and R_on: *charged through 10 kΩ + 1 kΩ* |
+
+**What the scene shows differently from the drawing, and what it must not show:**
+
+- **One sample, then the switch closing again.** The owner decided this on 2026-10-20 (F1 a, ACCURACY D1·070-F11): the
+  three-sample run is withdrawn. Crossing 505's request, and Benches' answer quoting it, still say *three samples*; the
+  correction goes to Benches by crossing with these specs.
+- **Plot (b), the readouts and the code are off on this card** (F3, decided: no code on card 1; the shortfall is card
+  2's). Only plot (a) is drawn, as the strip.
+- **The time scale** is the scene's, 2 500 000 × at 1× (the drawing's strip said *about 1 500 000 ×*): 1 µs plays in
+  2.5 s; s7 and s8 take 2.5 s each, under p6's sentences (43 words, 19.8 s).
+- **The blade moves** (the drawing swaps two blades); nothing else moves that the drawing did not trace.
+
+**Corrected here**: §2 counted p7 at 31 words after the owner's rewording; it is **35** (*"So the source is not feeding a
+steady resistance. Every sample, it has to charge that capacitor to the input, from wherever it was last left, through the
+switch and through its own output impedance."*). The Flow is 261 words (2.01 min), s10 takes 0.27 min, and the card is
+**3.1 min** (1.4 on the bench is now 1.5). Our own arithmetic, not the owner's text.
+
+**Not needed any more** (were §12's requests for the drawing as the target; they stay true for the stand-in only):
+`{en, fr}` text inside a `.benchdrawing`, the `by: x` trace on the wall, X2's layers. The Symbols switch is Benches'
+B064 (taken; not raised again).
 
 The Draw format as read on 2026-10-20 (`C:\ExSightory\src\insight\packages\insight-core\src\registry\drawingBlock.ts` and
 `…\src\drawing\schema.ts`, `animation.ts`): the `drawing` fence carries `title`, `src`, `alt`, `caption` (each `{en, fr}`
