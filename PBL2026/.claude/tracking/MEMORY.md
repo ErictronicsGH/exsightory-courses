@@ -36,3 +36,11 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
   Benches), then run A1–A7 on D2·030 (`ACCURACY.md` already flags D2·030-F1, from U020), then **brief the owner** on an
   interactive page, `bench-work/previews/u021-preview.html`, and wait for direction. Plot and Equation are now the Maths
   Bench's Graph (unreleased): read its fields before specifying either.
+- 2026-12-22 (later): crossings listed (nothing owed; 2778 and 2781 still open with Benches). **A1–A7 run on D2·030**: the arithmetic
+  holds; ten findings open in `ACCURACY.md` (F1 from U020, F2–F10 new; F2 is the model point: cards 1 and 2 compute on a
+  rounding converter). **Brief sent**: `bench-work/previews/u021-preview.html` (seven live sketches, F1–F10 and D1–D4 with
+  recommendations, six gates passed), opened in the browser pane. Flow 1,122 words (8.6 min); about 24 of 35 min in all.
+  **Waiting for the owner's direction**: read it with `u021Feedback()` on the page, apply the accuracy decisions to
+  `en.md` (sync `transcript.en.md`, `elements-by-section.md`), then read the Coding Bench's codebook fields
+  (`benches/coding/work/codebook.schema.json`) and the Graph's (`benches/maths/work/maths.schema.json`: log scale,
+  params, points, references, play) and write the specs. No spec is written yet.

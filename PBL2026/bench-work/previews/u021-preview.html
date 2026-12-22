@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U021 brief — D2·030 noise</title>
+<style>
+:root{color-scheme:dark;--bg:#0E1217;--panel:#151B22;--ink:#E8EAED;--muted:#9AA3AD;--faint:#3A424C;--teal:#2DD4BF;--amber:#F5B942;--violet:#A78BFA;--lime:#A3E635;--rose:#F472B6;--azure:#60A5FA}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:16px}h1{font-size:22px;margin:8px 0 4px}h2{font-size:18px;margin:0 0 6px}h3{font-size:15px;margin:12px 0 4px}
+section{background:var(--panel);border:1px solid var(--faint);border-radius:10px;padding:14px 16px;margin:14px 0}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--faint)}
+button{background:#1C242D;color:var(--ink);border:1px solid var(--faint);border-radius:6px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--muted)}button.on{border-color:var(--teal);color:var(--teal)}
+.tag{display:inline-block;font-size:12px;border-radius:4px;padding:1px 7px;margin-right:6px;border:1px solid}
+.t-code{color:var(--teal);border-color:var(--teal)}.t-eq{color:var(--violet);border-color:var(--violet)}.t-el{color:var(--amber);border-color:var(--amber)}
+.t-act{color:var(--lime);border-color:var(--lime)}.t-acc{color:var(--rose);border-color:var(--rose)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.map a{display:block;background:#10161C;border:1px solid var(--faint);border-radius:8px;padding:8px;color:var(--ink);text-decoration:none;font-size:13px}
+.map a b{display:block;font-size:14px;margin:2px 0}
+svg{width:100%;height:auto;display:block;background:#0B0F14;border-radius:8px}
+.sl{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0}
+.sl label{flex:1 1 220px;font-size:13px;color:var(--muted)}.sl label span{float:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.sl input{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.note{color:var(--muted);font-size:13px}
+textarea{width:100%;min-height:54px;background:#0B0F14;color:var(--ink);border:1px solid var(--faint);border-radius:6px;padding:6px;font:inherit;font-size:14px}
+.fb label{font-size:13px;color:var(--amber)}
+.q{margin:14px 0 4px}.block{display:inline-block;font-size:11px;color:#0E1217;background:var(--rose);border-radius:3px;padding:0 5px;margin:0 6px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--faint);padding:5px 6px;text-align:left;vertical-align:top}
+.pass{color:var(--lime)}.wait{color:var(--amber)}
+.ro{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ro div{background:#10161C;border:1px solid var(--faint);border-radius:6px;padding:6px 10px;font-size:12px;color:var(--muted)}.ro b{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+@media (max-width:600px){main{padding:10px}}
+</style></head><body><main>
+<h1>U021 brief: D2·030 Noise: thermal, coupled and self-inflicted</h1>
+<p class="note">35 minutes, seven cards, Day 2 at 13:00 GMT, straight after the external converters and before the break. Each card below shows the visual this unit proposes for its bench, drawn from the card's PLAN with real numbers, and all of them are live. Nothing is built on a bench yet. <b>The accuracy check ran first.</b> Every number in the module was recomputed in Node. The arithmetic holds throughout (63 % and 37 %, 466 switchings a second, 0.41, 1.29, 4.07 and 12.9 µV, 1/626 and 1/6.07 of a step, ×10 and ×2, 1.41 and 3.16, 2 A, 20 mV, 0.980 V). <b>Ten accuracy points were found in the text (F1–F10)</b>, F1 carried over from U020. One is a model point that changes what the wall shows: cards 1 and 2 are computed on a converter that rounds, and the course's converter truncates. The rest are wording. <b>They are open and block the module until you choose</b>; each has a recommended option. Four design questions follow them (D1–D4). No spec is written yet: this page waits for your direction.</p>
+<div class="top"><span class="note">Feedback</span><button onclick="showFb()">Show what I've entered</button><button onclick="clearFb()">Clear</button><span id="fbsum" class="note"></span></div>
+<pre id="fbout" style="display:none;white-space:pre-wrap;background:#0B0F14;border:1px solid var(--faint);border-radius:8px;padding:10px;font-size:13px"></pre>
+
+<section><h2>The module at a glance</h2>
+<div class="map">
+<a href="#c1">Card 1<b>The last digit will not stand still</b><span class="tag t-code">Coding</span><span class="tag t-act">poe</span><span class="tag t-acc">F2, F3</span></a>
+<a href="#c2">Card 2<b>Bobble at a threshold</b><span class="tag t-code">Coding</span><span class="tag t-act">poe</span><span class="tag t-acc">F2</span></a>
+<a href="#c3">Card 3<b>Thermal noise: a floor</b><span class="tag t-eq">Graph, centrepiece</span><span class="tag t-act">poe, numeric</span><span class="tag t-acc">F1, F4, F5</span></a>
+<a href="#c4">Card 4<b>The cost of high impedance</b><span class="tag t-eq">Graph ×3</span><span class="tag t-act">numeric</span><span class="tag t-acc">F6</span></a>
+<a href="#c5">Card 5<b>Root-sum-of-squares</b><span class="tag t-eq">Graph</span><span class="tag t-code">Coding</span><span class="tag t-act">poe</span><span class="tag t-acc">F7</span></a>
+<a href="#c6">Cards 6 and 7<b>Shared impedance, and voltage in the ground path</b><span class="tag t-el">Electronics scene</span><span class="tag t-act">circuit predict</span><span class="tag t-acc">F8, F9, F10</span></a>
+<a href="#find">Findings and decisions<b>ten accuracy points, four design questions</b><span class="tag t-acc">open</span></a>
+</div>
+<p class="note"><b>Time: well inside the budget.</b> The Flow is 1,122 words, 8.6 min at 130 wpm (cards 133, 75, 325, 149, 112, 208 and 120 words). The seven activities add about 8 min: four poe and two numerics at about 1 min each, the circuit predict about 1.5, and card 6's “name something that switches” about half a minute. Bench moves add about 7 min more (card 1's five drives, card 3's dials and four points, card 6's toggles). That makes <b>about 24 of 35 minutes</b>, with some 11 minutes of room. Cards 3, 4, 6 and 7 are drafts with no transcript yet (their FILLED notes say <i>tutor to review</i>), so the room is yours to fill or leave. Reported only.</p>
+<p class="note"><b>Cross-references checked (A4).</b> ✓ S7 against D1·020's seed (the last digit that will not sit still, filed under reading errors). ✓ S10 against D1·030's seed (“analog does not mean accurate”). ✓ “Root-sum-of-squares on Day 1 (020)” against D1·020's RSS card. ✓ “Loading (040) and acquisition time (070)” against D1·040 and D1·070. ✓ S53 planted here, harvested in D2·040. ✓ S23 planted here, harvested in D2·090 at 16:50 (its first card reuses this fixture and its 10 mΩ and 20 mV: 20 mV is about 25 counts there ✓). S52's harvest against D2·020's table: <b>F1</b>. Two old tool names in the Flow: <b>F6</b>. “This afternoon”: <b>F10</b>.</p>
+</section>
+
+<section id="c1"><h2>Card 1 · The last digit will not stand still</h2>
+<p><span class="tag t-code">Coding Bench</span>The PLAN's <code>bobble</code>: a steady input, seeded Gaussian noise added before the converter, the codes arriving one by one and a histogram building beside them. Proposed: the input drawn as a level between the code edges, each sample a dot that falls into a code's band, and the histogram sharing the same vertical axis, so the room sees <i>where the value sits</i> and <i>how wide the noise is</i> in one picture. <b>F2:</b> the PLAN's numbers (2047.4 LSB gives 2047 and 2048 at 63 % and 37 %; calm at 2047.0; half and half at 2047.5) are a converter that rounds. The course's converter truncates: there 2047.4 with 0.3 LSB of noise gives 2046, 2047 and 2048 at 9.1 %, 88.6 % and 2.3 %; 2047.0 is the half-and-half case, and 2047.5 the calm one. Switch the model below to see both.</p>
+<svg id="p1" viewBox="0 0 1100 400"></svg>
+<div class="sl"><label>Input, in steps (LSB) <span id="v1x">2047.9</span><input id="s1x" type="range" min="2046.5" max="2048.5" step="0.1" value="2047.9"></label><label>Noise, standard deviation (σ) in LSB <span id="v1s">0.30</span><input id="s1s" type="range" min="0" max="1.5" step="0.05" value="0.3"></label></div>
+<div class="row"><button id="b1t" class="on">Truncating (the course's converter)</button><button id="b1r">Rounding (the PLAN's numbers)</button><span class="note" id="t1"></span></div>
+<div class="ro"><div>code with no noise<b id="o1c">2047</b></div><div>share on the lower code<b id="o1a">—</b></div><div>share on the upper code<b id="o1b">—</b></div><div>distance to the nearest edge<b id="o1d">—</b></div></div>
+<p class="note">The bars are exact (the normal distribution's area in each band); the 120 dots are one seeded run, so they scatter around the bars as a real run would. With the recommended fix the card keeps its numbers by moving each input up half a step: 2047.9 (63 % and 37 %), 2047.5 (calm, 90 % on one code) and 2048.0 (half and half). <b>F3:</b> at σ = 1 LSB the PLAN says “four or five codes”: four codes carry 95.6 %, six are each above 1 %, and a run of 1,000 shows eight.</p>
+<div class="fb"><label>Your feedback on card 1</label><textarea data-k="c1"></textarea></div></section>
+
+<section id="c2"><h2>Card 2 · Bobble at a threshold</h2>
+<p><span class="tag t-code">Coding Bench</span>The PLAN's <code>threshold</code>: the same stream into <code>if (code &gt;= 2048) relay = ON; else relay = OFF;</code>, a lamp and a counter of switchings a second. Proposed: the program's line on the wall, the relay's state drawn as a trace under the same samples, and the counter. It reads card 1's sliders, so move those. <b>F2 reaches this card:</b> on the truncating converter, 2047.4 with 0.3 LSB of noise is ON for 2.3 % of the samples and switches about 44 times a second, not “near 470”. At 2047.9 it is 36.9 % and 466 a second, as the PLAN says.</p>
+<svg id="p2" viewBox="0 0 1100 220"></svg>
+<div class="ro"><div>samples at or above 2048<b id="o2p">—</b></div><div>expected switchings at 1 kS/s<b id="o2n">—</b></div><div>this seeded second<b id="o2r">—</b></div></div>
+<p class="note">Expected switchings are 2·p·(1 − p)·1,000 for independent samples, where p is the share of samples at or above the set point: 2 × 0.369 × 0.631 × 1,000 = 466. “About a third of the samples” is 36.9 % ✓. The trace shows the first 0.2 s.</p>
+<div class="fb"><label>Your feedback on card 2</label><textarea data-k="c2"></textarea></div></section>
+
+<section id="c3"><h2>Card 3 · Thermal noise: a floor set by resistance and bandwidth (centrepiece)</h2>
+<p><span class="tag t-eq">Maths Bench: Graph</span>The PLAN asks for the Equation with T, R and B on dials, graphed against R on log axes as a family for three bandwidths, then the Plot's four points on the same axes. Equation and Plot are now one instrument, the Maths Bench's Graph (not released yet). Its work format already has what this card needs: log axes, up to six curves, one-letter parameters on sliders, authored points, reference lines and a sweep of one parameter (read in its schema today). Proposed: one graph for the whole card. The two converters' steps are drawn as reference lines, so the numeric's reveal (1/626 of one step, 1/6 of the other) is read off the same picture.</p>
+<svg id="p3" viewBox="0 0 1100 430"></svg>
+<div class="sl"><label>Resistance (R) <span id="v3r">10 kΩ</span><input id="s3r" type="range" min="2" max="7" step="0.01" value="4"></label><label>Bandwidth (B) <span id="v3b">10 kHz</span><input id="s3b" type="range" min="2" max="6" step="0.01" value="4"></label><label>Temperature (T) <span id="v3t">300 K</span><input id="s3t" type="range" min="200" max="400" step="5" value="300"></label></div>
+<div class="row"><button id="b3d1">R × 100</button><button id="b3d2">B × 4</button><button id="b3pts">Mark the four points (10 kHz, 300 K)</button><button id="b3rs">Reset</button></div>
+<div class="ro"><div>thermal noise √(4kTRB)<b id="o3v">1.29 µV</b></div><div>against the MCU's step, 806 µV<b id="o3a">1/626</b></div><div>against the ADS1115's step, 7.81 µV<b id="o3c">1/6.1</b></div><div>since the last drive<b id="o3x">—</b></div></div>
+<p class="note">k = 1.380649 × 10⁻²³ J/K (exact, SI 2019). At 300 K and 10 kHz: 0.407, 1.287, 4.070 and 12.87 µV for 1 kΩ, 10 kΩ, 100 kΩ and 1 MΩ ✓. <b>F4:</b> “the noise power is 4kTRB”: 4kTRB is the mean-square voltage (V²); the power a resistor can deliver is kTB, whatever its resistance. <b>F5:</b> “on the ADS1115 the same noise is about a sixth of a step” holds over the same 10 kHz; that converter at 860 samples a second passes well under 1 kHz, where 10 kΩ gives under 0.4 µV (about 1/20 of a step). <b>F1:</b> the S52 harvest.</p>
+<div class="fb"><label>Your feedback on card 3</label><textarea data-k="c3"></textarea></div></section>
+
+<section id="c4"><h2>Card 4 · The cost of high impedance</h2>
+<p><span class="tag t-eq">Maths Bench: Graph ×3</span>The PLAN wants the centrepiece beside D1·040's loaded divider and D1·070's settling time, “the same R on all three”. Proposed: three small graphs in a row sharing one resistance slider, each with its own readout and a “times worse since 10 kΩ” figure, so the hundredfold step lands on all three at once.</p>
+<svg id="p4" viewBox="0 0 1100 250"></svg>
+<div class="sl"><label>Source resistance (R) <span id="v4r">10 kΩ</span><input id="s4r" type="range" min="4" max="6" step="0.01" value="4"></label></div>
+<p class="note">Loading: D1·040's V_read = V_s·R_in / (R_in + R_s) with a 10 MΩ meter: 0.10 % low at 10 kΩ, 9.09 % at 1 MΩ. Settling: D1·070's model (1 kΩ switch, 10 pF, ½ LSB of 12 bits after a full-scale step, 9.01 time constants): 0.99 µs at 10 kΩ, 90.2 µs at 1 MΩ. Noise over 10 kHz at 300 K: 1.29 µV and 12.9 µV. Loading and settling grow about 91 times and noise 10 times, so “all three get worse together” ✓. <b>F6:</b> the Flow's “Given what <code>.noise</code> just showed us” names a tool the room never saw.</p>
+<div class="fb"><label>Your feedback on card 4</label><textarea data-k="c4"></textarea></div></section>
+
+<section id="c5"><h2>Card 5 · Independent noise adds as root-sum-of-squares</h2>
+<p><span class="tag t-eq">Maths Bench: Graph</span><span class="tag t-code">Coding Bench</span>The PLAN reuses D1·020's RSS Equation with two dials, then <code>bobble</code> with a second noise source and a measured σ. Proposed for the wall: the two sources as the legs of a right triangle and the total as its hypotenuse, with the plain sum drawn beside it. The triangle makes “equal sources give √2, not 2” visible, and shows the smaller source vanishing as the other grows.</p>
+<svg id="p5" viewBox="0 0 1100 330"></svg>
+<div class="sl"><label>First source (v₁) <span id="v5a">1.0 µV</span><input id="s5a" type="range" min="0.5" max="4" step="0.1" value="1"></label><label>Second source (v₂) <span id="v5b">1.0 µV</span><input id="s5b" type="range" min="0" max="12" step="0.1" value="1"></label></div>
+<div class="row"><button id="b5a">v₂ = 0</button><button id="b5b">v₂ = v₁</button><button id="b5c">v₂ = 3·v₁</button></div>
+<div class="ro"><div>total √(v₁² + v₂²)<b id="o5t">1.41 µV</b></div><div>times the larger source<b id="o5r">1.41</b></div><div>plain sum (only if fully correlated)<b id="o5s">2.00 µV</b></div></div>
+<p class="note">√2 = 1.414 and √10 = 3.162 ✓. <b>F7:</b> the PLAN's second half measures σ on <code>bobble</code>'s codes at 0.3 LSB. There the converter's own step dominates what is measured: two equal 0.3 LSB sources read 1.10 times one source with the input at 2047.9 (1.50 at 2047.4), and 3·v₁ reads 2.04 times, not 3.16. Measured on the codes, the rule shows cleanly once the noise spans several steps: at 3 LSB each, 1.41 and 3.17.</p>
+<div class="fb"><label>Your feedback on card 5</label><textarea data-k="c5"></textarea></div></section>
+
+<section id="c6"><h2>Cards 6 and 7 · Shared impedance, and the voltage in the ground path</h2>
+<p><span class="tag t-el">Electronics: the <code>ground-return</code> scene</span>One fixture serves both cards, and D2·090's first card after them. A 10 V supply; a 90 kΩ over 10 kΩ divider returned at the supply's own ground; a 5 Ω, 25 W load switched by an N-MOSFET; and the load's return and the meter's low lead both landing at the far end of one return track of about 10 mΩ. Card 6 switches the load and watches the meter. Card 7 turns on the voltage along the track. Drawn here as a schematic with IEC symbols; the scene itself would show the real parts.</p>
+<div class="scroll"><svg id="p6" viewBox="0 0 1100 470" style="min-width:760px"></svg></div>
+<div class="row"><button id="b6off" class="on">Load off (V2 = 0 V)</button><button id="b6on">Load on (V2 = 10 V)</button><button id="b6v">Card 7: voltage along the return track</button></div>
+<div class="ro"><div>load current<b id="o6i">0.00 A</b></div><div>far end of “ground”<b id="o6g">0.0 mV</b></div><div>divider tap, from the supply's ground<b>1.000 V</b></div><div>the meter reads<b id="o6m">1.000 V</b></div><div>heat in the load<b id="o6p">0.0 W</b></div></div>
+<p class="note">10 V / (5 Ω + 10 mΩ) = 1.996 A; 1.996 A × 10 mΩ = 19.96 mV; 1.000 − 0.020 = 0.980 V ✓; 19.9 W in a 25 W part ✓. Stated on the stage: an ideal supply and switch, and a meter of 10 GΩ (a 10 MΩ handheld would read 0.999 V before the load ever switched). 10 mΩ is 10.2 mm of 0.5 mm track in 35 µm copper ✓; 2 A warms such a track by about 20 °C (IPC-2221), which adds about 8 % to its resistance, so “about 20 mV” is right. <b>F8:</b> “the voltage that current makes is added to the reading”, yet the reading goes down. <b>F9:</b> “thousands of times a second … a relay”. <b>F10:</b> “this afternoon”.</p>
+<div class="fb"><label>Your feedback on cards 6 and 7</label><textarea data-k="c6"></textarea></div></section>
+
+<section id="find"><h2>Findings and decisions</h2>
+<p class="note">The first button of each is the recommendation and is selected until you choose another. Accuracy points are your text, so nothing is changed until you say. They are logged open in <code>.claude/tracking/ACCURACY.md</code>.</p>
+<div id="fd"></div>
+<div class="fb"><label>Anything else on this unit</label><textarea data-k="general"></textarea></div></section>
+
+<section id="gates"><h2>Six-gate report for this page</h2>
+<table><tr><th>Gate</th><th>Result</th><th>This pass</th></tr>
+<tr><td>1 Realism ≥ 95 %</td><td class="pass">pass (plot and schematic level)</td><td>Real values throughout: the course's 12-bit, 3.3 V converter; Boltzmann's constant; 35 µm copper; a 25 W load at 19.9 W. The circuit is a schematic here, with IEC symbols; the real parts come with the scene.</td></tr>
+<tr><td>2 Science 100 %</td><td class="pass">pass</td><td>Both converter models are drawn and named, the course's selected first. Each model's assumptions are on the page: independent samples, an ideal supply and switch, a 10 GΩ meter, a full-scale step for settling. The return track's warming is stated, not hidden. Ten points in the owner's text are raised, not fixed.</td></tr>
+<tr><td>3 Maths 100 %</td><td class="pass">pass</td><td>Recomputed in Node: 62.9 and 36.9 %; 9.1, 88.6 and 2.3 %; 90.4 %; 50 and 50 %; 466 and 44 a second; 0.407, 1.287, 4.070 and 12.87 µV; 805.66 µV / 1.287 = 626; 7.8125 / 1.287 = 6.07; 0.377 µV over 860 Hz; 0.10 and 9.09 %; 0.99 and 90.2 µs; 1.414, 3.162; code σ ratios 1.10, 1.50, 2.04, 1.41, 3.17; 1.996 A, 19.96 mV, 0.980 V, 19.9 W, 10.2 mm.</td></tr>
+<tr><td>4 Visualization 100 %</td><td class="pass">pass</td><td>Card 1 puts the input, the code edges, the samples and the histogram on one axis. Card 3 puts the noise and both converters' steps on one axis. Card 4 moves three costs with one slider. Card 5 draws the rule as a triangle. Cards 6 and 7 show the current's path and the voltage it leaves along “ground”.</td></tr>
+<tr><td>5 Consistency</td><td class="pass">pass</td><td>One palette: samples and the MCU teal, the second converter and the switched load amber, equations violet, a fault or finding rose. One converter model, truncating, with the PLAN's rounding shown only as the comparison F2 needs. Card 2 reads card 1's state; card 7 is card 6's circuit.</td></tr>
+<tr><td>6 Professional design</td><td class="pass">pass (EN only)</td><td>Checked in the browser at 1180 px and at phone width (the circuit scrolls). No label overlaps. French comes with the libraries.</td></tr></table></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const C={bg:'#0B0F14',ink:'#E8EAED',muted:'#9AA3AD',faint:'#3A424C',grid:'#1E262F',teal:'#2DD4BF',amber:'#F5B942',violet:'#A78BFA',lime:'#A3E635',rose:'#F472B6',azure:'#60A5FA'};
+function el(p,t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function tx(p,x,y,s,o={}){const e=el(p,'text',{x,y,fill:o.fill||C.muted,'font-size':o.size||13,'text-anchor':o.anchor||'middle','font-family':o.mono?'ui-monospace,Consolas,monospace':'system-ui,Segoe UI,sans-serif'});if(o.weight)e.setAttribute('font-weight',o.weight);e.textContent=s;return e}
+function path(p,d,col,w,dash){return el(p,'path',{d,fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'none','stroke-linejoin':'round'})}
+function box(p,x,y,w,h,col,fill){return el(p,'rect',{x,y,width:w,height:h,rx:6,fill:fill||'#10161C',stroke:col||C.faint,'stroke-width':2})}
+function radio(ids,cb){ids.forEach(id=>$(id).onclick=()=>{ids.forEach(j=>$(j).classList.toggle('on',j===id));cb(id)})}
+/* ---------- storage ---------- */
+const ST={get(k){try{return localStorage.getItem('u021:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('u021:'+k,v)}catch(e){}},keys(){try{return Object.keys(localStorage).filter(k=>k.startsWith('u021:'))}catch(e){return[]}}};
+window.u021Feedback=()=>Object.fromEntries(ST.keys().sort().map(k=>[k.slice(5),ST.get(k.slice(5))]));
+function sum(){const n=ST.keys().length;$('fbsum').textContent=n?n+' saved':''}
+function showFb(){const f=u021Feedback(),k=Object.keys(f);$('fbout').style.display='block';$('fbout').textContent=k.length?k.map(x=>x+': '+f[x]).join('\n'):'Nothing entered yet.'}
+function clearFb(){ST.keys().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});document.querySelectorAll('textarea').forEach(t=>t.value='');document.querySelectorAll('.bar').forEach(b=>b.querySelectorAll('button').forEach((x,i)=>x.classList.toggle('on',i===0)));sum()}
+
+/* ---------- maths ---------- */
+function erf(x){const t=1/(1+0.3275911*Math.abs(x));const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:-y}
+const Phi=x=>0.5*(1+erf(x/Math.SQRT2));
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(n,seed){const r=rng(seed),o=[];while(o.length<n){const u=Math.max(r(),1e-12),v=r();o.push(Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v))}return o}
+const G=gauss(1000,2037);
+const pct=p=>(100*p).toFixed(1)+' %';
+
+/* ---------- cards 1 and 2: bobble and threshold ---------- */
+let mode='trunc';
+const codeOf=v=>mode==='trunc'?Math.floor(v+1e-9):Math.round(v+1e-9);
+const band=c=>mode==='trunc'?[c,c+1]:[c-0.5,c+0.5];
+function prob(c,x,s){const[lo,hi]=band(c);if(s===0)return(x>=lo-1e-9&&x<hi-1e-9)?1:0;return Phi((hi-x)/s)-Phi((lo-x)/s)}
+function draw1(){const s=$('p1');s.innerHTML='';const x=+$('s1x').value,sg=+$('s1s').value;$('v1x').textContent=x.toFixed(1);$('v1s').textContent=sg.toFixed(2);
+ const b={x0:90,x1:700,y0:30,y1:360},lo=2043.5,hi=2051.5,Y=v=>b.y1-(b.y1-b.y0)*(v-lo)/(hi-lo),X=i=>b.x0+10+(b.x1-b.x0-20)*i/119;
+ const c0=codeOf(x);
+ for(let c=2043;c<=2052;c++){const[l,h]=band(c),yl=Y(Math.max(l,lo)),yh=Y(Math.min(h,hi));if(h<=lo||l>=hi)continue;
+  el(s,'rect',{x:b.x0,y:yh,width:1000-b.x0,height:yl-yh,fill:c%2?'#0F151B':'#0B0F14'});
+  if(l>lo)el(s,'line',{x1:b.x0,y1:yl,x2:1000,y2:yl,stroke:C.faint,'stroke-width':1});
+  const ym=Y((Math.max(l,lo)+Math.min(h,hi))/2);if(h-l>0&&Math.min(h,hi)-Math.max(l,lo)>0.6)tx(s,b.x0-10,ym+4,'code '+c,{anchor:'end',fill:c===c0?C.ink:C.muted,size:12,mono:true})}
+ // samples
+ for(let i=0;i<120;i++){const v=x+sg*G[i];if(v<lo||v>hi)continue;el(s,'circle',{cx:X(i),cy:Y(v),r:3,fill:codeOf(v)===c0?C.teal:C.amber,opacity:.9})}
+ path(s,`M${b.x0} ${Y(x)}H${b.x1}`,C.ink,1.5,'6 4');path(s,`M${b.x0} 16H${b.x0+34}`,C.ink,1.5,'6 4');tx(s,b.x0+42,20,'the input: '+x.toFixed(1)+' LSB, steady',{anchor:'start',fill:C.ink,size:12});
+ tx(s,(b.x0+b.x1)/2,b.y1+24,'120 samples, one after another (the input with its noise, before the converter)',{size:12});
+ // histogram
+ const hx=730,hw=250;let pl=0,pu=0;
+ for(let c=2043;c<=2052;c++){const[l,h]=band(c);if(h<=lo||l>=hi)continue;const p=prob(c,x,sg),yl=Y(Math.max(l,lo)),yh=Y(Math.min(h,hi));
+  if(p>0.0005){el(s,'rect',{x:hx,y:yh+3,width:Math.max(2,hw*p),height:yl-yh-6,fill:c===c0?C.teal:C.amber,opacity:.85});tx(s,hx+hw*p+8,(yl+yh)/2+4,pct(p),{anchor:'start',fill:C.ink,size:12,mono:true})}}
+ tx(s,hx,b.y1+24,'share of the codes (exact)',{anchor:'start',size:12});
+ el(s,'line',{x1:hx,y1:b.y0,x2:hx,y2:b.y1,stroke:C.muted});
+ // readouts: the two codes around the nearest edge
+ const edge=mode==='trunc'?Math.round(x):Math.floor(x)+0.5,up=mode==='trunc'?edge:Math.ceil(edge),dn=up-1;
+ $('o1c').textContent=c0;$('o1a').textContent=dn+': '+pct(prob(dn,x,sg));$('o1b').textContent=up+': '+pct(prob(up,x,sg));$('o1d').textContent=Math.abs(x-edge).toFixed(1)+' LSB';
+ $('t1').textContent=mode==='trunc'?'code = ⌊input⌋: the edges sit on the whole numbers':'code = the nearest whole number: the edges sit on the halves';
+ draw2()}
+function draw2(){const s=$('p2');s.innerHTML='';const x=+$('s1x').value,sg=+$('s1s').value;
+ const thr=mode==='trunc'?2048:2047.5,p=sg===0?(x>=thr?1:0):1-Phi((thr-x)/sg);
+ let sw=0,prev=null;const st=[];for(let i=0;i<1000;i++){const on=codeOf(x+sg*G[i])>=2048;if(prev!==null&&on!==prev)sw++;prev=on;st.push(on)}
+ tx(s,20,30,'if (code >= 2048) relay = ON; else relay = OFF;',{anchor:'start',fill:C.ink,mono:true,size:14});
+ const b={x0:90,x1:900,yon:80,yoff:150};tx(s,b.x0-10,b.yon+4,'ON',{anchor:'end',fill:C.amber,size:12});tx(s,b.x0-10,b.yoff+4,'OFF',{anchor:'end',size:12});
+ let d='';const n=200,w=(b.x1-b.x0)/n;for(let i=0;i<n;i++){const y=st[i]?b.yon:b.yoff;d+=(i?`V${y}`:`M${b.x0} ${y}`)+`H${b.x0+(i+1)*w}`}
+ el(s,'line',{x1:b.x0,y1:b.yoff,x2:b.x1,y2:b.yoff,stroke:C.grid});el(s,'line',{x1:b.x0,y1:b.yon,x2:b.x1,y2:b.yon,stroke:C.grid});path(s,d,C.amber,1.6);
+ tx(s,(b.x0+b.x1)/2,b.yoff+30,'the relay over the first 0.2 s: 200 samples at 1 kS/s',{size:12});
+ const on=st[199];el(s,'circle',{cx:990,cy:112,r:30,fill:on?C.amber:'#10161C',stroke:on?C.amber:C.faint,'stroke-width':2});tx(s,990,170,'the lamp, now',{size:12});
+ $('o2p').textContent=pct(p);$('o2n').textContent=Math.round(2000*p*(1-p))+' a second';$('o2r').textContent=sw+' switchings'}
+$('s1x').oninput=draw1;$('s1s').oninput=draw1;radio(['b1t','b1r'],id=>{mode=id==='b1t'?'trunc':'round';draw1()});
+
+/* ---------- card 3: thermal noise ---------- */
+const kB=1.380649e-23,vn=(R,B,T)=>Math.sqrt(4*kB*T*R*B);
+const fR=r=>r>=1e6?+(r/1e6).toPrecision(3)+' MΩ':r>=1e3?+(r/1e3).toPrecision(3)+' kΩ':+r.toPrecision(3)+' Ω';
+const fB=b=>b>=1e6?+(b/1e6).toPrecision(3)+' MHz':b>=1e3?+(b/1e3).toPrecision(3)+' kHz':+b.toPrecision(3)+' Hz';
+const fV=v=>{const u=v*1e6;return u>=100?u.toFixed(0)+' µV':u>=10?u.toFixed(1)+' µV':u>=1?u.toFixed(2)+' µV':u>=0.1?u.toFixed(3)+' µV':(u*1e3).toFixed(1)+' nV'};
+let pts3=false,last3=null;
+function draw3(){const s=$('p3');s.innerHTML='';const R=Math.pow(10,+$('s3r').value),B=Math.pow(10,+$('s3b').value),T=+$('s3t').value;
+ $('v3r').textContent=fR(R);$('v3b').textContent=fB(B);$('v3t').textContent=T+' K';
+ const b={x0:90,x1:1040,y0:30,y1:370},lx=[2,7],ly=[-8,-3];
+ const X=v=>b.x0+(b.x1-b.x0)*(Math.log10(v)-lx[0])/(lx[1]-lx[0]),Y=v=>b.y1-(b.y1-b.y0)*(Math.log10(v)-ly[0])/(ly[1]-ly[0]);
+ [[1e-8,'10 nV'],[1e-7,'100 nV'],[1e-6,'1 µV'],[1e-5,'10 µV'],[1e-4,'100 µV'],[1e-3,'1 mV']].forEach(([v,t])=>{el(s,'line',{x1:b.x0,y1:Y(v),x2:b.x1,y2:Y(v),stroke:C.grid});tx(s,b.x0-8,Y(v)+4,t,{anchor:'end',size:12})});
+ [[100,'100 Ω'],[1e3,'1 kΩ'],[1e4,'10 kΩ'],[1e5,'100 kΩ'],[1e6,'1 MΩ'],[1e7,'10 MΩ']].forEach(([v,t])=>{el(s,'line',{x1:X(v),y1:b.y0,x2:X(v),y2:b.y1,stroke:C.grid});tx(s,X(v),b.y1+18,t,{size:12})});
+ tx(s,(b.x0+b.x1)/2,b.y1+40,'resistance R (log)');tx(s,b.x0,b.y0-12,'thermal noise, RMS (log)',{anchor:'start'});
+ [[3.3/4096,'one step of the MCU\'s converter: 806 µV'],[0.256/32768,'one step of the ADS1115 on ±0.256 V: 7.81 µV']].forEach(([v,t])=>{path(s,`M${b.x0} ${Y(v)}H${b.x1}`,C.muted,1.2,'6 4');tx(s,b.x0+150,Y(v)-6,t,{anchor:'start',size:12})});
+ [[1e3,'B = 1 kHz'],[1e4,'10 kHz'],[1e5,'100 kHz']].forEach(([bw,t],i)=>{path(s,`M${X(100)} ${Y(vn(100,bw,T))}L${X(1e7)} ${Y(vn(1e7,bw,T))}`,C.violet,i===1?2.4:1.4);tx(s,X(1e7)-6,Y(vn(1e7,bw,T))-8,t,{anchor:'end',fill:C.violet,size:12})});
+ const isStd=[1e3,1e4,1e5].some(v=>Math.abs(Math.log10(B/v))<0.004);
+ if(!isStd)path(s,`M${X(100)} ${Y(vn(100,B,T))}L${X(1e7)} ${Y(vn(1e7,B,T))}`,C.teal,1.6,'4 3');
+ if(pts3)[1e3,1e4,1e5,1e6].forEach(r=>{const v=vn(r,1e4,300);el(s,'circle',{cx:X(r),cy:Y(v),r:6,fill:C.bg,stroke:C.amber,'stroke-width':2.5});tx(s,X(r)-10,Y(v)-10,fV(v),{anchor:'end',fill:C.amber,size:12})});
+ const v=vn(R,B,T);path(s,`M${X(R)} ${b.y1}V${Y(v)}H${b.x0}`,C.teal,1,'3 3');el(s,'circle',{cx:X(R),cy:Y(v),r:6,fill:C.teal});tx(s,b.x0+8,Y(v)-6,fV(v),{anchor:'start',fill:C.teal,weight:600});
+ $('o3v').textContent=fV(v);const a=(3.3/4096)/v,c=(0.256/32768)/v;$('o3a').textContent=a>=1?'1/'+(a>=100?a.toFixed(0):a.toFixed(1)):a.toFixed(2)+' steps';$('o3c').textContent=c>=1?'1/'+(c>=100?c.toFixed(0):c.toFixed(1)):(1/c).toFixed(2)+' steps';
+ $('o3x').textContent=last3?'noise × '+(v/last3).toFixed(2):'—'}
+function set3(r,bw){const cur=vn(Math.pow(10,+$('s3r').value),Math.pow(10,+$('s3b').value),+$('s3t').value);last3=cur;if(r!=null)$('s3r').value=r;if(bw!=null)$('s3b').value=bw;draw3()}
+['s3r','s3b','s3t'].forEach(i=>$(i).oninput=()=>{last3=null;draw3()});
+$('b3d1').onclick=()=>{const r=+$('s3r').value;set3(r+2>7?r-2:r+2,null);if(r+2>7)$('o3x').textContent='(stepped ÷ 100: no room above) noise × '+(vn(Math.pow(10,r-2),1,1)/vn(Math.pow(10,r),1,1)).toFixed(2)};
+$('b3d2').onclick=()=>{const v=+$('s3b').value,st=Math.log10(4);if(v+st>6){$('o3x').textContent='no room above 1 MHz';return}set3(null,v+st)};
+$('b3pts').onclick=()=>{pts3=!pts3;$('b3pts').classList.toggle('on',pts3);draw3()};
+$('b3rs').onclick=()=>{$('s3r').value=4;$('s3b').value=4;$('s3t').value=300;last3=null;pts3=false;$('b3pts').classList.remove('on');draw3()};
+
+/* ---------- card 4: three costs ---------- */
+function draw4(){const s=$('p4');s.innerHTML='';const R=Math.pow(10,+$('s4r').value);$('v4r').textContent=fR(R);
+ const load=r=>r/(r+1e7)*100,settle=r=>Math.log(8192)*(r+1e3)*10e-12,noise=r=>vn(r,1e4,300);
+ const P=[['Loading (D1·040)','reads low by',load,v=>v.toFixed(2)+' %',C.teal,'into a 10 MΩ meter'],['Settling (D1·070)','needs',settle,v=>(v*1e6).toFixed(v*1e6<10?2:1)+' µs',C.amber,'to ½ LSB, full-scale step'],['Noise (this module)','adds',noise,v=>fV(v)+' RMS',C.violet,'over 10 kHz at 300 K']];
+ const w=340,g=20,x0=20;
+ P.forEach(([t,verb,f,fmt,col,sub],i)=>{const x=x0+i*(w+g);box(s,x,14,w,222,C.faint);tx(s,x+16,42,t,{anchor:'start',fill:col,weight:600,size:14});
+  const b={x0:x+58,x1:x+w-24,y0:60,y1:170},v0=f(1e4),v1=f(1e6),L=v=>Math.log10(v),ymax=L(v1/v0)*1.08;
+  const X=r=>b.x0+(b.x1-b.x0)*(L(r)-4)/2,Y=v=>b.y1-(b.y1-b.y0)*L(v/v0)/ymax;
+  el(s,'line',{x1:b.x0,y1:b.y1,x2:b.x1,y2:b.y1,stroke:C.muted});el(s,'line',{x1:b.x0,y1:b.y0,x2:b.x0,y2:b.y1,stroke:C.muted});
+  let d='';for(let k=0;k<=40;k++){const r=Math.pow(10,4+k/20);d+=(k?'L':'M')+X(r).toFixed(1)+' '+Y(f(r)).toFixed(1)}path(s,d,col,2);
+  ['10 kΩ','100 kΩ','1 MΩ'].forEach((l,k)=>tx(s,b.x0+(b.x1-b.x0)*k/2,b.y1+16,l,{size:11}));
+  [[1,'× 1'],[10,'× 10'],[100,'× 100']].forEach(([m,l])=>{if(L(m)<=ymax){el(s,'line',{x1:b.x0,y1:Y(v0*m),x2:b.x1,y2:Y(v0*m),stroke:C.grid});tx(s,b.x0-6,Y(v0*m)+4,l,{anchor:'end',size:11})}});
+  const v=f(R);el(s,'circle',{cx:X(R),cy:Y(v),r:5,fill:col});
+  tx(s,x+16,212,verb+' '+fmt(v),{anchor:'start',fill:C.ink,size:14,weight:600});tx(s,x+16,229,sub,{anchor:'start',size:11});
+  tx(s,x+w-16,212,'× '+(v/v0>=10?(v/v0).toFixed(1):(v/v0).toFixed(2))+' since 10 kΩ',{anchor:'end',fill:col,size:13})})}
+$('s4r').oninput=draw4;
+
+/* ---------- card 5: RSS ---------- */
+function draw5(){const s=$('p5');s.innerHTML='';const a=+$('s5a').value,v2=+$('s5b').value,t=Math.hypot(a,v2);
+ $('v5a').textContent=a.toFixed(1)+' µV';$('v5b').textContent=v2.toFixed(1)+' µV';
+ const sc=Math.min(110,520/Math.max(a,0.1),240/Math.max(v2,0.1)),ox=90,oy=290;
+ const ax=ox+a*sc,by=oy-v2*sc;
+ path(s,`M${ox} ${oy}H${ax}`,C.teal,4);if(v2>0){path(s,`M${ax} ${oy}V${by}`,C.amber,4);path(s,`M${ox} ${oy}L${ax} ${by}`,C.violet,4);if(v2*sc>18&&a*sc>18)path(s,`M${ax-12} ${oy}V${oy-12}H${ax}`,C.muted,1)}
+ tx(s,(ox+ax)/2,oy+22,'v₁ = '+a.toFixed(1)+' µV',{fill:C.teal});
+ if(v2>0){tx(s,ax+10,(oy+by)/2+4,'v₂ = '+v2.toFixed(1)+' µV',{fill:C.amber,anchor:'start'});tx(s,(ox+ax)/2-14,(oy+by)/2-10,'total = '+t.toFixed(2)+' µV',{fill:C.violet,anchor:'end',weight:600})}
+ // comparison bars, one scale
+ const bx=700,bw=290,m=Math.max(a+v2,0.1),S=bw/Math.max(m,2);
+ tx(s,bx,60,'On one scale',{anchor:'start',fill:C.ink,weight:600});
+ [['the larger source',Math.max(a,v2),a>=v2?C.teal:C.amber],['root-sum-of-squares (independent)',t,C.violet],['plain sum (fully correlated)',a+v2,C.muted]].forEach(([l,v,col],i)=>{const y=90+i*66;tx(s,bx,y,l,{anchor:'start',size:12});el(s,'rect',{x:bx,y:y+8,width:Math.max(2,v*S),height:22,rx:3,fill:col,opacity:.85});tx(s,bx+v*S+8,y+24,v.toFixed(2)+' µV',{anchor:'start',fill:C.ink,size:12,mono:true})});
+ tx(s,bx,300,v2===0?'One source alone.':Math.abs(v2-a)<1e-9?'Equal sources: √2 = 1.41 times one, not twice.':v2>=3*a-1e-9||a>=3*v2-1e-9?'Three to one or more: the smaller adds 5 % or less.':'Powers add; voltages do not.',{anchor:'start',fill:C.violet,size:13});
+ $('o5t').textContent=t.toFixed(2)+' µV';$('o5r').textContent=(t/Math.max(a,v2)).toFixed(2);$('o5s').textContent=(a+v2).toFixed(2)+' µV'}
+$('s5a').oninput=draw5;$('s5b').oninput=draw5;
+$('b5a').onclick=()=>{$('s5b').value=0;draw5()};$('b5b').onclick=()=>{$('s5b').value=$('s5a').value;draw5()};$('b5c').onclick=()=>{$('s5b').value=Math.min(12,3*$('s5a').value);draw5()};
+
+/* ---------- cards 6 and 7: ground-return ---------- */
+let on6=false,v6=false;
+function res(s,x,y,vert,col){return vert?el(s,'rect',{x:x-11,y:y-28,width:22,height:56,fill:C.bg,stroke:col||C.ink,'stroke-width':2}):el(s,'rect',{x:x-28,y:y-11,width:56,height:22,fill:C.bg,stroke:col||C.ink,'stroke-width':2})}
+function dot(s,x,y,col){el(s,'circle',{cx:x,cy:y,r:4,fill:col||C.ink})}
+function draw6(){const s=$('p6');s.innerHTML='';const I=on6?10/(5+0.010):0,dV=I*0.010,read=1.000-dV,hot=on6?C.amber:C.ink;
+ const yt=60,yb=350,xs=110,xd=290,xm=470,xa=430,xbb=590,xf=640,xl=780,xg=940;
+ // supply V1
+ path(s,`M${xs} ${yt}V170`,hot);path(s,`M${xs} 230V${yb}`,hot);el(s,'circle',{cx:xs,cy:200,r:30,fill:C.bg,stroke:C.ink,'stroke-width':2});tx(s,xs,192,'+',{fill:C.ink,size:16});tx(s,xs,218,'−',{fill:C.ink,size:16});tx(s,xs-40,196,'V1',{anchor:'end',fill:C.ink});tx(s,xs-40,214,'10 V',{anchor:'end'});
+ // top rail
+ path(s,`M${xs} ${yt}H${xd}`,hot);path(s,`M${xd} ${yt}H${xl}`,hot);dot(s,xd,yt);
+ // divider
+ path(s,`M${xd} ${yt}V102`,C.ink);res(s,xd,130,true);path(s,`M${xd} 158V232`,C.ink);res(s,xd,260,true);path(s,`M${xd} 288V${yb}`,C.ink);dot(s,xd,200);dot(s,xd,yb);
+ tx(s,xd-20,126,'R1',{anchor:'end',fill:C.ink});tx(s,xd-20,143,'90 kΩ',{anchor:'end'});tx(s,xd-20,256,'R2',{anchor:'end',fill:C.ink});tx(s,xd-20,273,'10 kΩ',{anchor:'end'});
+ tx(s,xd+12,192,'1.000 V',{anchor:'start',fill:C.teal,size:12});
+ // bottom rail: supply end, TR, far end
+ path(s,`M${xs} ${yb}H${xa}`,hot);el(s,'rect',{x:xa,y:yb-11,width:xbb-xa,height:22,fill:C.bg,stroke:hot,'stroke-width':2});path(s,`M${xbb} ${yb}H${xg}`,hot===C.amber?C.amber:C.ink);
+ // only the segment to the load carries the load current; recolour beyond the load
+ path(s,`M${xl} ${yb}H${xg}`,C.ink);
+ tx(s,(xa+xbb)/2,yb+5,'TR  ≈ 10 mΩ',{fill:C.ink,size:12});tx(s,(xa+xbb)/2,yb+30,'10 mm of 0.5 mm return track',{size:12});
+ tx(s,xs+10,yb+24,'0 V: the supply\'s own ground',{anchor:'start',size:12});dot(s,xf,yb);
+ tx(s,xf+6,yb+24,'far end: '+(dV*1e3).toFixed(1)+' mV',{anchor:'start',fill:on6?C.rose:C.muted,size:12,weight:on6?600:400});
+ // meter
+ path(s,`M${xd} 200H${xm-60}V225H${xm-45}`,C.teal,1.6);box(s,xm-45,205,120,62,C.muted);tx(s,xm+15,231,read.toFixed(3)+' V',{fill:on6?C.rose:C.lime,size:17,mono:true,weight:600});tx(s,xm+15,256,'meter, 10 GΩ',{size:11});
+ tx(s,xm-52,220,'+',{fill:C.teal,size:13,anchor:'end'});
+ path(s,`M${xm+75} 250H${xf}V${yb}`,C.muted,1.6);tx(s,xm+84,244,'−',{fill:C.muted,size:13,anchor:'start'});tx(s,xf-8,300,'low lead: the ADC\'s ground pin',{anchor:'end',size:12});
+ // load and MOSFET
+ path(s,`M${xl} ${yt}V102`,hot);res(s,xl,130,true,hot);path(s,`M${xl} 158V212`,hot);tx(s,xl+20,126,'RL',{anchor:'start',fill:C.ink});tx(s,xl+20,143,'5 Ω, 25 W',{anchor:'start'});
+ box(s,xl-26,212,52,62,hot);tx(s,xl,238,'M1',{fill:C.ink,size:13});tx(s,xl,256,on6?'on':'off',{fill:on6?C.amber:C.muted,size:12});tx(s,xl-34,206,'D',{size:10,anchor:'end'});tx(s,xl-34,290,'S',{size:10,anchor:'end'});
+ path(s,`M${xl} 274V${yb}`,hot);dot(s,xl,yb);
+ // gate supply V2
+ path(s,`M${xl+26} 243H${xg}V262`,C.ink,1.6);el(s,'circle',{cx:xg,cy:288,r:26,fill:C.bg,stroke:C.ink,'stroke-width':2});tx(s,xg,281,'+',{fill:C.ink,size:14});tx(s,xg,303,'−',{fill:C.ink,size:14});path(s,`M${xg} 314V${yb}`,C.ink,1.6);
+ tx(s,xg+34,284,'V2',{anchor:'start',fill:C.ink});tx(s,xg+34,301,on6?'10 V':'0 V',{anchor:'start',fill:on6?C.amber:C.muted});tx(s,xl+34,236,'G',{size:10,anchor:'start'});
+ if(on6){tx(s,(xd+xl)/2+60,yt-12,(I).toFixed(2)+' A to the load →',{fill:C.amber,size:13});tx(s,xd+12,yb-18,'← '+I.toFixed(2)+' A back through TR',{anchor:'start',fill:C.amber,size:13})}
+ else tx(s,(xd+xl)/2+60,yt-12,'no load current',{size:13});
+ // card 7: voltage along the track
+ if(v6){const gx0=xa,gx1=xbb,gy1=455,gy0=400;el(s,'line',{x1:gx0,y1:gy1,x2:gx1,y2:gy1,stroke:C.muted});el(s,'line',{x1:gx0,y1:gy0-6,x2:gx0,y2:gy1,stroke:C.muted});
+  el(s,'path',{d:`M${gx0} ${gy1}L${gx1} ${gy1-(on6?50:0)}V${gy1}Z`,fill:C.rose,opacity:.35});path(s,`M${gx0} ${gy1}L${gx1} ${gy1-(on6?50:0)}`,C.rose,2.5);
+  tx(s,gx0-8,gy1+4,'0 mV',{anchor:'end',size:11});tx(s,gx1+8,gy1-(on6?50:0)+4,(dV*1e3).toFixed(1)+' mV',{anchor:'start',fill:C.rose,size:12,weight:600});
+  tx(s,gx1+90,gy1-16,on6?'the voltage along a piece of copper labelled “ground”':'no current, no voltage along the track',{anchor:'start',fill:on6?C.rose:C.muted,size:12});
+  path(s,`M${xa} ${yb+38}V${gy0-8}`,C.faint,1,'3 3');path(s,`M${xbb} ${yb+38}V${gy0-8}`,C.faint,1,'3 3')}
+ $('o6i').textContent=I.toFixed(2)+' A';$('o6g').textContent=(dV*1e3).toFixed(1)+' mV';$('o6m').textContent=read.toFixed(3)+' V';$('o6p').textContent=(I*I*5).toFixed(1)+' W'}
+radio(['b6off','b6on'],id=>{on6=id==='b6on';draw6()});
+$('b6v').onclick=()=>{v6=!v6;$('b6v').classList.toggle('on',v6);draw6()};
+
+/* ---------- findings and decisions ---------- */
+const F=[
+['F2',true,'Cards 1 and 2: the bobble is computed on a converter that rounds','The course\'s converter truncates (code = ⌊V/LSB⌋). The PLAN\'s 2047.4 LSB with 0.3 LSB of noise gives 63 % and 37 % only by rounding. Truncating, it gives 2046, 2047 and 2048 at 9.1 %, 88.6 % and 2.3 %; 2047.0 is the half-and-half case, not the calm one; 2047.5 is calm; and card 2\'s relay switches about 44 times a second, not near 470. The statement and the Flow (“midway between the two indicated values”) are true of a display that rounds, like a meter\'s; on the truncating converter the bobble is worst when the value sits exactly on a code\'s own voltage.',['Keep the course\'s converter and move the inputs up half a step: 2047.9 (63 % and 37 %), 2047.5 (calm), 2048.0 (half and half), and 2047.9 on card 2 (466 a second). Every percentage and both explains stay as written. Statement: “It happens when the actual value sits at the boundary between the two indicated values.” Flow: “This happens when the actual voltage sits at the boundary between the two: midway between the indicated voltages on a display that rounds, right on the upper one on a converter that truncates, like ours.” (+22 words)','Move the inputs as in the first option, and leave the statement and the Flow as they are; the bench\'s caption and the teacher tip say where a truncating converter\'s boundary is','Make bobble a rounding converter and say so on the stage (the numbers stay; a second converter model enters the course)']],
+['F3',true,'Card 1 PLAN: “σ = 1 LSB (four or five codes)”','At 1 LSB four codes carry 95.6 % of the samples, six are each above 1 %, and a run of 1,000 samples shows eight. The room will count more than five.',['PLAN: “σ = 1 LSB (four codes carry most of it, six show)”','Keep']],
+['F4',true,'Card 3 Flow: “The noise power is 4kTRB” (and the POE\'s explain, “Thermal noise power is 4kTRB”)','4kTRB is the mean-square noise voltage, in V². The noise power a resistor can deliver is kTB, the same for every resistance. A learner who checks the units, or meets kTB later, finds the sentence wrong. The square-root step that follows is right.',['Flow: “The mean-square noise voltage is 4kTRB: …” and the explain: “The mean-square thermal noise voltage is 4kTRB, so the voltage grows as the square root of resistance and of bandwidth.”','“The noise voltage squared is 4kTRB” (plainer words)','Keep']],
+['F5',true,'Card 3 Flow and the numeric\'s explain: “on the ADS1115\'s most sensitive range … the same noise is about a sixth of it”','1.29 µV is the noise over 10 kHz. The ADS1115 never has that bandwidth: at its fastest, 860 samples a second, it passes well under 1 kHz, where 10 kΩ gives under 0.4 µV, about 1/20 of its step, and far less at 8 samples a second. The comparison holds only “over the same bandwidth”, which is unsaid. (The converter\'s exact noise bandwidth is to be read off SBAS444E in the spec.)',['Flow: “…one step is 7.8 µV, and over the same bandwidth the same noise is about a sixth of it.” (+4 words); the explain likewise; the teacher tip gives the converter\'s real bandwidth','Compare with a converter that does have 10 kHz (say which below)','Keep']],
+['F1',true,'Card 3 HARVEST S52 (open since U020): “The ADS1115\'s table, explained: … noise grows as the square root of bandwidth”','D2·020\'s table agrees only where its peak-to-peak noise stands above one count: from 250 to 860 samples a second it grows 1.93 times against √3.44 = 1.85, but from 8 to 860 it grows 4.59 times against √107.5 = 10.4, because at low rates the table reports one count. Its RMS column does not grow at all. The Flow\'s own sentence is true as a general law and can stay.',['HARVEST: “The ADS1115\'s table, explained: a faster data rate means a wider bandwidth, and noise grows as the square root of bandwidth, wherever it stands above one count.” The Flow unchanged; the bench marks 250 → 860 on the table\'s peak-to-peak column','Add the same clause to the Flow too (+6 words)','Keep']],
+['F6',true,'Two old tool names: card 4\'s “Given what .noise just showed us” and card 1\'s “[[demo]] Noise & averaging widget”','The room saw the equation and its graph on card 3, and never a “.noise”. Card 1\'s demonstration is the Coding Bench\'s bobble. (As D1·080-F8.)',['Card 4: “Given what the equation just showed us, …”; card 1: “[[demo]] Coding Bench: a perfectly steady input, and the code it produces.”','Other wording (say below)']],
+['F7',true,'Card 5 PLAN: “Coding Bench bobble with a second … source and a measured-σ readout … measured σ 1.41 × one source … 3.16 × v₁”','Measured on the codes at bobble\'s 0.3 LSB, the converter\'s step dominates: two equal sources read 1.10 times one (input at 2047.9; 1.50 at 2047.4), and 3·v₁ reads 2.04 times. The reveal would contradict the answer. At 3 LSB per source the codes give 1.41 and 3.17.',['The RSS run uses 3 LSB per source (the PLAN says so), measured on the codes: 1.41 and 3.17. The teacher tip says why 0.3 LSB would not show it','Keep 0.3 LSB and measure σ before the converter, on the modelled input','Drop the Coding Bench half; the triangle above carries the card']],
+['F8',true,'Card 6 Flow: “the voltage that current makes is added to the reading”','The reveal one paragraph earlier is that the meter reads lower, by 20 mV. “Added” says the opposite direction.',['“…and the voltage that current makes ends up in the reading.”','“…is taken off the reading.”','Keep (added, with its sign)']],
+['F9',true,'Card 6 Flow: “On a real board the load switches thousands of times a second … a motor, a relay, a PWM-dimmed LED, a radio transmitting”','A relay does not switch thousands of times a second, and a load need not. The list mixes fast switchers with slow ones under one rate.',['“On a real board the load may switch many times a second, even thousands, so the reading carries a pattern that follows the switching: a motor, a relay, a PWM-dimmed LED, a radio transmitting.” (+5 words; your list kept)','Keep']],
+['F10',true,'Card 7 Flow (“this afternoon, when ground gets a module of its own”) and SEED S23 (“This afternoon ground gets a module…”)','As D1·090-F8 and DAY23-F1: the day starts at 12:00 GMT and D2·090 runs at 16:50 GMT, which is not the afternoon for much of the room. “Later today” is true in every time zone.',['“later today” in both','Keep']],
+['D1',false,'Cards 1, 2 and 5: where bobble and threshold live','The Coding Bench is now a notebook of cells (programs run step by step, predictions, trace tables, seeded random numbers, pictures and controls). Card 2\'s point is a line of firmware, so it belongs there. Its fields for a live stream, a histogram and a lamp are to be read before the specs; whatever is missing goes to Benches as a crossing.',['Coding Bench works, as the PLAN says: one codebook for cards 1, 2 and 5, the picture above as its output; a crossing for what the bench lacks','An Animation Bench scene instead (no code on the wall)']],
+['D2',false,'Cards 3, 4 and 5: Equation and Plot as the Maths Bench\'s Graph','The PLAN\'s Equation and Plot are now one instrument, not released yet. Its format already has log axes, parameters on sliders, authored points, reference lines and a sweep.',['One Graph work per card: card 3 as drawn (three curves, the four points, the two step lines); card 4 three graphs sharing R; card 5 the total against v₂ with the triangle as its picture. Crossings for what is missing (three graphs on one slider; the triangle)','Other']],
+['D3',false,'Cards 6 and 7: the ground-return fixture','The Electronics Bench is still in development. As with D2·010\'s logic scenes, the fixture can be asked of Benches as one scene library with the real parts (supply, divider, power resistor, MOSFET, a length of track, the meter), shared by cards 6 and 7 here and by D2·090.',['One scene library, ground-return, specified here and asked by crossing; D2·090\'s unit reuses it','Wait for the Electronics Bench; specs written to its fixture only']],
+['D4',false,'Card 6: what the scene states about its model','The numbers hold for an ideal supply and switch and a 10 GΩ meter. A 10 MΩ handheld would read 0.999 V with the load off, and the warmed track reads nearer 21.5 mV after a while.',['State the model on the stage (“ideal supply and switch; meter 10 GΩ; track at room temperature”); the rest in the teacher tip','Model the warming too, live']]];
+const render=(L)=>L.map(([k,acc,t,w,opts])=>`<div><div class="q"><b>${k} · ${t}.</b>${acc?'<span class="block">accuracy</span>':''} ${w}</div><div class="bar" data-c="${k}">${opts.map((o,i)=>`<button>${i===0?'(recommended) ':''}${o}</button>`).join('')}</div><textarea data-k="${k}" placeholder="Optional note"></textarea></div>`).join('');
+$('fd').innerHTML=render(F);
+document.querySelectorAll('.bar[data-c]').forEach(b=>{const k=b.dataset.c+'-choice',v=ST.get(k)||b.querySelector('button').textContent;b.querySelectorAll('button').forEach(btn=>{if(btn.textContent===v)btn.classList.add('on');btn.onclick=()=>{b.querySelectorAll('button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');ST.set(k,btn.textContent);sum()}})});
+document.querySelectorAll('textarea[data-k]').forEach(t=>{t.value=ST.get(t.dataset.k)||'';t.oninput=()=>{ST.set(t.dataset.k,t.value);sum()}});
+draw1();draw3();draw4();draw5();draw6();sum();
+</script></body></html>
