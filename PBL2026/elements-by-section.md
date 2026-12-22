@@ -245,13 +245,13 @@ Plus on every card: wall text and **Flow**. Not authored, because the compiler e
 
 | # | Card | What the wall shows (bench) | Learner action | Also |
 |---|---|---|---|---|
-| 1 | Measure many times and average | Coding Bench: `oversample`, first pass: the `bobble` converter at 2047.4 LSB with σ = 1 LSB; | Flash quiz | S58 |
-| 2 | Buying resolution with time | Equation Bench: n extra bits = log₄ N, derived in three steps on the card: averaging N independent samples divides the noise b… | Predict–observe–explain, Numeric answer | S19, S20, S54 |
-| 3 | What if the signal is too quiet? | ★ Coding Bench: `oversample`: input 2047.4 LSB, N = 256, result printed to 1/100 LSB beside the true value and the error; | Predict–observe–explain | Staged fault |
+| 1 | Measure many times and average | Coding Bench: `oversample`, first pass: the `bobble` converter (truncating) at 2047.9 LSB with σ = 1 LSB, four runs side by side; | Flash quiz | S58 |
+| 2 | Buying resolution with time | Equation Bench (Maths Bench's Graph): n extra bits = log₄ N, derived in three steps on the card: averaging N independent samples divides the noise b… | Predict–observe–explain, Numeric answer | S19, S20, S54 |
+| 3 | What if the signal is too quiet? | ★ Coding Bench: `oversample`: input 2047.9 LSB, N = 256, result (the average plus half a step) printed to 1/100 LSB beside the true value and the error; the averaged result for every input; | Predict–observe–explain | Staged fault |
 | 4 | Dither: adding noise on purpose | Coding Bench: `oversample` with its dither switch: σ = 0 input plus deliberate dither, first uniform ±½ LSB, then Gaussian 1… | Predict–observe–explain | S7, Analogy |
 | 5 | Which average? | Coding Bench: `filters`, first screen: seven codes, 2046, 2047, 2047, 2048, 2047, 2049, 2048, with mean, median and mode hid… | Numeric answer | S24 |
 | 6 | When the mean misleads | Coding Bench: `filters`: a stream of codes round 2047 with one spike to 3900, through a moving average of 8 and a median of … | Predict–observe–explain |  |
-| 7 | What each filter costs in latency | Coding Bench: `filters`: a clean step of 100 counts through a moving average of 8, an IIR with α = 1/8 and a median of 5, dr… | Predict–observe–explain | S53 |
+| 7 | What each filter costs in latency | Coding Bench: `filters`: a clean step of 100 counts through a moving average of 8, an IIR with α = 1/8 and a median of 5, then on noise, then before D2·030's relay | Predict–observe–explain | S53 |
 
 ### 2·050 Scaling, calibration and the maths that loses your precision · 35 min
 

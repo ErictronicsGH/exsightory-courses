@@ -122,7 +122,7 @@ should only half-notice it, until it comes back.
 | S16 | D1·060 | Differential gain ignores what both inputs share (CMRR). | D2·020 (the ADS1115's paired inputs); D2·090 (differential sensing beats a ground loop) |
 | S17 | D1·070 | One capacitor, many inputs — converted at *different times*. | D3·030 (sampling instants); D3·050 (sequential V and I sampling is a phase error) |
 | S18 | D1·080 | "With a still quantity, how often we sample hardly matters — today." | D3·020 (aliasing) |
-| S19 | D1·080 | A sigma-delta oversamples inside itself. | D2·040 (oversampling in firmware is the same trick) |
+| S19 | D1·080 | A sigma-delta oversamples inside itself. | D2·040 (oversampling in firmware is the same kind of trick) |
 | S20 | D1·080 | More bits are not more accuracy; ENOB is the honest number. | D2·020 (the ADS1115 noise table); D2·040 (buying bits with time) |
 | S21 | D1·080 | Offset and gain shift the line; INL and DNL bend it. | D2·050 (two points fix the first, no pair of constants fixes the second) |
 | S22 | D1·090 | Reference error passes through one-for-one. | D2·050 (a gain calibration absorbs it) |
@@ -169,7 +169,7 @@ Day 1, S50 for Day 2, S70 for Day 3), and list them in their report.
 | **2·010** The code leaves the converter: open-drain, pull-ups and I²C | Plot — the bus voltage after release, v = 3.3·(1 − exp(−t/(R·C))), t in ns; sliders R | 5 poe, 2 poll, 1 multi-select, 1 numeric, 1 checkpoint | 8 understand, 1 create, 1 use |
 | **2·020** External ADCs as a design choice: ADS1115 and INA226 | Figure — the ADS1115 datasheet (TI SBAS444) as a tour: block diagram (AIN0–AIN3 → MUX → | 3 numeric, 2 poe, 1 flash, 1 checkpoint, 1 poll | 3 understand, 3 create, 2 use |
 | **2·030** Noise: thermal, coupled and self-inflicted | Equation — v_n = √(4kTRB), T, R and B on dials, k fixed; graphed against R on log axes | 5 poe, 2 numeric | 5 understand, 2 use |
-| **2·040** Oversampling, dither and digital filtering | Coding Bench — `oversample`: input 2047.4 LSB, N = 256, result printed to 1/100 LSB | 5 poe, 2 numeric, 1 flash | 6 understand, 2 use |
+| **2·040** Oversampling, dither and digital filtering | Coding Bench — `oversample`: input 2047.9 LSB, N = 256, result (the average plus half a step) printed to 1/100 LSB | 5 poe, 2 numeric, 1 flash | 6 understand, 2 use |
 | **2·050** Scaling, calibration and the maths that loses your precision | Plot — the calibration table as a data series, reference 0, 25, 50, 75 °C against | 3 poe, 1 poll, 1 checkpoint, 1 numeric, 1 multi-select | 5 understand, 2 use |
 | **2·060** Lab: the DC chain end to end, ideal vs non-ideal | Electronics + Plot — inject in order, one row each, every row keeping the ones before: | 2 checkpoint, 2 poe, 1 flash, 1 multi-select | 5 understand, 1 use |
 | **2·070** AC as the quantity: RMS and crest factor | Plot — v(t) = 325.3·sin(2π·50·t) over two cycles; v²(t) on a second axis with its area | 3 poe | 3 understand |

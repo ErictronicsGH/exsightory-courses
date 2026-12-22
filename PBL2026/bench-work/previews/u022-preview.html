@@ -32,7 +32,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px
 @media (max-width:600px){main{padding:10px}}
 </style><style>section{scroll-margin-top:64px}@media (max-width:600px){section{scroll-margin-top:96px}.scroll svg{min-width:760px}}</style></head><body><main>
 <h1>U022 brief: D2·040 Oversampling, dither and digital filtering</h1>
-<p class="note">40 minutes, seven cards, Day 2 at 13:50 GMT, straight after the break. Each card below shows the visual this unit proposes, live, with real numbers. Nothing is built on a bench yet, and none of your text has been changed. <b>The accuracy check ran first.</b> Every number was recomputed in Node. The arithmetic holds: 4ⁿ samples, 65,520, twenty bits, 62.5 and 3.9 readings a second, 2047.43, 230 counts, × 0.26, 0.35 and 0.54. <b>Thirteen accuracy points are open (F1–F13)</b> and block the module until you choose. Two matter most. <b>F2:</b> the module averages a converter that rounds, and the course's converter truncates. <b>F12:</b> “put any of these filters in front of the relay and it calms down” is not true of the median, which still commands about 150 switchings a second. Four design questions follow (D1–D4).</p>
+<p class="note">40 minutes, seven cards, Day 2 at 13:50 GMT, straight after the break. Each card below shows the visual this unit proposes, live, with real numbers. Nothing is built on a bench yet. <b>All decided on 2026-12-22:</b> your choices are applied to the text, and this page is kept as it was put to you. <b>The accuracy check ran first.</b> Every number was recomputed in Node. The arithmetic holds: 4ⁿ samples, 65,520, twenty bits, 62.5 and 3.9 readings a second, 2047.43, 230 counts, × 0.26, 0.35 and 0.54. <b>Thirteen accuracy points were found (F1–F13).</b> Two matter most. <b>F2:</b> the module averages a converter that rounds, and the course's converter truncates. <b>F12:</b> “put any of these filters in front of the relay and it calms down” is not true of the median, which still commands about 150 switchings a second. Four design questions follow (D1–D4).</p>
 <div class="top"><span class="note">Feedback</span><button onclick="showFb()">Show what I've entered</button><button onclick="clearFb()">Clear</button><a href="#find" style="color:var(--teal);font-size:13px">Go to the decisions</a><span id="fbsum" class="note"></span></div>
 <pre id="fbout" style="display:none;white-space:pre-wrap;background:#0B0F14;border:1px solid var(--faint);border-radius:8px;padding:10px;font-size:13px"></pre>
 <section><h2>The module at a glance</h2><div class="map">
@@ -42,7 +42,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px
 <a href="#c5">Card 5<b>Which average?</b><span class="tag t-code">Coding</span><span class="tag t-act">numeric</span><span class="tag t-acc">F8</span></a>
 <a href="#c6">Card 6<b>When the mean misleads</b><span class="tag t-code">Coding</span><span class="tag t-act">poe</span><span class="tag t-acc">F9</span></a>
 <a href="#c7">Card 7<b>What each filter costs in latency</b><span class="tag t-code">Coding</span><span class="tag t-act">poe</span><span class="tag t-acc">F10, F11, F12</span></a>
-<a href="#find">Decisions<b>thirteen accuracy, four design</b><span class="tag t-acc">open</span></a></div>
+<a href="#find">Decisions<b>thirteen accuracy, four design</b><span class="tag t-act">applied</span></a></div>
 <p class="note"><b>Time: inside the budget.</b> The Flow is 1,476 words, 11.4 min at 130 wpm (cards 166, 252, 176, 184, 205, 257 and 236 words). The eight activities add an estimated 7.5 min, and moving the benches about 7. That makes <b>about 26 of 40 minutes</b>. Reported only.</p>
 <p class="note"><b>Cross-references checked (A4).</b> ✓ S7, S54 (harvested in D2·050 as “a twenty-bit sum”), S58 (averaging 1 to 1024), and S24's “after the break” (15:30, before RMS at 15:45). ✓ “Root-sum-of-squares from the noise module”. ✓ 10 kΩ at 1/626 of a step (over 10 kHz, as D2·030 says). S19: <b>F1</b>. S20: <b>F4</b>. S53: <b>F12</b>.</p></section>
 
@@ -89,12 +89,12 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px
 <p class="note" id="n7"></p>
 <div class="fb"><label>Your feedback on card 7</label><textarea data-k="c7"></textarea></div></section>
 
-<section id="find"><h2>Decisions</h2><p class="note">Press the option you want, or say “apply all recommended” in the chat. A button lights only when you press it.</p><div id="fd"></div>
+<section id="find"><h2>Decisions: all decided</h2><p class="note"><b>You chose the recommended option on every point, in the chat, on 2026-12-22.</b> F1–F13 are applied to the course text and re-checked. The seven specs are written, and the builds are asked of the Benches lane in crossings 2793 and 2794. The text below is kept as it was put to you.</p><div id="fd"></div>
 <div class="fb"><label>Anything else on this unit</label><textarea data-k="general"></textarea></div></section>
 
 <section id="gates"><h2>Six-gate report for this page</h2><table><tr><th>Gate</th><th>Result</th><th>This pass</th></tr>
 <tr><td>1 Realism ≥ 95 %</td><td class="pass">pass (plot level)</td><td>The course's 12-bit truncating converter, seeded noise, real firmware filters running on whole codes. No physical objects are drawn.</td></tr>
-<tr><td>2 Science 100 %</td><td class="pass">pass</td><td>Assumptions stated: a steady input, independent samples, noise added before the converter. The thirteen points in your text are raised, not fixed.</td></tr>
+<tr><td>2 Science 100 %</td><td class="pass">pass</td><td>Assumptions stated: a steady input, independent samples, noise added before the converter. The thirteen points in your text were raised first, then applied on your word.</td></tr>
 <tr><td>3 Maths 100 %</td><td class="pass">pass</td><td>Recomputed in Node: spreads 1.041, 0.520, 0.260, 0.130; errors 0.400, 0.241, 0.001; 60 : 40; spreads at N = 256 of 0.031, 0.036, 0.065; 2047.43; 231.6; 87.5 %, 89.7 % and 91.0 %; 0.258, 0.354, 0.536; on codes 0.27, 0.37, 0.61; relay 466, 151, 0.5 and 0 a second.</td></tr>
 <tr><td>4 Visualization 100 %</td><td class="pass">pass</td><td>Card 1: four clouds on one scale. Cards 3 and 4: the staircase melting. Card 7: the same three filters in the same three colours in every run.</td></tr>
 <tr><td>5 Consistency</td><td class="pass">pass</td><td>Same converter, input (2047.9) and relay line as D2·030. Moving average amber, IIR violet, median lime, the truth white and dashed, throughout.</td></tr>

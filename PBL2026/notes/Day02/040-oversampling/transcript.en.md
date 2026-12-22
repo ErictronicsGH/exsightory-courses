@@ -22,7 +22,7 @@ FIRMWARE, its first job — filter. The noisy code from 030 is in a variable, an
 
 1. **Measure many times and average** — One way to reduce the effect of random error on a practical measurement is to make the measurement a large number of times and average the results.
 2. **Buying resolution with time** — Averaging can buy real resolution, paid for in time: each extra bit costs four times as many samples.
-3. **What if the signal is too quiet?** — Oversampling only works if at least one LSB of noise is present.
+3. **What if the signal is too quiet?** — Oversampling only works if the noise is large enough to move the code: about half an LSB RMS or more.
 4. **Dither: adding noise on purpose** — When the signal is too quiet, add deliberate noise — dither — and oversampling works again.
 5. **Which average?** — The mean is the sum of the values divided by their number; the median is the middle value; the mode is the most frequent.
 6. **When the mean misleads** — When one or two values are very large or very small compared with the rest, the mean is not terribly useful; the median is used when outliers make the data asymmetrical.
@@ -30,9 +30,9 @@ FIRMWARE, its first job — filter. The noisy code from 030 is in a variable, an
 
 ## What the wall shows
 
-- Measure many times and average: Coding Bench — `oversample`, first pass: the `bobble` converter at 2047.4 LSB with σ = 1 LSB; each
-- Buying resolution with time: Equation — n extra bits = log₄ N, derived in three steps on the card: averaging N independent
-- What if the signal is too quiet?: Coding Bench — `oversample`: input 2047.4 LSB, N = 256, result printed to 1/100 LSB
+- Measure many times and average: Coding Bench — `oversample`, first pass: the `bobble` converter (truncating) at 2047.9 LSB with
+- Buying resolution with time: Maths Bench: Graph — n extra bits = log₄ N, derived in three steps on the card: averaging N independent
+- What if the signal is too quiet?: Coding Bench — `oversample`: input 2047.9 LSB, N = 256, result (the average plus
 - Dither: adding noise on purpose: Coding Bench — `oversample` with its dither switch: σ = 0 input plus deliberate dither, first
 - Which average?: Coding Bench — `filters`, first screen: seven codes, 2046, 2047, 2047, 2048, 2047, 2049, 2048, with
 - When the mean misleads: Coding Bench — `filters`: a stream of codes round 2047 with one spike to 3900, through a moving

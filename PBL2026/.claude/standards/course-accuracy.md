@@ -41,6 +41,7 @@ Add a line whenever the owner decides one; a new line triggers a sweep of every 
 | Model | Value | Decided |
 |---|---|---|
 | The MCU's converter | 12 bits, 3.3 V reference, **truncating** (code = ⌊V/LSB⌋), LSB = 3.3/4096 V | 2026-10-08 (D1·010 card 1 note; D1·080's SAR) |
+| An average of codes | plus ½ LSB (a truncated code stands for the middle of its step); without it every average reads half an LSB low | D2·040, 2026-12-22 |
 | ADC input | R_on 1 kΩ, C_s 10 pF, 1 µs window, 1 µs of conversion unless the card says otherwise; the capacitor starts at the previous channel's voltage (0 V when unstated) and keeps its charge | D1·010, D1·070 |
 | Settling to ½ LSB | (N + 1)·ln 2 time constants for a **full-scale** step; N·ln 2 for a half-scale step | D1·070 review, 2026-10-20 |
 
