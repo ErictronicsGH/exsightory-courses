@@ -21,18 +21,18 @@ The AC pass, between the sensor and the conditioning. Yesterday ended on ground,
 1. **Every connection is a circuit you added** — Every measurement connection — the probe, the cable, the leads — is a circuit you have added to the one you are measuring, and it acts on the signal.
 2. **Impedance has R, L and C — and so does the wiring** — Impedance is the effective opposition a circuit presents to a changing electrical signal, and it can involve resistance, inductance and capacitance.
 3. **Probe compensation is a frequency-dependent divider** — A probe and the instrument input form a divider whose ratio depends on frequency.
-4. **Cable capacitance loads the node** — A cable's capacitance hangs on the node you measure.
+4. **Cable capacitance loads the node** — A plain cable's capacitance hangs on the node you measure.
 5. **Lead inductance rings on fast transitions** — Lead inductance rings on fast transitions.
 6. **An ideal simulation has no parasitics until you put them there** — All of it is the same story: parasitic C and L that an ideal simulation does not contain until you put them there.
 
 ## What the wall shows
 
-- Every connection is a circuit you added: Figure — a scope screenshot of a square wave with a rounded leading corner, a spike and a few cycles of
+- Every connection is a circuit you added: Figure — two scope pictures of the same 1 kHz square wave: a slow sweep (100 µs/div) with a rounded leading
 - Impedance has R, L and C — and so does the wiring: Draw — a length of wire drawn as a line, then redrawn as what the model says it is: series R, series L,
-- Probe compensation is a frequency-dependent divider: Plot — the ×10 probe and the scope input as a compensated divider: 9 MΩ ∥ C_comp in the
-- Cable capacitance loads the node: Plot — a genuine 0 → 1 edge at a node of source resistance R_s, before and after the cable's capacitance
-- Lead inductance rings on fast transitions: Plot — a fast edge seen through the probe's ground-lead loop: the loop's L with the probe's tip
-- An ideal simulation has no parasitics until you put them there: Draw — the wire-as-RLC drawing from the second card, completed: the node, the probe's tip C and C_comp,
+- Probe compensation is a frequency-dependent divider: Maths Bench — the ×10 probe and the scope input as a compensated divider: 9 MΩ ∥ C_comp in the
+- Cable capacitance loads the node: Maths Bench — a genuine 0 → 1 edge at a node of source resistance R_s, before and after the cable's capacitance
+- Lead inductance rings on fast transitions: Maths Bench — a fast edge seen through the probe's ground-lead loop: the loop's L with the probe's tip
+- An ideal simulation has no parasitics until you put them there: Draw — the wire-as-RLC drawing from the second card, completed, in two states. With the ×10 probe: C_comp
 
 ## Learner actions
 

@@ -212,7 +212,7 @@ feature · 🧩 needs a widget .
 
 | Module | Benches | Status |
 |---|---|---|
-| 010 Parasitics | **Plot: the ×10 probe's step response, with a C<sub>comp</sub>/C<sub>in</sub> slider — under-compensated, flat, over-compensated.** **Figure**: real scope screenshots of each. Plot: lead-inductance ringing against loop area. On-circuit: the probe class has no tip capacitance and there is no scope. | ✅ · live circuit 🔧 |
+| 010 Parasitics | **Maths: the ×10 probe's step response, with the compensation ratio on a slider — under-compensated, flat, over-compensated**; the edge behind a cable's C; the ringing against the lead's length. **Figure**: two simulated scope pictures. **Draw**: the wire and the probe as R, L and C. On-circuit: the probe class has no tip capacitance and there is no scope. | asked of Benches · live circuit 🔧 |
 | 020 AC conditioning and aliasing | **Plot: a true sine and its sampled staircase `sin(2πf·floor(t·fs)/fs)`, with f and fs sliders and `animate` sweeping f.** Plot: apparent frequency against true frequency (the fold). Plot: biasing — the waveform, an offset slider, and the ADC's limits as markers. **Equation**: the anti-alias filter's attenuation in dB, against frequency. **Draw**: the folding diagram. Live sampled dots or a spectrum: widget. | ✅ · dots/FFT 🧩 |
 | 030 Sampling instants | **Equation: error = 2πfA·Δt, graphed against f.** Plot: the same signal sampled with fixed and with varying intervals. **Widget**: random jitter against RMS error (the overview's sweep). | ✅ · random sweep 🧩 |
 | 040 True RMS | **Plot: a PWM wave with a duty-cycle slider — true RMS against an average-responding meter's reading.** **Equation**: form factor 1.11, and where it breaks. Plot: v and v² with fill. Electronics DMMs are DC only. | ✅ |

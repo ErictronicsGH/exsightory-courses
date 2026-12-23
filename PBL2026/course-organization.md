@@ -88,7 +88,7 @@ add up to exactly 300 (`scheduledMinutes` in [course.yaml](course.yaml)).
 
 | # | Folder | Module | Start | Min | Path stage | Tool |
 |---|---|---|---|---|---|---|
-| 1 | `010-parasitics` | Parasitic C and L: what probes and wiring add | 12:00 | 35 | path | **Plot** + Figure |
+| 1 | `010-parasitics` | Parasitic C and L: what probes and wiring add | 12:00 | 35 | path | **Maths** + Draw + Figure |
 | 2 | `020-ac-conditioning-and-aliasing` | Conditioning AC for the ADC: bias, aliasing and the anti-alias filter | 12:35 | 45 | conditioning → sampling | Plot + Equation + Draw |
 | — | | *Break* | 13:20 | 15 | | |
 | 3 | `030-sampling-instants` | Sampling instants: timing and jitter | 13:35 | 30 | conversion (when) | Plot + Coding Bench |

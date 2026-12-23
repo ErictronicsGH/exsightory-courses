@@ -1,22 +1,22 @@
 ---
-id: U028
-title: Bench specs for D3·010 — Parasitic C and L: what probes and wiring add
+id: U029
+title: Bench specs for D3·020 — Conditioning AC for the ADC: bias, aliasing and the anti-alias filter
 status: in-progress
 depends_on: [U002, U003]
 refs:
   - .claude/standards/bench-spec-template.md
   - .claude/standards/bench-quality-bar.md
   - .claude/standards/authoring-digest.md
-  - notes/Day03/010-parasitics/en.md
+  - notes/Day03/020-ac-conditioning-and-aliasing/en.md
   - elements-by-section.md
 ---
 
 ## Goal
 
-Write one spec in `bench-work/specs/` for every card of D3·010 (35 min) that shows a bench, so each
+Write one spec in `bench-work/specs/` for every card of D3·020 (45 min) that shows a bench, so each
 activity can be built straight from its file when its bench is ready.
 
-Elements in this module (from elements-by-section.md): Plot Bench ×3, Predict–observe–explain ×3, Draw Bench ×2, Figure Bench ×1, Poll ×1, Checkpoint ×1.
+Elements in this module (from elements-by-section.md): Plot Bench ×4, Predict–observe–explain ×3, Numeric answer ×2, Flash quiz ×2, Equation Bench ×2, Draw Bench ×2, Figure Bench ×1, Analogy ×1, Checkpoint ×1.
 
 ## Acceptance criteria
 
@@ -33,7 +33,6 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
 
 ## Progress
 
-- 2026-12-23: loaded; nothing done yet. U027 is finished and archived.
-- 2026-12-23: crossings listed: nothing owed. Accuracy check A1–A7 run; **F1–F11 open** in `ACCURACY.md`. Brief built and checked (EN, desktop and phone): `bench-work/previews/u028-preview.html` (eleven accuracy points, D1–D5; feedback read with `u028Feedback()`). No spec written, `en.md` unchanged.
-- Sources read as search extracts only, to be read in the original before the specs cite them: Tektronix probe tables (8–13 pF ×10, 100 pF ×1), Huber+Suhner RG-58 (101 pF/m), Teledyne LeCroy ground leads (10–20 nH spring, over 200 nH long lead), the trimmer's place (Teledyne LeCroy, Wikipedia *Test probe*). The 1 nH/mm rule was **not** found in a source yet.
-- **Next:** wait for the owner's choices. Then apply them to `en.md`, sync `transcript.en.md`, `elements-by-section.md` and `course-plan.md` (S70), re-check A1–A7, write the six specs, list them in `bench-work/README.md`, and ask Benches by crossing: D2 one Draw library (×10 / plain cable), D3 three Maths works, D1 the scope pictures.
+- 2026-12-23: loaded; nothing done yet. U028 is finished and archived.
+- **Next:** list the crossings (from the worktree: 2885–2887 went out on 2026-12-23), then run A1–A7 on D3·020 before its brief. Known already: *"this afternoon a meter will show you one"* (l. 373, DAY23-F1), and the module’s own CHECK note: the source figure’s 2.5 V label should be 2.65 V. Its opening picks up from D3·010’s hand-off.
+  Look first at Draw’s `sampling` library (`frequency-folding`, `sample-and-hold-in-the-pin`). The brief’s pattern is `bench-work/previews/u028-preview.html`.

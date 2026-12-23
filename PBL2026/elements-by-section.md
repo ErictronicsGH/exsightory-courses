@@ -25,7 +25,7 @@ Generated from the `<!-- PLAN -->` block of every card in `notes/`. Every card a
 | 2·070 | AC as the quantity: RMS and crest factor | 30 | Animation Bench ×4, Predict–observe–explain ×3, Draw Bench ×1 |
 | 2·080 | Isolation and electrical safety | 35 | Animation Bench ×3, Poll ×2, Numeric answer ×2, Maths Bench ×1, Analogy ×1, Flash quiz ×1, Figure Bench ×1, Predict–observe–explain ×1, Electronics Bench ×1, Circuit predict ×1 |
 | 2·090 | Ground as an impedance: returns, loops and differential sensing | 40 | Animation Bench ×4, Predict–observe–explain ×2, Maths Bench: Graph ×1, Numeric answer ×1, Figure Bench ×1, Checkpoint ×1 |
-| 3·010 | Parasitic C and L: what probes and wiring add | 35 | Plot Bench ×3, Predict–observe–explain ×3, Draw Bench ×2, Figure Bench ×1, Poll ×1, Checkpoint ×1 |
+| 3·010 | Parasitic C and L: what probes and wiring add | 35 | Maths Bench: Graph ×4, Predict–observe–explain ×3, Draw Bench ×2, Figure Bench ×1, Poll ×1, Checkpoint ×1 |
 | 3·020 | Conditioning AC for the ADC: bias, aliasing and the anti-alias filter | 45 | Plot Bench ×4, Predict–observe–explain ×3, Numeric answer ×2, Flash quiz ×2, Equation Bench ×2, Draw Bench ×2, Figure Bench ×1, Analogy ×1, Checkpoint ×1 |
 | 3·030 | Sampling instants: timing and jitter | 30 | Predict–observe–explain ×2, Draw Bench ×1, Plot Bench ×1, Poll ×1, Coding Bench ×1, Equation Bench ×1, Checkpoint ×1 |
 | 3·040 | True RMS on an MCU vs on a meter | 40 | Predict–observe–explain ×3, Plot Bench ×2, Equation Bench ×2, Coding Bench ×1, Numeric answer ×1, Draw Bench ×1, Flash quiz ×1, Figure Bench ×1, Checkpoint ×1 |
@@ -322,16 +322,16 @@ Plus on every card: wall text and **Flow**. Not authored, because the compiler e
 
 ### 3·010 Parasitic C and L: what probes and wiring add · 35 min
 
-**Elements:** Plot Bench ×3, Predict–observe–explain ×3, Draw Bench ×2, Figure Bench ×1, Poll ×1, Checkpoint ×1.
+**Elements:** Maths Bench: Graph ×4, Predict–observe–explain ×3, Draw Bench ×2, Figure Bench ×1, Poll ×1, Checkpoint ×1.
 
 | # | Card | What the wall shows (bench) | Learner action | Also |
 |---|---|---|---|---|
-| 1 | Every connection is a circuit you added | Figure Bench: a scope screenshot of a square wave with a rounded leading corner, a spike and a few cycles of ringing at each… | Poll | S70 |
-| 2 | Impedance has R, L and C — and so does the wiring | Draw Bench: a length of wire drawn as a line, then redrawn as what the model says it is: series R, series L, and C to its … | — |  |
-| 3 | Probe compensation is a frequency-dependent divider | ★ Plot Bench: the ×10 probe and the scope input as a compensated divider: 9 MΩ ∥ C_comp in the tip, 1 MΩ ∥ C_in (input plus … | Predict–observe–explain | Staged fault |
-| 4 | Cable capacitance loads the node | Plot Bench: a genuine 0 → 1 edge at a node of source resistance R_s, before and after the cable's capacitance hangs on it:… | Predict–observe–explain | Staged fault |
-| 5 | Lead inductance rings on fast transitions | Plot Bench: a fast edge seen through the probe's ground-lead loop: the loop's L with the probe's tip capacitance (10 pF) a… | Predict–observe–explain |  |
-| 6 | An ideal simulation has no parasitics until you put them there | Draw Bench: the wire-as-RLC drawing from the second card, completed: the node, the probe's tip C and C_comp, the cable C a… | Checkpoint | S70 |
+| 1 | Every connection is a circuit you added | Figure Bench: `two-sweeps`, two simulated scope pictures of one 1 kHz square wave: a rounded corner on the slow sweep, a spike and ringing on one magnified edge | Poll | S70 |
+| 2 | Impedance has R, L and C — and so does the wiring | Draw Bench + Maths Bench: `wire-as-rlc`, a wire redrawn as series R, series L and C to its surroundings; then the graph `wiring-reactance` | — |  |
+| 3 | Probe compensation is a frequency-dependent divider | ★ Maths Bench: the graph `probe-compensation`, a ×10 probe (9 MΩ ∥ C_comp) into 1 MΩ ∥ 90 pF, under-compensated, flat and over-compensated | Predict–observe–explain | Staged fault |
+| 4 | Cable capacitance loads the node | Maths Bench: the graph `cable-edge`, a genuine edge before and after a plain cable's 100 pF; then the ADC pin's codes, 1759 → 1659 with a ×10 probe | Predict–observe–explain | Staged fault |
+| 5 | Lead inductance rings on fast transitions | Maths Bench: the graph `lead-ringing`, a fast edge through the ground-lead loop, from a spring tip to 30 cm of lead | Predict–observe–explain |  |
+| 6 | An ideal simulation has no parasitics until you put them there | Draw Bench: `probe-parasitics` in two states, the ×10 probe and a plain cable, each part tagged with what it did | Checkpoint | S70 |
 
 ### 3·020 Conditioning AC for the ADC: bias, aliasing and the anti-alias filter · 45 min
 

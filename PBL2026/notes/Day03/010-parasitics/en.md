@@ -12,8 +12,8 @@ concepts: [parasitics]
 <!-- PATH: QUANTITY → SENSOR → SOURCE & LOADING →[ PROBES & WIRING ]→ CONDITIONING → ADC INPUT → … → NUMBER
      AC pass, still on the path between sensor and converter: what the connections themselves add,
      beside ground (Day 2 · 090).
-     TOOL: Plot (centrepiece: the ×10 probe as a compensated divider; the cable-C edge; lead-L ringing) · Equation
-           (reactance of the wiring against f) · Draw (a wire redrawn as R, L and C) · Figure (scope screenshot, asset).
+     TOOL: Maths Bench (centrepiece: the ×10 probe as a compensated divider; the cable-C edge; lead-L ringing; the
+           reactance of the wiring against f) · Draw (a wire redrawn as R, L and C) · Figure (two simulated scope pictures).
            Electronics, ideal on-circuit version: needs a square/step source, a scope, probe tip and C_comp, cable C and
            an inductor class.
      SOURCES: training-overview.md Day 2 Module 2 and "Everything here is simulated";
@@ -25,18 +25,19 @@ Every measurement connection — the probe, the cable, the leads — is a circui
 one you are measuring, and it acts on the signal.
 
 <!-- PLAN
-SHOW     Figure — a scope screenshot of a square wave with a rounded leading corner, a spike and a few cycles of
-         ringing at each edge; nothing labelled. Drive: put it up during the cold open; spotlight the corner, then
-         the ringing; leave it on while the room's answers are sorted.
+SHOW     Figure — two scope pictures of the same 1 kHz square wave: a slow sweep (100 µs/div) with a rounded leading
+         corner, and one edge magnified (10 ns/div) with a spike and a few cycles of ringing; nothing labelled but
+         the sweeps and "simulated". Drive: put them up during the cold open; spotlight the corner, then
+         the ringing; leave them on while the room's answers are sorted.
          Look for: the motivates question made visible — is that shape in the circuit, or did we bring it?
-         Status: needs asset: scope screenshot of a 1 kHz square through a mis-compensated ×10 probe with a
-                 15 cm ground lead
+         Status: needs Figure: `two-sweeps`, computed from the models of the third and fifth cards (r = 0.5, 15 cm
+                 ground lead); a real capture can replace it later
 ASK      poll (after the statement) — "When you clip a probe onto a node, what have you added to the circuit?"
          options: nothing that matters | a resistance | a capacitance | an inductance | a small circuit of all three
          reveal: none; the answers are sorted live into "resistance", "capacitance" and "inductance" and stay on
                  the wall for the module
          depth: understand    practice: asking questions
-SEED     plants S70 — "Keep this list. By the end of the hour every word on it will have a waveform next to it."
+SEED     plants S70 — "Keep this list. By the end of this module every word on it will have a waveform next to it."
 -->
 
 <!-- FILLED 2026-10-07: drafted from training-overview Day 2 Module 2; tutor to review.
@@ -44,11 +45,11 @@ SEED     plants S70 — "Keep this list. By the end of the hour every word on it
 
 ```flow
 Yesterday we finished on ground, and we found that the copper we think of as "zero" is an impedance with
-current flowing in it. This morning we stay on the path a little longer, because ground is not the only
+current flowing in it. Today we stay on the path a little longer, because ground is not the only
 wire in the measurement.
 
-[[demo]] The scope screenshot. A square wave as the screen shows it: a rounded corner here, a spike there, a
-few cycles of ringing after every edge.
+[[demo]] Two scope pictures of the same square wave. On the slow sweep, a rounded corner. Zoom in on one
+edge: a spike, and a few cycles of ringing.
 
 Is that shape in the circuit? Or did we bring it with us when we connected the probe?
 
@@ -57,10 +58,10 @@ Is that shape in the circuit? Or did we bring it with us when we connected the p
 [[pause]]
 
 Let me sort what you said into three columns: **resistance**, **capacitance** and **inductance**. This list
-stays on the screen. By the end of the hour, every word on it will have a waveform next to it.
+stays on the screen. By the end of this module, every word on it will have a waveform next to it.
 
 One thing to say plainly to the room: we are not going to teach you to operate an oscilloscope.
-Triggering, volts per division and the probe's attenuation switch are instrument controls, and there is
+Triggering, volts per division and telling the scope which probe is on are instrument controls, and there is
 nothing to simulate in them. What we keep is the part that is a circuit: probe compensation, cable
 capacitance and lead inductance. Today we put all of them on the benches, where you can move them yourself.
 ```
@@ -70,18 +71,19 @@ capacitance and lead inductance. Today we put all of them on the benches, where 
 ## Impedance has R, L and C — and so does the wiring
 
 Impedance is the effective opposition a circuit presents to a changing electrical signal, and it can
-involve resistance, inductance and capacitance. With DC only the resistance showed. Once the signal
+involve resistance, inductance and capacitance. With a steady signal only the resistance shows. Once the signal
 moves, the wiring's L and C take part too.
 
 <!-- PLAN
 SHOW     Draw — a length of wire drawn as a line, then redrawn as what the model says it is: series R, series L,
          and C to its surroundings (dashed, to a ground plane); then the same three drawn into a probe and its
-         cable. Drive: one element per sentence of the Flow — R first ("all DC ever showed us"), then L, then C.
-         Then Equation — X_L = 2πfL and X_C = 1/(2πfC), graphed against f (10 Hz → 100 MHz), with L and C as
-         sliders (defaults 150 nH, 100 pF).
-         Look for: at DC the two reactances are 0 and ∞ and drop out of the circuit, which is why Day 1 never saw
-         them; 100 pF is about 1.6 kΩ at 1 MHz, low enough to load a divider of the size we built on Day 1.
-         Status: needs Draw: wire-as-RLC (wire → R, L, C → probe + cable); Equation ready
+         cable. Drive: one element per sentence of the Flow — R first ("all a steady signal shows"), then L, then C.
+         Then Maths Bench — X_L = 2πfL and X_C = 1/(2πfC), graphed against f (10 Hz → 100 MHz), with L and C as
+         sliders side by side (defaults 150 nH, 100 pF), and f (1 MHz).
+         Look for: at DC the two reactances are 0 and ∞ and drop out of the circuit, which is why the DC pass met
+         them only where something switched (the ADC's sampling capacitor, the bus's edges); 100 pF is about 1.6 kΩ at 1 MHz, low enough to load a divider of the size we built on Day 1.
+         Status: Draw's `wire-as-rlc` (wire → R, L, C) and `probe-parasitics` (probe + cable) exist · needs Maths Bench: the graph
+                 `wiring-reactance`
 -->
 
 ```flow
@@ -89,7 +91,8 @@ On Day 1 we met loading. Every signal source has an **output impedance**. Impeda
 opposition a circuit presents to a changing electrical signal and can involve **resistance, inductance
 and capacitance**.
 
-On the DC pass we only ever needed the resistance, because nothing was changing. Now the signal moves,
+On the DC pass we mostly needed the resistance, because the quantity held still. Capacitance showed only
+where something switched: the ADC's sampling capacitor, the edges on the bus. Now the signal moves,
 and the inductance and capacitance of the wiring are no longer invisible.
 ```
 
@@ -102,17 +105,17 @@ it is flat; under-compensated or over-compensated, the waveform on the screen is
 doing, not the circuit's.
 
 <!-- PLAN
-SHOW (centrepiece) Plot — the ×10 probe and the scope input as a compensated divider: 9 MΩ ∥ C_comp in the
-         tip, 1 MΩ ∥ C_in (input plus cable, a few tens of pF; the plot uses 20 pF as an example) at the instrument, driven by a 1 kHz square. One curve, the trace
-         as displayed (×10 restored): sq(t)·[1 + 2(a − 1)·exp(−mod(t, T/2)/τ)], with
-         sq = 2·step(T/2 − mod(t, T)) − 1, a = 10r/(r + 9), τ ≈ 20 µs (held fixed; it moves a little with C_comp),
+SHOW (centrepiece) Maths Bench — the ×10 probe and the scope input as a compensated divider: 9 MΩ ∥ C_comp in the
+         tip, 1 MΩ ∥ C_in (input plus cable, 90 pF as an example) at the instrument, driven by a 1 kHz square. One
+         curve, the trace as displayed (×10 restored): sq(t)·[1 + 2(a − 1)·exp(−mod(t, T/2)/τ)/(1 + exp(−T/(2τ)))],
+         with sq = 2·step(T/2 − mod(t, T)) − 1, a = 10r/(r + 9), τ = 0.9 MΩ·C_in·(1 + r/9) (90 µs at r = 1),
          and the slider r = R_tip·C_comp / (R_in·C_in), from 0.3 to 3, flat at 1.
          Drive: open on three still copies at r = 0.5, 1 and 2, unlabelled (A, B, C) for the ASK; reveal by
          dragging r slowly 0.5 → 1 → 2 on one curve; finish with animate on r, bounce.
          Look for: the edge is set by the capacitor ratio and the flat top by the resistor ratio, and only at
-         r = 1 do they agree. At r = 2 the edge jumps to about 2.6× the settled level and droops back; at
+         r = 1 do they agree (C_comp 10 pF; the node then sees 9 pF). At r = 2 the edge jumps to about 2.6× the settled level and droops back; at
          r = 0.5 it starts near zero and creeps up.
-         Status: ready. Ideal on-circuit version → needs Electronics: square-wave source, oscilloscope instrument
+         Status: needs Maths Bench: the graph `probe-compensation`. Ideal on-circuit version → needs Electronics: square-wave source, oscilloscope instrument
                  with C_in, probe class with tip capacitance and a C_comp trimmer dial (probe-x10 today has only
                  r_series), transient solve. Optional needs asset: real scope screenshots of the three cases for a
                  Figure compare.
@@ -122,7 +125,7 @@ ASK      poe (after the statement) — "One of these is flat. Which one? And wha
                   C's too small | A is flat; B and C are over-compensated | C is flat; its spike is the circuit's
                   own overshoot
          answer: B is flat; A's C_comp is too small and C's too large
-         reveal: drag r from 1 to 2 on the Plot — the spike and droop of C grow out of the flat trace; drag to 0.5
+         reveal: drag r from 1 to 2 on the graph — the spike and droop of C grow out of the flat trace; drag to 0.5
                  and A's rounded corner appears
          explain: the capacitive half of the divider sets how much of a fast edge gets through and the resistive
                   half sets where it settles, so a large C_comp passes the edge at more than a tenth and then
@@ -141,15 +144,17 @@ Start with the probe itself. A ×10 probe is not just a wire with a clip on it. 
 resistor, and at the other end of the cable is the instrument's input, 1 MΩ. Nine parts to one: that is where
 the ×10 comes from.
 
-But the instrument's input also has capacitance, and so does the cable: a few tens of picofarads together. So
-the probe carries a small adjustable capacitor as well, C_comp. Now there are two dividers on top of each
-other, a resistive one and a capacitive one.
+But the instrument's input also has capacitance, and so does the cable: the best part of a hundred
+picofarads together. So the probe carries a small adjustable capacitor as well, C_comp. Now there are two
+dividers on top of each other, a resistive one and a capacitive one.
 
 For a slow signal, the resistors decide the ratio. For a fast edge, the capacitors decide it. When the two
-ratios agree, every frequency is divided by exactly ten, and the probe is flat. That adjustment is called
-**compensation**, and it is what the little screw on the probe is for.
+ratios agree, every frequency is divided by ten, up to the probe's own limits, and the probe is flat. That
+adjustment is called **compensation**, and it is what the little screw on the probe is for. In our model it
+sits in the tip, across the nine megohms. On many probes the screw is at the scope end and works the other way
+round, but the aim is the same: make the two ratios agree.
 
-[[demo]] Plot Bench — the three responses, unlabelled.
+[[demo]] Maths Bench — the three responses, unlabelled.
 
 [[ask]] One of these is flat. Which one? And what is wrong with the other two?
 
@@ -157,7 +162,7 @@ ratios agree, every frequency is divided by exactly ten, and the probe is flat. 
 
 [[reveal]] Step the compensation capacitor through its three settings and name each trace.
 
-On the Plot bench the same divider has the compensation ratio as a slider. At 1, the trace is flat: that is B.
+On the Maths Bench the same divider has the compensation ratio as a slider. At 1, the trace is flat: that is B.
 Drag it up to 2, and a spike and a droop grow out of the flat trace: that is C, over-compensated. Drag it down
 to 0.5, and the edge starts low and creeps up to its level: that is A, under-compensated.
 
@@ -174,32 +179,34 @@ off one that it does.
 
 ## Cable capacitance loads the node
 
-A cable's capacitance hangs on the node you measure. It loads that node and slows genuine edges, so a
+A plain cable's capacitance hangs on the node you measure. It loads that node and slows genuine edges, so a
 fast edge in the circuit arrives slower at the instrument.
 
 <!-- PLAN
-SHOW     Plot — a genuine 0 → 1 edge at a node of source resistance R_s, before and after the cable's capacitance
+SHOW     Maths Bench — a genuine 0 → 1 edge at a node of source resistance R_s, before and after the cable's capacitance
          hangs on it: v = 1 − exp(−t/(R_s·C)), the ideal step dashed; R_s (100 Ω → 100 kΩ, default 10 kΩ) and
-         C (0 → 300 pF, default 100 pF, about a metre of coax) as sliders; markers at 10 % and 90 %.
+         C (0 → 300 pF, default 100 pF, about a metre of plain coax; 9 pF for a ×10 probe) as sliders; markers at
+         10 % and 90 %. Beside it, a small table of codes for the ADC pin, at the last paragraph.
          Drive: C = 0 (the ideal edge), then C = 100 pF; then R_s from 100 Ω to 10 kΩ to 100 kΩ.
          Look for: t_r = 2.2·R_s·C — 22 ns behind a 100 Ω driver, 2.2 µs behind a 10 kΩ divider, 22 µs behind
          100 kΩ. The same cable is harmless on a stiff node and dominant on a high-impedance one: Day 1's loading,
-         now with time in it. Then the ADC-pin case, told over the same plot: a probe on a high-impedance divider
-         feeding the ADC adds its C to the charge the sampling capacitor draws on and its R to the divider's
-         load, so the code can move when the probe goes on.
-         Status: ready. Ideal on-circuit version → needs Electronics: step/square source, a scope with a time
+         now with time in it. A ×10 probe leaves 9 pF on the node: 0.20 µs behind 10 kΩ. Then the ADC-pin case,
+         in the table: Day 1's 100 k divider, two channels in turn, the other at 0 V, a 1 µs window: code 1759 with
+         nothing on the pin, 1659 with a ×10 probe (9 pF, 10 MΩ), 2047 fully settled. The probe's R loads the
+         divider, and its C shares its charge with the sampling capacitor and has to be refilled.
+         Status: needs Maths Bench: the graph `cable-edge` and its table. Ideal on-circuit version → needs Electronics: step/square source, a scope with a time
                  trace, cable capacitance on a net class or a probe-cable C parameter; the ADC-pin case also needs
                  the switch and sampling capacitor of the Day 1 · 070 ADC input.
 ASK      poe (after the statement) — "I am going to add the cable's capacitance to this node. What happens to the
          genuine edge?"
          options: nothing — the cable only carries it | it arrives slower | it arrives faster, with overshoot |
                   it arrives later, with the same shape      answer: it arrives slower
-         reveal: raise C from 0 to 100 pF on the Plot; then raise R_s and watch the edge stretch further
+         reveal: raise C from 0 to 100 pF on the graph; then raise R_s and watch the edge stretch further
          explain: the cable's capacitance has to be charged through the node's own source resistance, so the edge
                   takes a time set by their product, about 2.2·R_s·C from 10 % to 90 %.
          depth: understand    practice: developing models
-FAULT    "the reading is right only while the probe is on the ADC pin" — the probe's capacitance helps a
-         high-impedance source charge the sampling capacitor (Day 1 · 070); take the probe off and the code drops.
+FAULT    "the code moves when the probe touches the ADC pin" — the probe loads a high-impedance divider and shares
+         its charge with the sampling capacitor (Day 1 · 070): 1759 becomes 1659, and neither is the settled 2047.
 -->
 
 <!-- FILLED 2026-10-07: drafted from training-overview Day 2 Module 2 (Demo #6, ADC-pin probing) and standard practice; tutor to review.
@@ -207,9 +214,10 @@ FAULT    "the reading is right only while the probe is on the ADC pin" — the p
 
 ```flow
 The probe is not the only thing with capacitance. The cable that carries the signal to the instrument has
-it too, typically around 100 pF for a metre of coax. And it hangs straight on the node you are measuring.
+it too, typically around 100 pF for a metre of coax. Connect with a plain cable, or with the probe switched to
+×1, and all of it hangs straight on the node. A ×10 probe keeps most of it off: the node sees only about ten.
 
-[[demo]] Plot — a genuine edge at a node whose source resistance is 10 kΩ, about what one of our Day 1
+[[demo]] Maths Bench — a genuine edge at a node whose source resistance is 10 kΩ, about what one of our Day 1
 dividers looks like from outside. The dashed line is the ideal edge. Cable capacitance: zero, for now.
 
 [[ask]] I am going to add the cable's capacitance to this node. What happens to the genuine edge?
@@ -228,9 +236,10 @@ Now change only the source. Behind 100 Ω, the same cable costs 22 ns, and you w
 node. That is Day 1's loading again, with time in it.
 
 One case deserves its own sentence: the ADC pin. Our high-impedance divider feeds a sampling capacitor it can
-barely charge in time. Clip a probe on that pin, and the probe's capacitance becomes a small reservoir for the
-sampling capacitor to draw on, while its resistance loads the divider. So the code can change when the probe
-goes on. The probe on the ADC input is part of the circuit at that pin.
+barely charge in time. Clip a probe on that pin, and the probe's resistance loads the divider, while its
+capacitance shares its charge with the sampling capacitor and then has to be refilled through the same high
+impedance. So the code changes when the probe goes on. With our 100 k divider and a ×10 probe it drops from
+about 1760 to about 1660. The probe on the ADC input is part of the circuit at that pin.
 ```
 
 ***
@@ -241,14 +250,15 @@ Lead inductance rings on fast transitions. The area of the loop the leads enclos
 sweep.
 
 <!-- PLAN
-SHOW     Plot — a fast edge seen through the probe's ground-lead loop: the loop's L with the probe's tip
+SHOW     Maths Bench — a fast edge seen through the probe's ground-lead loop: the loop's L with the probe's tip
          capacitance (10 pF) and a small damping R (20 Ω): v = 1 − exp(−αt)·[cos(ω_d·t) + (α/ω_d)·sin(ω_d·t)],
          α = R/(2L), ω_d = √(1/(LC) − α²). The slider is L, labelled by loop: spring tip ≈ 15 nH, 15 cm ground
-         lead ≈ 150 nH, 30 cm ≈ 300 nH (roughly 1 nH per mm of lead). Drive: spring tip first, then animate L up
+         lead ≈ 150 nH, 30 cm ≈ 300 nH (roughly 1 nH per mm of lead), the lead drawn beside the graph to its
+         relative length; "ideal step, ideal scope" on the graph. Drive: spring tip first, then animate L up
          to the long lead.
-         Look for: the ring frequency 1/(2π√(LC)) falls, about 410 MHz → 130 MHz, and the ringing swings further
-         and lasts longer, because the damping ratio (R/2)·√(C/L) falls as L grows (0.26 → 0.08).
-         Status: ready. Ideal on-circuit version → needs Electronics: inductor class, a ground-lead L on the
+         Look for: the ring frequency 1/(2π√(LC)) falls, about 400 → 130 → 92 MHz, and the ringing swings further
+         and lasts longer, because the damping ratio (R/2)·√(C/L) falls as L grows (0.26 → 0.08 → 0.06).
+         Status: needs Maths Bench: the graph `lead-ringing`. Ideal on-circuit version → needs Electronics: inductor class, a ground-lead L on the
                  probe set by loop area, fast step source, scope.
 ASK      poe (after the statement) — "As the loop area grows, which way does the ringing move?"
          options: higher in frequency, and it dies sooner | lower in frequency, and it lasts longer | unchanged — it
@@ -269,7 +279,7 @@ encloses a loop, and a loop has inductance: as a rough guide, about a nanohenry 
 That inductance sits in series with the probe's tip capacitance, typically around 10 pF. An inductor and a
 capacitor together make a resonant circuit, and a fast edge sets it ringing.
 
-[[demo]] Plot — a fast edge seen through the loop, starting with a spring tip to ground: about 15 nH.
+[[demo]] Maths Bench — a fast edge seen through the loop, starting with a spring tip to ground: about 15 nH.
 
 [[ask]] As the loop area grows, which way does the ringing move?
 
@@ -280,12 +290,14 @@ capacitor together make a resonant circuit, and a fast edge sets it ringing.
 From the spring tip, to a 15 cm lead, to 30 cm.
 
 [[reveal]] The ringing drops in frequency, swings further and lasts longer. Its frequency is 1 / (2π√(LC)):
-about 410 MHz with the spring tip, about 130 MHz with 15 cm of lead. More area, more L, a lower frequency.
-And the same small resistance damps a larger L less, so the ringing dies more slowly.
+about 400 MHz with the spring tip, about 130 MHz with 15 cm of lead. A longer lead makes a bigger loop: more
+area, more L, a lower frequency. And the same small resistance damps a larger L less, so the ringing dies
+more slowly.
 
 So when a fast edge rings at a hundred-odd megahertz, the first question is not about the circuit. It is: how
 long is my ground lead? The fix is a small loop: the spring tip, or a ground connection right beside the point
-you are probing.
+you are probing. And that clip goes to ground and nowhere else: on most bench scopes it is wired straight to
+mains earth.
 ```
 
 ***
@@ -296,14 +308,14 @@ All of it is the same story: parasitic C and L that an ideal simulation does not
 put them there. The model shows what you measure only when it contains what you connected.
 
 <!-- PLAN
-SHOW     Draw — the wire-as-RLC drawing from the second card, completed: the node, the probe's tip C and C_comp,
-         the cable C and the ground-lead L, each tagged with the waveform it produced (corner or spike, slow edge,
-         ringing). Drive: one tag per item as the room reads its list back.
-         Status: needs Draw: wire-as-RLC, final state with tags
+SHOW     Draw — the wire-as-RLC drawing from the second card, completed, in two states. With the ×10 probe: C_comp
+         against the cable and input C (corner or spike), the 9 MΩ and 1 MΩ (where the flat top settles) and the
+         ground-lead L (ringing). With a plain cable: its C on the node (slow edge). Each tagged with what it did. Drive: one tag per item as the room reads its list back.
+         Status: Draw's `probe-parasitics` exists; needs its trimmer in the tip and a plain-cable state
 ASK      checkpoint (after the statement) — "List the parasitic elements you added to your ideal model, and what
          each one did to the waveform."
-         items: C_comp against the instrument's C → edge shape, rounded or spiked | cable C against the node's
-                source resistance → slower edge, t_r ≈ 2.2·R_s·C | ground-lead L with the tip C → ringing, lower and
+         items: the probe's 9 MΩ and 1 MΩ → where the flat top settles | C_comp against the instrument's C → edge
+                shape, rounded or spiked | a plain cable's C against the node's source resistance → slower edge, t_r ≈ 2.2·R_s·C | ground-lead L with the tip C → ringing, lower and
                 longer as the loop grows | the probe on the ADC pin → a different code at that pin
          depth: understand    practice: developing models
 HARVEST  S70 — "Here is the list you made at the start. Capacitance, inductance, resistance — each one now has a
@@ -324,9 +336,9 @@ waveform.
 
 [[pause]]
 
-The compensation capacitor decided the shape of the edge. The cable capacitance, against the node's source
-resistance, decided how fast it could rise. The ground-lead inductance, against the tip capacitance, rang.
-And at the ADC pin, the probe changed the reading it was there to observe.
+The probe's resistors decided where the flat top settled. The compensation capacitor decided the shape of the
+edge. The plain cable's capacitance, against the node's source resistance, decided how fast it could rise. The
+ground-lead inductance, against the tip capacitance, rang. And at the ADC pin, the probe changed the reading it was there to observe.
 
 It is all the same story. An ideal simulation of your circuit contains none of these until you put them
 there. The model shows what you measure only when it contains what you connected.

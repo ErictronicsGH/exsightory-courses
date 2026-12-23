@@ -175,7 +175,7 @@ Day 1, S50 for Day 2, S70 for Day 3), and list them in their report.
 | **2·070** AC as the quantity: RMS and crest factor | Animation — two resistors heated equally, one on AC, one on DC; then v, v², its mean and the root | 3 poe | 3 understand |
 | **2·080** Isolation and electrical safety | Electronics — `overpower` (existing): V1 across R1 (470 Ω) in series with R2 (2.2 kΩ), | 2 poll, 2 numeric, 1 flash, 1 poe, 1 circuit | 3 understand, 3 use, 1 create |
 | **2·090** Ground as an impedance: returns, loops and differential sensing | Maths Bench + Animation — Graph first: 2 A × 10 mΩ = 20 mV; 1 LSB = 3.3 V / 4096 ≈ | 2 poe, 1 numeric, 1 checkpoint | 3 understand, 1 use |
-| **3·010** Parasitic C and L: what probes and wiring add | Plot — the ×10 probe and the scope input as a compensated divider: 9 MΩ ∥ C_comp in the | 3 poe, 1 poll, 1 checkpoint | 5 understand |
+| **3·010** Parasitic C and L: what probes and wiring add | Maths Bench — the ×10 probe and the scope input as a compensated divider: 9 MΩ ∥ C_comp in the | 3 poe, 1 poll, 1 checkpoint | 5 understand |
 | **3·020** Conditioning AC for the ADC: bias, aliasing and the anti-alias filter | Plot — a true sine sin(2π·f·t) (thin), its sampled-and-held staircase sin(2π·f·floor(t·fs)/fs), | 3 poe, 2 numeric, 2 flash, 1 checkpoint | 4 use, 3 understand, 1 create |
 | **3·030** Sampling instants: timing and jitter | Plot — a 50 Hz, 1 V sine sampled at fs = 2 kHz, two staircases: at the intended instants, | 2 poe, 1 poll, 1 checkpoint | 3 understand, 1 create |
 | **3·040** True RMS on an MCU vs on a meter | Plot — a 0/V PWM wave (V = 1) in two views. Top: the waveform over two periods, | 3 poe, 1 numeric, 1 flash, 1 checkpoint | 4 understand, 2 use |
@@ -283,7 +283,7 @@ New fixtures to build from **existing** parts: `level-shift`, `open-drain-bus`, 
 - **Day 2:** wired-AND; the calibration chain (the optocoupler barrier, the barrier positions and the ground loop went to the
   Animation Bench, owner 2026-12-23).
 - **Day 3:**
-  - the wire as R, L and C (two states);
+  - the wire as R, L and C, and the probe's parasitics (two states): drawn, in Draw's `circuit-ideas`;
   - the aliasing fold;
   - the anti-alias filter chain;
   - the capstone's voltage and current paths;
@@ -315,8 +315,8 @@ New fixtures to build from **existing** parts: `level-shift`, `open-drain-bus`, 
   - the ADS1115 (TI SBAS444) and INA226 (TI SBOS547);
   - a datasheet showing input bandwidth against sample rate;
   - a true-RMS AC meter specification.
-- **Photos and screenshots:** a DMM front panel and its spec page; meter CAT labels; scope screenshots
-  of probe compensation (under, flat, over).
+- **Photos and screenshots:** a DMM front panel and its spec page; meter CAT labels. Optional: real scope
+  captures of probe compensation (D3·010 uses simulated ones, owner 2026-12-23).
 - **SVGs:**
   - the nine-point checklist and the one-page course checklist;
   - SPI, and the I²C byte with ACK;
