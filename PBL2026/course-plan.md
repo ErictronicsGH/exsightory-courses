@@ -280,8 +280,8 @@ New fixtures to build from **existing** parts: `level-shift`, `open-drain-bus`, 
 - **Day 1:** the eye laid over the path; a redraw of `image-3.png`; the pressure → voltage chain; the
   five defences; four targets (accuracy vs precision); the Thévenin redraw; the S/H inside the pin with
   its timing; the mux timeline; a 4-bit SAR search.
-- **Day 2:** wired-AND; the calibration chain; the optocoupler barrier; three barrier positions; the
-  ground loop.
+- **Day 2:** wired-AND; the calibration chain; the ground loop (the optocoupler barrier and the barrier positions went to the
+  Animation Bench, owner 2026-12-23).
 - **Day 3:**
   - the wire as R, L and C (two states);
   - the aliasing fold;

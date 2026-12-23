@@ -2,37 +2,42 @@
 targetMinutes: 35
 motivates: The quantity we want is on the mains — how do we get a measurement out of it without bringing the mains, or its dangers, along with it?
 objectives:
-  - Explain that what injures is the current path through the body, not voltage alone, and choose a meter by its CAT rating, not just its voltage.
+  - Explain that what a shock does depends on the current, its path through the body and how long it lasts, not on voltage alone, and choose a meter by its CAT rating, not just its voltage.
   - Explain galvanic isolation as information crossing while the electrical path does not, tell it apart from buffering, and say where it belongs in a measurement system.
-  - Predict where a component driven past its rated dissipation will fail.
+  - Predict which component passes its rated dissipation first, and at what supply voltage.
 concepts: [isolation]
 ---
 
 # Isolation and electrical safety
 
 <!-- PATH: [ QUANTITY → **SENSOR at the mains** → … ]  — getting at the AC quantity safely.
-     TOOL: Discussion-led — say so to the room. Electronics (centrepiece: `overpower`, existing) · Equation
-           (body current = voltage / path resistance) · Draw (optocoupler across a barrier; the AC meter's
-           chain with three barrier positions) · Figure (CAT locations, meter labels, the transient table).
+     TOOL: Discussion-led — say so to the room. Electronics (centrepiece: `overpower`, existing) · Maths Bench
+           (body current = voltage / path resistance) · Animation Bench (optocoupler across a barrier; buffer or
+           isolator; the AC meter's chain with four barrier positions) · Figure (CAT locations, meter labels, the transient table).
      SOURCES: transcripts/Chapter 03 - Signal conditioning.md "Isolation"; AC_Metering_System_Simulation_Project.md
               §9 (isolation as a conceptual system boundary); training-overview.md Day 3 Module 4. -->
 
 ## What actually injures?
 
-What injures is the current path through the body, not voltage alone.
+What a shock does depends on the current, its path through the body and how long it lasts, not on
+voltage alone.
 
 <!-- PLAN
-SHOW     Equation — body current = V / R_path, with V and R_path on dials, and a Figure beside it of two paths
-         through the body (hand to hand, hand to foot). Worked examples, stated as illustrative: 12 V across
-         roughly 100 kΩ of dry skin → 0.12 mA; 230 V across roughly 1 kΩ, wet hands and good contact →
-         230 mA. Drive: same voltage, R_path from dry to wet; same R_path, voltage from 12 V to 230 V.
-         Look for: the current, not the voltage, being the thing that changes by a factor of a thousand.
-         Status: ready (Equation) · needs asset: body-path Figure (ours to draw); any physiological threshold
-                 shown on the wall to be taken from IEC 60479-1 and cited, never from memory
+SHOW     Maths Bench — body current = V / R_path, four fixed cases on one logarithmic current scale, and beside it
+         two paths through the body (hand to hand, hand to foot). Worked examples, stated as illustrative: 12 V
+         across roughly 100 kΩ of dry skin → 0.12 mA; 12 V across roughly 1 kΩ, wet hands and good contact →
+         12 mA; 230 V across roughly 1 kΩ → 230 mA; 230 V across dry skin that has broken down, 1,350 Ω → about
+         170 mA. Never 230 V with 100 kΩ: the skin does not hold. Drive: same voltage, the path from dry to wet;
+         same path, the voltage from 12 V to 230 V; then dry skin at 230 V.
+         Look for: the current changing 100 times from the path alone, 19 from the voltage alone, nearly 2,000
+         together.
+         Status: needs Maths Bench: the four cases with the body paths; no physiological threshold on the wall
+                 until it is taken from IEC 60479-1 and cited, never from memory
 ASK      poll (before the statement) — "Which is dangerous: high voltage, or high current?"
          options: High voltage | High current | Both | Neither on its own
-         explain: The room argues it first; the Equation then shows that voltage only decides how hard a path
-         is pushed, and the path's resistance decides the current.
+         explain: The room argues it first; the scene then shows that voltage decides how hard a path is
+         pushed and the path's resistance decides the current, and that at mains voltage the skin's resistance
+         falls too.
          depth: understand    practice: arguing from evidence
 ANALOGY  A car battery: twelve volts that can push a few hundred amps into a starter motor and almost nothing
          through dry hands, because the hands are a high-resistance path. It breaks the moment the path
@@ -43,9 +48,9 @@ ANALOGY  A car battery: twelve volts that can push a few hundred amps into a sta
 <!-- FILLED 2026-10-07: drafted from training-overview Day 3 Module 4; standard electrical-safety practice (body-resistance figures illustrative only); tutor to review -->
 
 ```flow
-I want to say one thing before we start. Every module in this course has a simulation behind it,
-except this one. Electrical safety cannot honestly be simulated, and I am not going to pretend
-otherwise. This module is a discussion. It is in the course because leaving it out of a measurement
+I want to say one thing before we start. Almost everything in this course has a simulation behind it.
+A person being shocked cannot honestly be simulated, and I am not going to pretend otherwise. So this
+module is mostly a discussion. It is in the course because leaving it out of a measurement
 course would be worse than teaching it without a demo.
 
 [[ask]] So let us start with a question you have probably answered before without thinking. Which is
@@ -62,12 +67,13 @@ changes by something like a hundred times. The body's resistance varies enormous
 numbers as illustrations, never as safe limits.
 
 Twelve volts across roughly 100 kΩ of dry skin is about a tenth of a milliamp; you would not feel it.
-230 V across roughly 1 kΩ with wet hands is around 230 mA. Currents of only a few tens of milliamps
-across the chest can upset the heart's rhythm.
+230 V across roughly 1 kΩ with wet hands is around 230 mA. And do not count on dry skin at mains
+voltage: it breaks down, and the resistance falls to a thousand ohms or so. Currents of only a few tens
+of milliamps across the chest, for a second or more, can upset the heart's rhythm.
 
 A car battery shows it well. Twelve volts that can push hundreds of amps into a starter motor, and
 almost nothing through dry hands. Put a ring or a spanner across its terminals, a low-resistance path,
-and the same battery burns.
+and the same battery burns you, without any shock at all.
 
 So the question is never only "how many volts?" It is: **what path can current take, and through
 what?**
@@ -81,12 +87,13 @@ Isolation lets the information pass while preventing an unwanted direct electric
 optocoupler, for example, carries a digital signal across as light.
 
 <!-- PLAN
-SHOW     Draw — an optocoupler across an isolation barrier: the input circuit and its LED on the left with
+SHOW     Animation Bench — an optocoupler across an isolation barrier: the input circuit and its LED on the left with
          its own ground symbol, a dashed gap with light crossing it, the phototransistor and its pull-up on the
          right with a different ground symbol; a pulse stepped across as light. Drive: left circuit → barrier
          → light → right circuit → the two ground symbols highlighted. Look for: no wire crosses the dashed
-         line; the output side is an open-collector with a pull-up, the 010 card again.
-         Status: needs Draw: optocoupler across a barrier · on-circuit version needs Electronics: optocoupler
+         line; the output side is an open-collector with a pull-up, the 010 card again, so a high input gives a
+         low output.
+         Status: needs Animation Bench: `isolation-barrier` (stand-in: the brief page's drawings as stills) · on-circuit version needs Electronics: optocoupler
                  part (LED, phototransistor, CTR) and two separate reference nets on one sheet
 SEED     plants S57 — "Look at the two ground symbols. Across an isolation barrier they no longer have to be the
          same ground. Hold that thought; it comes back at the end of today."
@@ -120,6 +127,9 @@ Buffering keeps the electrical connection while preventing the source from being
 lets the information cross while deliberately preventing the direct electrical path itself.
 
 <!-- PLAN
+SHOW     Animation Bench — card 2's scene: after each answer, the case drawn as a buffer on one shared ground or
+         an isolator with two grounds.
+         Status: needs Animation Bench: `isolation-barrier` (stand-in: the brief page's drawings as stills)
 ASK      flash (after the statement, four short rounds) — "Buffer, or isolator?"
          options: Buffer | Isolator
          answer: (1) a 100 kΩ sensor that cannot charge the ADC's sampling capacitor in time → buffer;
@@ -152,22 +162,23 @@ Galvanic isolation is a boundary in the measurement system, and where it is plac
 decision.
 
 <!-- PLAN
-SHOW     Draw — the capstone meter's blocks, sensor → signal conditioning → ADC → digital interface →
-         processing, with a dashed barrier drawn in turn at three places: at the sensor (a current or voltage
+SHOW     Animation Bench — card 2's scene, the capstone meter's blocks, sensor → signal conditioning → ADC → digital interface →
+         processing, with a dashed barrier drawn in turn at four places: at the sensor (a current or voltage
          transformer isolates), between conditioning and ADC (an isolation amplifier), between ADC and
-         interface (a digital isolator, ADC powered on the mains side). Drive: after the poll, draw each
+         interface (a digital isolator, ADC powered on the mains side), after processing (the whole meter at
+         mains potential, only isolated outputs leaving it). Drive: after the poll, draw each
          barrier and shade what must then be powered on the mains side. Look for: the barrier moving, and the
          mains side growing or shrinking with it.
-         Status: needs Draw: AC-meter chain with three barrier positions
+         Status: needs Animation Bench: `isolation-barrier` (stand-in: the brief page's drawings as stills)
 ASK      poll (after the statement) — "Where would you draw the isolation boundary?"
          options: At the sensor | Between conditioning and the ADC | Between the ADC and the digital
          interface | After processing
-         explain: The first three are all used in real meters: moving the barrier toward the processor puts
+         explain: All four are used in real meters, the last only in a closed case with isolated outputs: moving the barrier toward the processor puts
          more of the chain, and a power supply for it, on the mains side, while moving it toward the sensor
          asks the barrier to carry an analog signal accurately.
          depth: create    practice: designing solutions
-FAULT    The barrier drawn after processing: the MCU sits on the mains side and the laptop on its USB
-         debugger is bonded to it.
+FAULT    The barrier drawn after processing, and an ordinary, un-isolated USB debugger plugged in: the MCU sits
+         on the mains side and the laptop is bonded to it.
 -->
 
 <!-- FILLED 2026-10-07: drafted from training-overview Day 3 Module 4; AC_Metering_System_Simulation_Project §9; tutor to review -->
@@ -181,7 +192,7 @@ conditioning stages as "a conceptual system boundary".
 
 [[pause]]
 
-There is no single answer, and real meters use three of these.
+There is no single answer, and real meters use all four.
 
 [[demo]] Put the barrier at the sensor, and the sensor does the isolating: a current transformer, or
 a voltage transformer. Put it between conditioning and the ADC, and you need an isolation amplifier
@@ -193,11 +204,12 @@ Move the barrier toward the processor, and more of the chain, with a power suppl
 mains potential. Move it toward the sensor, and the barrier has to carry an analog signal without
 spoiling it.
 
-What does not work is drawing it after processing. Then the microcontroller is on the mains side, and
-so is the laptop you plug into its debugger.
+Draw it after processing, and the whole meter lives at mains potential in a closed case. That is safe
+only while nothing un-isolated is plugged into it: connect an ordinary debugger, and the laptop is on
+the mains too.
 
 Whichever you choose, the reasons are the ones we listed: dangerous voltages, faults, ground
-differences, unwanted currents. The barrier is where they stop.
+differences, unwanted currents. The barrier is where they stop, up to the voltage it is rated for.
 ```
 
 ***
@@ -209,13 +221,13 @@ at a distribution panel than a CAT III 600 V one.
 
 <!-- PLAN
 SHOW     Figure — an installation drawn as CAT IV (origin of supply, service entrance), CAT III (distribution
-         panel, fixed wiring), CAT II (loads plugged into socket outlets); two real meter labels photographed
+         panel, fixed wiring), CAT II (loads plugged into socket outlets); two realistic, unbranded meter labels
          (CAT II 1000 V, CAT III 600 V); then the transient-withstand table as commonly tabulated from
-         IEC 61010-1 (CAT II 1000 V and CAT III 600 V both 6 kV peak; test source 12 Ω and 2 Ω). Drive: tour
+         the IEC 61010 standards (CAT II 1000 V and CAT III 600 V both 6 kV peak; test source 12 Ω and 2 Ω). Drive: tour
          IV → III → II, then the labels, then the table row. Look for: the same 6 kV on both lines, and the
          source impedance that differs.
-         Status: needs asset: CAT locations Figure (ours to draw), two meter-label photos, the transient table
-                 — every value confirmed against the current IEC 61010-1 or the meter makers' published
+         Status: needs asset: CAT locations Figure and two unbranded meter labels (ours to draw), the transient table
+                 — every value confirmed against the current IEC 61010 (measuring circuits: part 2-030) or the meter makers' published
                  tables before the build
 ASK      poe (before the statement) — "At a distribution panel: a CAT II 1000 V meter, or a CAT III 600 V
          meter. Which do you use?"
@@ -255,31 +267,31 @@ What differs between the categories is the energy a transient, a lightning surge
 switching, can deliver at that point. Close to the origin, transients come from a source with very low
 impedance.
 
-[[demo]] Look at the transient test as it is commonly tabulated from IEC 61010-1. A CAT II 1000 V
+[[demo]] Look at the transient test as it is commonly tabulated from the IEC 61010 standards. A CAT II 1000 V
 meter and a CAT III 600 V meter are both tested with a 6 kV impulse. But the CAT II test comes through
 12 Ω, and the CAT III test through 2 Ω. Six thousand volts through 12 Ω is 500 A; through 2 Ω it is
 3,000 A. Six times the current, from the same voltage.
 
 Every source has an output impedance: Day 1 again. Here it decides whether a transient is a click or
-an arc in your hand. Choose a meter rated for the category of the place you are measuring, and check
-the current standard and your meter's own manual, not a slide.
+an arc in your hand. Choose a meter rated for the category of the place you are measuring, or a higher
+one, and for its voltage, and check the current standard and your meter's own manual, not a slide.
 ```
 
 ***
 
 ## Past the rating
 
-A component driven past its rated dissipation fails at exactly the point the maths predicted.
+The maths predicts which component passes its rating first, and at what supply voltage.
 
 <!-- PLAN
 SHOW (centrepiece) Electronics — `overpower` (existing): V1 across R1 (470 Ω) in series with R2 (2.2 kΩ),
-         and R3 (10 kΩ) across V1; all 0805 thick film, 62.5 mW absolute maximum, failing open after 3 s over
+         and R3 (10 kΩ) across V1; all 0402 thick film, 62.5 mW in air at 70 °C, opened by the bench after 3 s over
          it. Drive: Power and IR overlays on, clock running; V1 at 10 V (R2 at 31 mW, about half) → 12 V →
          14 V (R2 at 60 mW, heading for 150 °C) → 15 V and hold: R2 latches open after 3 s.
-         Look for: R2 failing just above 14.2 V, where the numeric said, while R3, which looks most exposed
+         Look for: R2 passing its rating just above 14.2 V, where the numeric said, while R3, which looks most exposed
          across the whole rail, sits at a third of its rating.
          Status: ready (existing fixture; V1, R1, R2 editable)
-ASK      circuit + predict (before the clock runs) — "As V1 rises, which part fails first?"
+ASK      circuit + predict (before the clock runs) — "As V1 rises, which part passes its rating first?"
          options: R1 | R2 | R3 | None before 30 V
          answer: R2
          reveal: `overpower`'s damage latch on R2
@@ -301,20 +313,20 @@ FAULT    A part run between its recommended (37.5 mW, reached at 11.0 V) and its
 <!-- FILLED 2026-10-07: drafted from training-overview Day 3 Module 4; Electronics Bench `overpower` fixture values; tutor to review -->
 
 ```flow
-There is one thing in this module that we *can* show, and it is a good one to end on.
+There is one thing in this module that we *can* run, and it is a good one to end on.
 
 [[demo]] Overload widget — a component, its rated dissipation, and a source we can turn up.
 
 On the bench: a 470 Ω resistor and a 2.2 kΩ resistor in series across the supply, and a 10 kΩ
-resistor straight across it. All three are small surface-mount parts rated for 62.5 mW, and each fails
-open if it is held over that for a few seconds.
+resistor straight across it. All three are small surface-mount parts rated for 62.5 mW, and the bench
+opens any part held over its rating for three seconds, so that we can see it.
 
-[[ask]] First: as we turn the supply up, which of the three do you expect to fail first?
+[[ask]] First: as we turn the supply up, which of the three do you expect to pass its rating first?
 
 [[pause]]
 
 [[ask]] Work out the dissipation at which this part goes past its rating. Now predict: at what
-setting does it fail?
+setting does it get there?
 
 [[pause]]
 
@@ -322,11 +334,12 @@ The same current flows through the two in series, so the larger one takes the la
 power, about 82 % of it. The 2.2 kΩ reaches 62.5 mW at 5.33 mA, and that takes about 14.2 V across
 the pair. The 10 kΩ, which looks the most exposed sitting across the whole rail, would need 25 V.
 
-[[demo]] Clock running, heat view on. At 10 V the 2.2 kΩ is at about half its rating. At 14 V it is
-near 60 mW and close to 150 °C. Now 15 V, and hold.
+[[demo]] Clock running, heat view on. At 10 V the 2.2 kΩ is at about half its rating. At 14 V, in
+air at 70 °C as the data sheet assumes, it is near 60 mW and close to 150 °C. Now 15 V, and hold.
 
-[[reveal]] It fails open a few seconds past the line the maths drew. Not at random, and not where it
-looked most exposed: where the numbers said.
+[[reveal]] It passed its rating at the line the maths drew, and three seconds later the bench opened it.
+Not at random, and not where it looked most exposed: where the numbers said. A real one gives no such
+signal: it runs hot, drifts, and fails later, on a hot day.
 
 [[transition]] Isolation breaks the electrical path on purpose. Everything that stays connected
 still has a path, and every path has a return. We have been drawing the end of that return as a

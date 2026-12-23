@@ -81,7 +81,7 @@ add up to exactly 300 (`scheduledMinutes` in [course.yaml](course.yaml)).
 | 6 | `060-dc-lab` | Lab: the DC chain end to end, ideal vs non-ideal | 15:05 | 25 | whole DC path | **Animation** (`dc-chain`) + Coding Bench |
 | — | | *Break* | 15:30 | 15 | | |
 | 7 | `070-ac-quantity` | AC as the quantity: RMS and crest factor | 15:45 | 30 | quantity (AC pass) | **Animation** + Draw |
-| 8 | `080-isolation-and-safety` | Isolation and electrical safety | 16:15 | 35 | sensor at the mains | *Discussion-led* + Electronics |
+| 8 | `080-isolation-and-safety` | Isolation and electrical safety | 16:15 | 35 | sensor at the mains | *Discussion-led* + **Animation** + Electronics |
 | 9 | `090-ground` | Ground as an impedance: returns, loops and differential sensing | 16:50 | 40 | path | Electronics + Equation |
 
 ### Day 3 — The AC chain, power, and the capstone (Mon 12 Oct)

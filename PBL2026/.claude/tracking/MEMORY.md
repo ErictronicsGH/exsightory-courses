@@ -1,22 +1,22 @@
 ---
-id: U026
-title: Bench specs for D2·080 — Isolation and electrical safety
+id: U027
+title: Bench specs for D2·090 — Ground as an impedance: returns, loops and differential sensing
 status: in-progress
 depends_on: [U002, U003]
 refs:
   - .claude/standards/bench-spec-template.md
   - .claude/standards/bench-quality-bar.md
   - .claude/standards/authoring-digest.md
-  - notes/Day02/080-isolation-and-safety/en.md
+  - notes/Day02/090-ground/en.md
   - elements-by-section.md
 ---
 
 ## Goal
 
-Write one spec in `bench-work/specs/` for every card of D2·080 (35 min) that shows a bench, so each
+Write one spec in `bench-work/specs/` for every card of D2·090 (40 min) that shows a bench, so each
 activity can be built straight from its file when its bench is ready.
 
-Elements in this module (from elements-by-section.md): Poll ×2, Draw Bench ×2, Numeric answer ×2, Equation Bench ×1, Analogy ×1, Flash quiz ×1, Figure Bench ×1, Predict–observe–explain ×1, Electronics Bench ×1, Circuit predict ×1.
+Elements in this module (from elements-by-section.md): Electronics Bench ×4, Circuit predict ×2, Equation Bench ×1, Numeric answer ×1, Draw Bench ×1, Checkpoint ×1.
 
 ## Acceptance criteria
 
@@ -33,7 +33,7 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
 
 ## Progress
 
-- 2026-12-23: accuracy check A1–A7 run; F1–F9 and D2·090-F2 logged **open** in `ACCURACY.md`. Brief built and checked: `bench-work/previews/u026-preview.html` (F1–F9, 090-F2, D1–D4; feedback read with `u026Feedback()`). No spec written, `en.md` unchanged.
-- Crossings listed: nothing owed; the 25 answers are Benches' (none new acted on).
-- Sources not read in the original: IEC 60479-1 thresholds, IEC 61010 transient table (secondary sources only). No threshold goes on the wall until the owner has the standard.
-- **Next:** the owner's choices on the brief. Then apply them to `en.md`, sync `transcript.en.md`, `elements-by-section.md` and `course-plan.md`, re-check, write the specs (card 6 deferred if D4 is as recommended), and ask Benches for `isolation-barrier` by crossing.
+- 2026-12-23: loaded; nothing done yet. U026 is finished and archived.
+- **Next:** list the crossings (from the worktree), then run A1–A7 on D2·090 before its brief. Known already: **D2·090-F1 is open** in `ACCURACY.md`; *"this morning"* (DAY23-F1: S23, S51 and four places in the Flow);
+  D2·090-F2 is applied. Card 1 and others name the Electronics Bench, which is deferred, while the `ground-return` Animation scene (D2·030, answer 2790) is this module's centrepiece too: reuse it.
+  The brief's pattern is `bench-work/previews/u026-preview.html`.

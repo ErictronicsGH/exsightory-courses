@@ -158,7 +158,7 @@ ASK      circuit + predict (before the second ground connection) — "I am addin
          current flows round it, and part of that loop is the signal's own return, so its drop adds to the
          reading.
          depth: understand    practice: developing models
-HARVEST  S57 — "Before the break the optocoupler gave its two sides two different grounds. That is one way out
+HARVEST  S57 — "In the last module the optocoupler gave its two sides two different grounds. That is one way out
          of a loop: break the path, keep the information."
 -->
 
@@ -190,8 +190,8 @@ this morning.
 On a real installation the difference between two earth points is mostly at mains frequency, so a
 ground loop usually shows up as hum: a 50 Hz ripple riding on the measurement.
 
-The fix is to break the loop without breaking the signal. You have already seen one way: before the
-break, the optocoupler gave its two sides two different grounds. Break the path, keep the information.
+The fix is to break the loop without breaking the signal. You have already seen one way: in the last
+module, the optocoupler gave its two sides two different grounds. Break the path, keep the information.
 ```
 
 ***

@@ -23,7 +23,7 @@ Generated from the `<!-- PLAN -->` block of every card in `notes/`. Every card a
 | 2·050 | Scaling, calibration and the maths that loses your precision | 35 | Draw Bench ×3, Predict–observe–explain ×3, Figure Bench ×2, Plot Bench ×2, Coding Bench ×2, Poll ×1, Equation Bench ×1, Checkpoint ×1, Numeric answer ×1, Analogy ×1, Multi-select ×1 |
 | 2·060 | Lab: the DC chain end to end, ideal vs non-ideal | 25 | Animation Bench ×2, Checkpoint ×2, Predict–observe–explain ×2, Flash quiz ×1, Coding Bench ×1, Multi-select ×1, Maths Bench: Graph ×1, Draw Bench ×1 |
 | 2·070 | AC as the quantity: RMS and crest factor | 30 | Animation Bench ×4, Predict–observe–explain ×3, Draw Bench ×1 |
-| 2·080 | Isolation and electrical safety | 35 | Poll ×2, Draw Bench ×2, Numeric answer ×2, Equation Bench ×1, Analogy ×1, Flash quiz ×1, Figure Bench ×1, Predict–observe–explain ×1, Electronics Bench ×1, Circuit predict ×1 |
+| 2·080 | Isolation and electrical safety | 35 | Animation Bench ×3, Poll ×2, Numeric answer ×2, Maths Bench ×1, Analogy ×1, Flash quiz ×1, Figure Bench ×1, Predict–observe–explain ×1, Electronics Bench ×1, Circuit predict ×1 |
 | 2·090 | Ground as an impedance: returns, loops and differential sensing | 40 | Electronics Bench ×4, Circuit predict ×2, Equation Bench ×1, Numeric answer ×1, Draw Bench ×1, Checkpoint ×1 |
 | 3·010 | Parasitic C and L: what probes and wiring add | 35 | Plot Bench ×3, Predict–observe–explain ×3, Draw Bench ×2, Figure Bench ×1, Poll ×1, Checkpoint ×1 |
 | 3·020 | Conditioning AC for the ADC: bias, aliasing and the anti-alias filter | 45 | Plot Bench ×4, Predict–observe–explain ×3, Numeric answer ×2, Flash quiz ×2, Equation Bench ×2, Draw Bench ×2, Figure Bench ×1, Analogy ×1, Checkpoint ×1 |
@@ -296,14 +296,14 @@ Plus on every card: wall text and **Flow**. Not authored, because the compiler e
 
 ### 2·080 Isolation and electrical safety · 35 min
 
-**Elements:** Poll ×2, Draw Bench ×2, Numeric answer ×2, Equation Bench ×1, Analogy ×1, Flash quiz ×1, Figure Bench ×1, Predict–observe–explain ×1, Electronics Bench ×1, Circuit predict ×1.
+**Elements:** Animation Bench ×3, Poll ×2, Numeric answer ×2, Maths Bench ×1, Analogy ×1, Flash quiz ×1, Figure Bench ×1, Predict–observe–explain ×1, Electronics Bench ×1, Circuit predict ×1.
 
 | # | Card | What the wall shows (bench) | Learner action | Also |
 |---|---|---|---|---|
-| 1 | What actually injures? | Equation Bench: body current = V / R_path, with V and R_path on dials, and a Figure beside it of two paths through the body (h… | Poll | Analogy |
-| 2 | Isolation: information crosses, the path does not | Draw Bench: an optocoupler across an isolation barrier: the input circuit and its LED on the left with its own ground symb… | — | S57 |
-| 3 | Isolation is not buffering | — | Flash quiz |  |
-| 4 | Where galvanic isolation belongs | Draw Bench: the capstone meter's blocks, sensor → signal conditioning → ADC → digital interface → processing, with a dashe… | Poll | Staged fault |
+| 1 | What actually injures? | Maths Bench: body current = V / R_path, four fixed cases on one logarithmic current scale, beside two paths through the body | Poll | Analogy |
+| 2 | Isolation: information crosses, the path does not | Animation Bench: `isolation-barrier`, an optocoupler across the barrier, two grounds; a high input gives a low output | — | S57 |
+| 3 | Isolation is not buffering | Animation Bench: card 2's scene, four cases drawn after each answer: a buffer on one ground, or an isolator with two | Flash quiz |  |
+| 4 | Where galvanic isolation belongs | Animation Bench: card 2's scene, the capstone meter's blocks with the barrier at four places, the mains side shaded | Poll | Staged fault |
 | 5 | Two meters at the distribution panel | Figure Bench: an installation drawn as CAT IV (origin of supply, service entrance), CAT III (distribution panel, fixed wirin… | Predict–observe–explain, Numeric answer | S14, S56 |
 | 6 | Past the rating | ★ Electronics Bench: `overpower` (existing): V1 across R1 (470 Ω) in series with R2 (2.2 kΩ), and R3 (10 kΩ) across V1; | Circuit predict, Numeric answer | Staged fault |
 

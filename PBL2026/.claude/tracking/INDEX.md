@@ -25,8 +25,8 @@ One line each. Status: `done` · `in-progress` · `paused` · `not-started` · `
 | U023 | Bench specs, D2·050 Scaling, calibration and the maths that loses your precision (35 min) | done | U002, U003 |
 | U024 | Bench specs, D2·060 Lab: the DC chain end to end, ideal vs non-ideal (25 min) | done | U002, U003 |
 | U025 | Bench specs, D2·070 AC as the quantity: RMS and crest factor (30 min) | done | U002, U003 |
-| U026 | Bench specs, D2·080 Isolation and electrical safety (35 min) | in-progress | U002, U003 |
-| U027 | Bench specs, D2·090 Ground as an impedance: returns, loops and differential sensing (40 min) | not-started | U002, U003 |
+| U026 | Bench specs, D2·080 Isolation and electrical safety (35 min) | done | U002, U003 |
+| U027 | Bench specs, D2·090 Ground as an impedance: returns, loops and differential sensing (40 min) | in-progress | U002, U003 |
 | U028 | Bench specs, D3·010 Parasitic C and L: what probes and wiring add (35 min) | not-started | U002, U003 |
 | U029 | Bench specs, D3·020 Conditioning AC for the ADC: bias, aliasing and the anti-alias filter (45 min) | not-started | U002, U003 |
 | U030 | Bench specs, D3·030 Sampling instants: timing and jitter (30 min) | not-started | U002, U003 |
