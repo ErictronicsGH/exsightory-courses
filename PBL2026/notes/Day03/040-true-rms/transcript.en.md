@@ -29,16 +29,16 @@ Firmware. The samples are evenly spaced and arriving; the firmware now computes 
 ## What the wall shows
 
 - Accumulate squares, divide, root: Coding Bench — the true-RMS routine on a buffer of 12-bit codes from the capstone's voltage path (3.3 V
-- Over a whole number of cycles: Plot — the RMS a firmware window reports, against the window's length W in cycles (0.5 → 3), for
+- Over a whole number of cycles: Maths Bench — the RMS a firmware window reports, against the window's length W in cycles (0.5 → 3), for
 - The integrated average: Draw — the existing half-wave-mean drawing: half a sine, the area under it, and that area as a rectangle of
 - An average-responding meter assumes a sine: Equation — the meter's reading = 1.11 × rectified mean, beside the form factor FF = V_RMS / rectified mean,
-- On PWM, the meter is wrong by a predictable amount: Plot — a 0/V PWM wave (V = 1) in two views. Top: the waveform over two periods,
+- On PWM, the meter is wrong by a predictable amount: Maths Bench — a 0/V PWM wave (V = 1) in two views. Top: the waveform over two periods,
 - Coupling and DC offset: Equation — V_RMS = √(V_DC² + V_AC,RMS²), with V_DC as the slider (0 → 1.65 V) and V_AC,RMS = 0.707 V;
-- Your firmware can be more accurate than your multimeter: Figure — two handheld meters' front panels, one marked TRUE RMS and one not; then the AC specification of
+- Your firmware can be more accurate than your multimeter: Figure — two handheld meters' front panels (our own unbranded drawings), both on the PWM card's wave at
 
 ## Learner actions
 
-- Accumulate squares, divide, root: numeric (after the statement) — "The buffer starts 2048, 2432, 2778. Each sample in volts is
+- Accumulate squares, divide, root: numeric (after the statement) — "The buffer starts 2048, 2431, 2777. Each sample in volts is
 - Over a whole number of cycles: poe (before the statement) — "I compute the RMS of a clean sine over exactly one cycle, then over one and a
 - An average-responding meter assumes a sine: flash (after the statement) — "Quick recall from Day 2: for which waveform is 0.707 the right constant?"
 - On PWM, the meter is wrong by a predictable amount: poe (before the statement) — "The same PWM waveform goes into our firmware's true RMS and into an

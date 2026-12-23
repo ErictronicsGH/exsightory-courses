@@ -28,7 +28,7 @@ Generated from the `<!-- PLAN -->` block of every card in `notes/`. Every card a
 | 3·010 | Parasitic C and L: what probes and wiring add | 35 | Maths Bench: Graph ×4, Predict–observe–explain ×3, Draw Bench ×2, Figure Bench ×1, Poll ×1, Checkpoint ×1 |
 | 3·020 | Conditioning AC for the ADC: bias, aliasing and the anti-alias filter | 45 | Maths Bench: Graph ×6, Predict–observe–explain ×3, Draw Bench ×3, Numeric answer ×2, Flash quiz ×2, Figure Bench ×1, Animation Bench ×1, Analogy ×1, Checkpoint ×1 |
 | 3·030 | Sampling instants: timing and jitter | 30 | Predict–observe–explain ×2, Draw Bench ×2, Maths Bench: Graph ×1, Poll ×1, Coding Bench ×1, Equation Bench ×1, Checkpoint ×1 |
-| 3·040 | True RMS on an MCU vs on a meter | 40 | Predict–observe–explain ×3, Plot Bench ×2, Equation Bench ×2, Coding Bench ×1, Numeric answer ×1, Draw Bench ×1, Flash quiz ×1, Figure Bench ×1, Checkpoint ×1 |
+| 3·040 | True RMS on an MCU vs on a meter | 40 | Predict–observe–explain ×3, Maths Bench ×2, Equation Bench ×2, Coding Bench ×1, Numeric answer ×1, Draw Bench ×1, Flash quiz ×1, Figure Bench ×1, Checkpoint ×1 |
 | 3·050 | Power on an MCU: real, reactive, and the phase-error trap | 45 | Plot Bench ×3, Predict–observe–explain ×3, Numeric answer ×2, Draw Bench ×1, Figure Bench ×1, Coding Bench ×1, Checkpoint ×1 |
 | 3·060 | Capstone: build an AC power meter | 70 | Checkpoint ×11, Coding Bench ×5, Figure Bench ×4, Draw Bench ×3, Predict–observe–explain ×3, Plot Bench ×2, Equation Bench ×1 |
 | 3·070 | Wrap-up: staged faults, the checklist and Q&A | 35 | Figure Bench ×2, Checkpoint ×2, Benches already used ×1, Predict–observe–explain ×1, Poll ×1, Q&A ×1, Draw Bench ×1 |
@@ -363,17 +363,17 @@ Plus on every card: wall text and **Flow**. Not authored, because the compiler e
 
 ### 3·040 True RMS on an MCU vs on a meter · 40 min
 
-**Elements:** Predict–observe–explain ×3, Plot Bench ×2, Equation Bench ×2, Coding Bench ×1, Numeric answer ×1, Draw Bench ×1, Flash quiz ×1, Figure Bench ×1, Checkpoint ×1.
+**Elements:** Predict–observe–explain ×3, Maths Bench ×2, Equation Bench ×2, Coding Bench ×1, Numeric answer ×1, Draw Bench ×1, Flash quiz ×1, Figure Bench ×1, Checkpoint ×1.
 
 | # | Card | What the wall shows (bench) | Learner action | Also |
 |---|---|---|---|---|
 | 1 | Accumulate squares, divide, root | Coding Bench: the true-RMS routine on a buffer of 12-bit codes from the capstone's voltage path (3.3 V reference, bias at co… | Numeric answer | S26 |
-| 2 | Over a whole number of cycles | Plot Bench: the RMS a firmware window reports, against the window's length W in cycles (0.5 → 3), for v = b + A·sin(2π·t +… | Predict–observe–explain | S74 |
+| 2 | Over a whole number of cycles | Maths Bench: the RMS a firmware window reports, against the window's length W in cycles (0.5 → 3), for v = b + A·sin(2π·t +… | Predict–observe–explain | S74 |
 | 3 | The integrated average | Draw Bench: the existing half-wave-mean drawing: half a sine, the area under it, and that area as a rectangle of the same … | — | S24 |
 | 4 | An average-responding meter assumes a sine | Equation Bench: the meter's reading = 1.11 × rectified mean, beside the form factor FF = V_RMS / rectified mean, with `simulat… | Flash quiz | S25 |
-| 5 | On PWM, the meter is wrong by a predictable amount | ★ Plot Bench: a 0/V PWM wave (V = 1) in two views. | Predict–observe–explain | Staged fault |
+| 5 | On PWM, the meter is wrong by a predictable amount | ★ Maths Bench: a 0/V PWM wave (V = 1) in two views. | Predict–observe–explain | Staged fault |
 | 6 | Coupling and DC offset | Equation Bench: V_RMS = √(V_DC² + V_AC,RMS²), with V_DC as the slider (0 → 1.65 V) and V_AC,RMS = 0.707 V; | Predict–observe–explain | S72 |
-| 7 | Your firmware can be more accurate than your multimeter | Figure Bench: two handheld meters' front panels, one marked TRUE RMS and one not; | Checkpoint |  |
+| 7 | Your firmware can be more accurate than your multimeter | Figure Bench: two handheld meters' front panels (our own unbranded drawings), both on the PWM card's wave at 10 % duty; | Checkpoint |  |
 
 ### 3·050 Power on an MCU: real, reactive, and the phase-error trap · 45 min
 

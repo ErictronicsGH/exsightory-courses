@@ -11,7 +11,7 @@ concepts: [true-rms]
 
 <!-- PATH: … → DIGITAL INTERFACE →[ FIRMWARE: compute ]→ NUMBER
      AC pass: evenly spaced samples arrive; the firmware turns them into the number that describes a moving quantity.
-     TOOL: Plot (centrepiece: PWM duty against true RMS and an average-responding reading; the RMS window) · Coding
+     TOOL: Maths Bench (centrepiece: PWM duty against true RMS and an average-responding reading; the RMS window) · Coding
            Bench (true-rms: accumulate, divide, root; window length; bias removal) · Equation (form factor; RMS with a
            DC part) · Draw (half-wave-mean, existing) · Figure (meter panels and AC spec, asset). Electronics ideal:
            PWM/AC source, AC-coupled and average-responding DMM profiles.
@@ -28,17 +28,18 @@ RMS current, in amperes.
 <!-- PLAN
 SHOW     Coding Bench — the true-RMS routine on a buffer of 12-bit codes from the capstone's voltage path (3.3 V
          reference, bias at code 2048, 20 samples per 50 Hz cycle): code → volts → subtract the bias → square →
-         accumulate → divide by N → square root, every intermediate value printed in its own column. Then the same
+         accumulate → divide by N → square root, every intermediate value printed in its own column, to three
+         decimals (a Python program; the samples and the accumulator are drawn beside the printout). Then the same
          routine on the current buffer. Drive: step the first three samples one line at a time (after the room's
          numeric), then run to the end of the window.
          Look for: the accumulator grows in steps the size of the signal's square; the result is 0.707 V at the
          pin, which the path's scale (325.3 V per volt) turns back into 230 V.
          Status: needs Coding Bench: true-rms (code buffer, bias removal, per-step columns, window length)
-ASK      numeric (after the statement) — "The buffer starts 2048, 2432, 2778. Each sample in volts is
+ASK      numeric (after the statement) — "The buffer starts 2048, 2431, 2777. Each sample in volts is
          (code − 2048) × 3.3/4096. Square each one. What is the running sum after three samples?"
-         answer: 0.442 V² ± 0.005 V²
+         answer: 0.440 V² ± 0.005 V²
          reveal: step the Coding Bench run through the first three samples; the accumulator column shows it
-         explain: the samples are 0, 0.309 and 0.588 V, whose squares, 0, 0.096 and 0.346 V², add to 0.442 V² —
+         explain: the samples are 0, 0.309 and 0.587 V, whose squares, 0, 0.095 and 0.345 V², add to 0.440 V² —
                   the accumulator only ever adds squares.
          depth: use    practice: computational thinking
 HARVEST  S26 — "On Day 2 we defined RMS as equal heating. Watch what the firmware does: square, because power goes
@@ -55,9 +56,11 @@ relationship. For a simple ADC:
 
 **V_ADC ≈ (Code / Code_max) × V_ref**
 
+For our converter, 12 bits on a 3.3 V reference, that is the code times 3.3 V over 4096.
+
 The measurement system then applies the scaling relationship of the sensing circuit: ADC code → ADC
 voltage → conditioning scale → sensor scale → measured voltage. The same principle applies to current.
-(And remember this morning's bias: among the computations the MCU has to do is removing the offset
+(And remember the bias we added earlier today: among the computations the MCU has to do is removing the offset
 before anything else.)
 
 Then, for the sampled voltage values:
@@ -87,24 +90,25 @@ The sum of squares is taken over a whole number of cycles of the waveform. The w
 averages over is part of the measurement, not a detail of the code.
 
 <!-- PLAN
-SHOW     Plot — the RMS a firmware window reports, against the window's length W in cycles (0.5 → 3), for
+SHOW     Maths Bench — the RMS a firmware window reports, against the window's length W in cycles (0.5 → 3), for
          v = b + A·sin(2π·t + φ):
          sqrt(b² + 2bA·(cos φ − cos(2πW + φ))/(2πW) + A²·(½ − (sin(4πW + 2φ) − sin 2φ)/(8πW))),
-         with the true RMS, sqrt(b² + A²/2), dashed. Sliders: start phase φ (0 → 360°), DC offset b (0 → 0.5 V);
+         with the true RMS, sqrt(b² + A²/2), dashed, and a shaded band: every reading the start of the window can
+         give. Sliders: start phase φ (0 → 360°), DC offset b (0 → 0.5 V);
          A = 1 V. Drive: b = 0, markers at W = 1 and 1.5; drag φ around; then raise b to 0.3 V; then put a marker
          at W = 1.25 and drag φ again.
          Look for: with no offset the curve touches the true RMS at every half cycle (sin² repeats each half cycle),
          so 1.5 cycles gives the same answer as 1; with b = 0.3 V, 1.5 cycles reads from 11 % low to 10 % high
          depending on φ, and only whole cycles stay on the line. At 1.25 cycles even the clean sine reads 6.6 % low
          to 6.2 % high. Then the same windows in the Coding Bench true-rms program (the Flow's "sandbox").
-         Status: ready (Plot); needs Coding Bench: true-rms (window length, start phase, DC offset)
+         Status: needs Maths Bench: the graph `rms-window`; needs Coding Bench: true-rms (window length, start phase, DC offset)
 ASK      poe (before the statement) — "I compute the RMS of a clean sine over exactly one cycle, then over one and a
          half. Will the second answer be higher, lower, or the same?"
          options: higher | lower | the same | it depends on where the window starts      answer: the same
-         reveal: W = 1.5 on the Plot for every φ; then b raised to 0.3 V, and the 1.5-cycle reading leaves the line
+         reveal: W = 1.5 on the graph for every φ; then b raised to 0.3 V, and the 1.5-cycle reading leaves the line
                  while the 1-cycle reading stays
          explain: the square of a clean sine repeats every half cycle, so any whole number of half cycles averages
-                  it exactly, but a DC part or an even harmonic repeats only once per cycle — which is why the rule
+                  it exactly, but with a DC part or an even harmonic the square repeats only once per cycle — which is why the rule
                   the firmware keeps is whole cycles.
          depth: understand    practice: analysing data
 SEED     plants S74 — "To hold whole cycles, the firmware has to know how long a cycle is. Remember that when the
@@ -122,7 +126,7 @@ second answer be higher, lower, or the same?
 
 [[demo]] Run both windows in the sandbox.
 
-[[reveal]] The same. On the Plot bench we can see why: the RMS a window reports, against the window's length
+[[reveal]] The same. On the Maths Bench we can see why: the RMS a window reports, against the window's length
 in cycles, with the true RMS dashed. A clean sine, no offset.
 
 At one cycle and at one and a half, the curve touches the true value, and it touches it at
@@ -132,8 +136,8 @@ exactly.
 [[demo]] Now give the signal a small DC offset, 0.3 V.
 
 Now one and a half cycles reads anywhere from about 11 % low to 10 % high, depending on where the window
-starts. One cycle still reads true. An offset, or an even harmonic, repeats only once per cycle, so only whole
-cycles average it fairly. Even the clean sine is off by up to about 6 % over one and a quarter cycles.
+starts. One cycle still reads true. With an offset, or an even harmonic, the square repeats only once per cycle, so only whole
+cycles average it fairly. Even the clean sine is off by up to about 7 % over one and a quarter cycles.
 
 So the window is part of the measurement, not a detail of the code: whole cycles. And that asks something of
 the firmware. To hold whole cycles, it has to know how long a cycle is. If the mains drifts from 50 Hz to
@@ -155,8 +159,7 @@ SHOW     Draw — the existing half-wave-mean drawing: half a sine, the area und
          pause on the rectangle.
          Look for: an average that is an area divided by a time — what an RC filter with RC much longer than the
          period settles to.
-         Status: ready (existing drawing half-wave-mean). Optional Plot: a full-wave rectified sine through an RC
-                 low-pass (RC ≫ T) settling to 0.637 of the peak.
+         Status: ready (existing drawing half-wave-mean, reused unchanged).
 HARVEST  S24 — "On Day 2 we asked which 'average' — mean, median, mode — and then called RMS another one. Here is
          one more: the area divided by the time. It is the average an RC filter computes, and it is the one inside
          the meter on the next card."
@@ -172,7 +175,8 @@ range over which the average is taken.
 The integrated average is often found in electronic circuits where either an RC low-pass filter, or an
 RC operational-amplifier circuit called a Miller integrator, is used, and where the filter has an RC
 product **much greater than the period** of the applied input waveform. The output of the circuit is
-proportional to the time average of the input signal.
+proportional to the time average of the input signal. With the integrator, that means reading it after a
+fixed time, or putting a resistor across its capacitor; left alone, its output keeps growing.
 ```
 
 ***
@@ -234,14 +238,16 @@ On the PWM and switch-mode waveforms embedded work is full of, the average-respo
 wrong, and by a predictable amount, because its sine constant no longer applies.
 
 <!-- PLAN
-SHOW (centrepiece) Plot — a 0/V PWM wave (V = 1) in two views. Top: the waveform over two periods,
+SHOW (centrepiece) Maths Bench — a 0/V PWM wave (V = 1) in two views. Top: the waveform over two periods,
          V·step(D − mod(t, 1)), with the duty D as the slider. Bottom: against D (0 → 1), both readings of its AC
          part as an AC range takes it — the true RMS, V·√(D(1 − D)), and an average-responding meter's,
          1.11 × 2V·D(1 − D) — with the gap filled and markers at D = 0.5 and 0.1. Drive: D = 0.5 (the square wave),
          then drag D down to 0.1, then animate D across.
          Look for: the meter reads 11 % high at 50 %, agrees by coincidence near 28 % and 72 %, and reads 33 % low
          at D = 0.1. The error is not noise; it is a function of the shape alone.
-         Status: ready. Ideal on-circuit version → needs Electronics: PWM/square source, DMM profiles for
+         Caption: both readings are of the wave's AC part: the meter through its input capacitor, the firmware by
+         subtracting the mean. The meter is ideal: full-wave, scaled by the sine's 1.1107.
+         Status: needs Maths Bench: the graph `pwm-two-readings`. Ideal on-circuit version → needs Electronics: PWM/square source, DMM profiles for
                  average-responding and true-RMS AC ranges.
 ASK      poe (before the statement) — "The same PWM waveform goes into our firmware's true RMS and into an
          average-responding meter. Which reads higher? And does the gap stay the same as I change the duty cycle?"
@@ -254,7 +260,7 @@ ASK      poe (before the statement) — "The same PWM waveform goes into our fir
                   much larger RMS than mean, so the constant falls short, while near a square wave it overshoots.
          depth: understand    practice: analysing data
 FAULT    an average-responding meter used as the reference on a PWM-driven load disagrees with correct firmware
-         by −33 % to +11 % depending on duty; the diagnostic is to vary the duty and watch the disagreement move.
+         by +11 % at 50 % duty to −33 % at 10 %, and lower still for narrower pulses; the diagnostic is to vary the duty and watch the disagreement move.
 -->
 
 <!-- FILLED 2026-10-07: drafted from training-overview Day 2 Module 8 (Demo #5) and standard practice; tutor to review.
@@ -268,9 +274,10 @@ Which reads higher? And does the gap stay the same as I change the duty cycle?
 
 [[demo]] Demo #5 — true RMS vs average-responding, shape and duty cycle as sliders.
 
-On the Plot bench: a PWM wave on top, its duty cycle as the slider. Underneath, against duty cycle, two readings
+On the Maths Bench: a PWM wave on top, its duty cycle as the slider. Underneath, against duty cycle, two readings
 of the same wave on an AC range: the true RMS, and what an average-responding meter shows. Start at 50 %: a
-square wave.
+square wave. Both readings are of the wave's AC part, with its average level taken out: the meter by its input
+capacitor, the firmware by subtracting the mean. The next card says why that matters.
 
 [[reveal]] At 50 % the meter reads 11 % high: the square wave from the last card. Now drag the duty down. The
 curves cross near 28 %, where the meter is right by coincidence. Keep going: at 10 % it reads a third low.
@@ -293,7 +300,9 @@ input is AC-coupled, which removes that component from the reading.
 
 <!-- PLAN
 SHOW     Equation — V_RMS = √(V_DC² + V_AC,RMS²), with V_DC as the slider (0 → 1.65 V) and V_AC,RMS = 0.707 V;
-         worked example V_DC = 1.65 V → 1.80 V. Then the Coding Bench true-rms program with its bias-removal line
+         worked example V_DC = 1.65 V → 1.80 V (1.795). Beside it, the same sum as a right triangle: the DC part
+         along the bottom, the AC part up the side, the reading along the slope; and the four readings listed
+         (firmware with and without the bias removed, a meter's AC-coupled range, an "AC+DC" range). Then the Coding Bench true-rms program with its bias-removal line
          switched off, on the same buffer. Drive: the Equation at V_DC = 0, then 1.65 V; then the run.
          Look for: the reading more than doubles (1.80 V against 0.707 V) and is still a true RMS — of the wrong
          thing. An AC-coupled meter on the same pin reads 0.707 V; a DC-coupled "AC+DC" true-RMS range reads
@@ -308,7 +317,7 @@ ASK      poe (after the statement) — "Our ADC signal sits on a 1.65 V bias. If
          explain: a DC part adds its square to the mean of the squares, so 1.65 V of bias under 0.707 V of AC gives
                   √(1.65² + 0.707²) ≈ 1.80 V.
          depth: understand    practice: computational thinking
-HARVEST  S72 — "This morning we added 1.65 V to get the sine into the ADC, and I said somebody would have to take
+HARVEST  S72 — "Earlier today we added 1.65 V to get the sine into the ADC, and I said somebody would have to take
          it out. This is that somebody — and this is the number when nobody does."
 -->
 
@@ -320,7 +329,7 @@ A waveform can carry a DC part as well as an AC part. Many meters' AC ranges are
 in the input blocks the DC, and only the AC part is measured. Others offer a DC-coupled "AC+DC" range that
 includes it. The same signal gives two different readings, and each is honest about what it measures.
 
-Our own signal has a DC part. We put it there this morning: 1.65 V of bias.
+Our own signal has a DC part. We put it there earlier today: 1.65 V of bias.
 
 [[ask]] Our ADC signal sits on a 1.65 V bias. If the firmware squares the samples without removing that
 bias first, what happens to the RMS it reports?
@@ -337,7 +346,7 @@ squares. The firmware is still computing a true RMS, of the wrong thing.
 
 [[demo]] Coding Bench — the true-RMS routine with the bias removal switched off. Same buffer, same 1.80 V.
 
-This morning I said somebody would have to take the 1.65 V out again. This is that somebody. Subtract the bias
+Earlier today I said somebody would have to take the 1.65 V out again. This is that somebody. Subtract the bias
 first, or better, subtract the mean of the window so that a drifting bias goes too, and only then square.
 ```
 
@@ -348,17 +357,19 @@ first, or better, subtract the mean of the window so that a drifting bias goes t
 Your firmware can be more accurate than your multimeter, and now you can prove which one to trust.
 
 <!-- PLAN
-SHOW     Figure — two handheld meters' front panels, one marked TRUE RMS and one not; then the AC specification of
-         the true-RMS one, its crest-factor limit and bandwidth spotlighted. Drive: tour — the TRUE RMS mark, the
+SHOW     Figure — two handheld meters' front panels (our own unbranded drawings), both on the PWM card's wave at
+         10 % duty, 10 V high: one marked TRUE RMS, reading 3.000 V, and one not, reading 1.999 V; then the AC
+         specification of the true-RMS one, its crest-factor limit and bandwidth spotlighted. Drive: tour — the TRUE RMS mark, the
          crest-factor line, the bandwidth line.
          Look for: even a true-RMS meter states the waveforms it is honest about; knowing those limits is what makes
          it a reference instead of an argument.
-         Status: needs asset: two meter front-panel photos and a true-RMS meter's AC specification (PDF page)
+         Status: needs Figure Bench: the drawing `two-meters` (two unbranded front panels and a specification table
+                 in our own layout, its figures read from a real data sheet cited in the spec only)
 ASK      checkpoint (after the statement) — "Your MCU and your meter disagree on a PWM-driven load. In two
          sentences: which do you trust, and why?"
          items: the meter's type (average-responding or true RMS) and its coupling | its expected error at this
-                duty | the firmware's conditions — whole cycles, bias removed, a sample rate above the waveform's
-                significant harmonics
+                duty | the firmware's conditions — whole cycles, bias removed, a sample rate more than twice the highest
+                harmonic that matters
          depth: understand    practice: arguing from evidence
 -->
 
