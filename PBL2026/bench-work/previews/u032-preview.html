@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U032 brief — D3·050 Power</title>
+<style>
+:root{color-scheme:dark;--bg:#0E1217;--panel:#151B22;--ink:#E8EAED;--muted:#9AA3AD;--faint:#3A424C;--teal:#2DD4BF;--amber:#F5B942;--violet:#A78BFA;--lime:#A3E635;--rose:#F472B6;--azure:#60A5FA}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:16px}h1{font-size:22px;margin:8px 0 4px}h2{font-size:18px;margin:0 0 6px}h3{font-size:15px;margin:12px 0 4px}
+section{background:var(--panel);border:1px solid var(--faint);border-radius:10px;padding:14px 16px;margin:14px 0;scroll-margin-top:64px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--faint)}
+button{background:#1C242D;color:var(--ink);border:1px solid var(--faint);border-radius:6px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--muted)}button.on{border-color:var(--teal);color:var(--teal)}
+.tag{display:inline-block;font-size:12px;border-radius:4px;padding:1px 7px;margin-right:6px;border:1px solid}
+.t-code{color:var(--teal);border-color:var(--teal)}.t-eq{color:var(--violet);border-color:var(--violet)}.t-el{color:var(--amber);border-color:var(--amber)}
+.t-act{color:var(--lime);border-color:var(--lime)}.t-acc{color:var(--rose);border-color:var(--rose)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.map a{display:block;background:#10161C;border:1px solid var(--faint);border-radius:8px;padding:8px;color:var(--ink);text-decoration:none;font-size:13px}
+.map a b{display:block;font-size:14px;margin:2px 0}
+svg{width:100%;height:auto;display:block;background:#0B0F14;border-radius:8px}
+.sl{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0}
+.sl label{flex:1 1 220px;font-size:13px;color:var(--muted)}.sl label span{float:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.sl input{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.note{color:var(--muted);font-size:13px}
+textarea{width:100%;min-height:54px;background:#0B0F14;color:var(--ink);border:1px solid var(--faint);border-radius:6px;padding:6px;font:inherit;font-size:14px}
+.fb label{font-size:13px;color:var(--amber)}
+.q{margin:14px 0 4px}.block{display:inline-block;font-size:11px;color:#0E1217;background:var(--rose);border-radius:3px;padding:0 5px;margin:0 6px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--faint);padding:5px 6px;text-align:left;vertical-align:top}
+.pass{color:var(--lime)}.wait{color:var(--amber)}
+pre.code{background:#0B0F14;border:1px solid var(--faint);border-radius:8px;padding:10px 12px;font:13px/1.5 ui-monospace,Consolas,monospace;overflow-x:auto;margin:8px 0}
+pre.code b{color:var(--amber);font-weight:400}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.scroll{overflow-x:auto}
+table.run{font:13px/1.35 ui-monospace,Consolas,monospace;background:#0B0F14;border-radius:8px}table.run td,table.run th{padding:2px 8px;text-align:right;border-bottom:1px solid #1E262F}
+table.run th{color:var(--muted);font-weight:400}table.run tr.cur td{color:var(--amber)}table.run tr.dim td{color:#4B5560}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){main{padding:10px}section{scroll-margin-top:96px}.scroll svg{min-width:760px}}
+</style></head><body><main>
+<h1>U032 brief: D3·050 Power on an MCU: real, reactive, and the phase-error trap</h1>
+<p class="note">45 minutes, six cards, the fifth module of Day 3, at 14:45 GMT. Each card shows the visual this unit proposes, live. <b>The accuracy check ran first.</b> The module’s numbers all hold: 966 VA, 831 W and 493 var; power factors 0.89 and 0.78; 2,500 samples a second; 1.8°, 0.527, 0.473 and 509 W for 483 W. <b>Twelve points need your decision.</b> Two matter most. <b>F1:</b> the closing check, a resistive load that must read 1.000, cannot find this fault: such a load reads 0.9995 with the delay left in. <b>F2:</b> “that error” grows in proportion to frequency only if it means the angle; the power-factor error does not.</p>
+<div class="top"><span class="note">Feedback</span><button onclick="showFb()">Show what I've entered</button><button onclick="clearFb()">Clear</button><a href="#find" style="color:var(--teal);font-size:13px">Go to the decisions</a><span id="fbsum" class="note"></span></div>
+<pre id="fbout" style="display:none;white-space:pre-wrap;background:#0B0F14;border:1px solid var(--faint);border-radius:8px;padding:10px;font-size:13px"></pre>
+<section><h2>The module at a glance</h2><div class="map">
+<a href="#c1">Card 1<b>Why V × I stops being power</b><span class="tag t-eq">Maths</span><span class="tag t-act">predict</span></a>
+<a href="#c2">Card 2<b>Real, reactive and apparent power</b><span class="tag t-el">Draw</span><span class="tag t-eq">Equation</span><span class="tag t-code">Coding</span><span class="tag t-acc">F6 F7 F8</span></a>
+<a href="#c3">Card 3<b>Power factor is P / S</b><span class="tag t-eq">Maths</span><span class="tag t-code">Coding</span><span class="tag t-act">predict</span><span class="tag t-acc">F4 F5</span></a>
+<a href="#c4">Card 4<b>One converter, many inputs</b><span class="tag t-el">Figure</span><span class="tag t-act">numeric</span></a>
+<a href="#c5">Card 5<b>Sequential sampling is a phase error (centrepiece)</b><span class="tag t-eq">Maths</span><span class="tag t-act">numeric</span><span class="tag t-act">predict</span><span class="tag t-acc">F2 F3 F10 F11</span></a>
+<a href="#c6">Card 6<b>The fixes</b><span class="tag t-code">Coding</span><span class="tag t-act">checkpoint</span><span class="tag t-acc">F1 F9 F12</span></a>
+<a href="#find">Decisions<b>twelve accuracy, five design</b><span class="tag t-act">your choice</span></a></div>
+<p class="note"><b>Time: little slack.</b> The Flow is 1,831 words, 14.1 min at 130 wpm. The rest is estimated: 12 min for the six learner actions, 14 for the demonstrations, 3 for moving between six cards. That makes <b>about 43 of 45 minutes</b>. The recommended wording adds about a minute. Reported only.</p>
+<p class="note"><b>Cross-references checked (A4).</b> ✓ D3·040’s hand-off (a voltage and a current RMS we can defend). ✓ S26 from D2·070 (equal heating). ✓ S17 from D1·070 (“that will matter a great deal on Day 3, when we sample voltage and current together”). ✓ S73 from D3·030 (slope times lateness, the same 100 µs), apart from “this morning” (F10). ✓ 230 V, 4.2 A and 0.86 are the capstone’s opening example; its final display shows another load (3.21 A, 0.828). ✓ D3·060’s timing card and D3·070’s fault 5 quote the same 0.527, 0.473 and 1.8°. ✓ The break follows at 15:30, as the hand-off says.</p></section>
+
+<section id="c1"><h2>Card 1 · Why V × I stops being power once phase enters</h2><p><span class="tag t-eq">Maths Bench (D1)</span> 1 V and 1 A RMS at 50 Hz, two cycles. Top: voltage (azure) and current (amber). Bottom: their product, with its average dashed.</p>
+<div class="scroll"><svg id="p1" viewBox="0 0 1100 520"></svg></div>
+<div class="sl"><label>The current lags by (φ) <span id="a1O"></span><input type="range" id="a1" min="-90" max="90" step="1" value="0"></label></div>
+<div class="row"><button id="a10">Resistive: 0°</button><button id="a11">Inductive: 60°</button><button id="a12">90°</button><button id="a13">Capacitive: −60°</button></div>
+<p class="note" id="n1"></p><div class="fb"><label>Your feedback on card 1</label><textarea data-k="c1"></textarea></div></section>
+
+<section id="c2"><h2>Card 2 · Real, reactive and apparent power</h2><p><span class="tag t-el">Draw Bench (D2)</span> The capstone’s example, 230 V, 4.2 A, power factor 0.86, one step per quantity. The current’s two parts, multiplied by V, become the triangle’s two sides. <span class="tag t-eq">Equation</span> then holds the worked example, and <span class="tag t-code">Coding</span> gets P from samples (the program is on card 6).</p>
+<div class="scroll"><svg id="p2" viewBox="0 0 1100 430"></svg></div>
+<div class="row"><button id="t0">Voltage</button><button id="t1">Current, lagging</button><button id="t2">Split the current</button><button id="t3">Times V: P and Q</button><button id="t4" class="on">Close it with S</button></div>
+<p class="note" id="n2"></p><div class="fb"><label>Your feedback on card 2</label><textarea data-k="c2"></textarea></div></section>
+
+<section id="c3"><h2>Card 3 · Power factor is P / S, and only sometimes cos φ</h2><p><span class="tag t-eq">Maths Bench (D1)</span> The voltage stays a clean sine; the current gains a third harmonic and is held at 1 A RMS. Left: voltage, current and their product. Right: the power factor against the harmonic, with cos φ of the fundamental at 1.</p>
+<div class="scroll"><svg id="p3" viewBox="0 0 1100 520"></svg></div>
+<div class="sl"><label>Third harmonic, as a fraction of the fundamental (h) <span id="hhO"></span><input type="range" id="hh" min="0" max="1" step="0.01" value="0.8"></label></div>
+<div class="row"><button id="h0">None</button><button id="h1">0.5</button><button id="h2">0.8</button><span class="note" style="margin-left:10px">Shape (F5)</span><button id="w0">As written: + h</button><button id="w1" class="on">Peaked, like a rectifier’s: − h</button></div>
+<p class="note" id="n3"></p><div class="fb"><label>Your feedback on card 3</label><textarea data-k="c3"></textarea></div></section>
+
+<section id="c4"><h2>Card 4 · One converter, many inputs, at different times</h2><p><span class="tag t-el">Figure Bench (D3)</span> Day 1’s four inputs, one switch, one converter, and under them the conversions in time, 100 µs each.</p>
+<div class="scroll"><svg id="p4" viewBox="0 0 1100 470"></svg></div>
+<div class="row"><button id="m0">Start</button><button id="m1">Next conversion</button><button id="m2">All eight</button></div>
+<p class="note" id="n4"></p><div class="fb"><label>Your feedback on card 4</label><textarea data-k="c4"></textarea></div></section>
+
+<section id="c5"><h2>Card 5 · Sequential sampling is a phase error</h2><p><span class="tag t-eq">Maths Bench (D1)</span> Top: one cycle, with a voltage sample and the current sample it is multiplied with. Below: the power factor this sampler reports (rose) and the true one (dashed), and under it the phase error.</p>
+<div class="scroll"><svg id="p5" viewBox="0 0 1100 800"></svg></div>
+<div class="sl"><label>Delay from V to I (Δt) <span id="dtO"></span><input type="range" id="dt" min="0" max="200" step="1" value="100"></label><label>The load’s own angle (φ) <span id="fiO"></span><input type="range" id="fi" min="-90" max="90" step="1" value="60"></label><label>Frequency (f) <span id="frO"></span><input type="range" id="fr" min="10" max="1000" step="10" value="50"></label></div>
+<div class="row"><span class="note">Delay</span><button id="q0">0: simultaneous</button><button id="q1">100 µs</button><span class="note" style="margin-left:10px">Load</span><button id="l0">Inductive 0.50</button><button id="l1">Capacitive 0.50</button><button id="l2">Resistive</button><span class="note" style="margin-left:10px">Frequency</span><button id="f0">50 Hz</button><button id="f1">400 Hz</button><button id="f2">1 kHz</button></div>
+<p class="note" id="n5"></p><div class="fb"><label>Your feedback on card 5</label><textarea data-k="c5"></textarea></div></section>
+
+<section id="c6"><h2>Card 6 · The fixes: sample together, or correct for the delay</h2><p><span class="tag t-code">Coding Bench (D4)</span> One program for cards 2, 3 and 6. It converts V and I in turn, 100 µs apart, with the course’s 12-bit truncating converter, over one 50 Hz cycle (100 pairs). The readings below are computed that way, live.</p>
+<pre class="code" id="code6"></pre>
+<div class="scroll"><svg id="p6" viewBox="0 0 1100 340"></svg></div>
+<div class="row"><span class="note">Sampling</span><button id="x0" class="on">Delay on</button><button id="x1">Delay on, corrected</button><button id="x2">Simultaneous</button><span class="note" style="margin-left:10px">Load</span><button id="y0" class="on">Inductive 0.50</button><button id="y1">Capacitive 0.50</button><button id="y2">Resistive</button><button id="y3">Distorted, h = 0.8</button></div>
+<div class="scroll"><table class="run" id="t6"></table></div>
+<p class="note" id="n6"></p><div class="fb"><label>Your feedback on card 6</label><textarea data-k="c6"></textarea></div></section>
+
+<section id="find"><h2>Decisions: yours</h2><p class="note">The accuracy points block this module until you choose. The first option is my recommendation on each. Click your choices here, or answer in the chat; “apply all recommended” is enough.</p><div id="fd"></div>
+<div class="fb"><label>Anything else on this unit</label><textarea data-k="general"></textarea></div></section>
+<section id="gates"><h2>Six-gate report for this page</h2><table><tr><th>Gate</th><th>Result</th><th>This pass</th></tr>
+<tr><td>1 Realism ≥ 95 %</td><td class="wait">schematic only</td><td>Graphs, a phasor construction and a block figure. Card 4’s block figure is a layout sketch; Day 1’s built scene gives the real one its look.</td></tr>
+<tr><td>2 Science 100 %</td><td class="pass">pass, with limits stated</td><td>Clean sine of voltage throughout. Card 5 holds the load’s own angle at every frequency (F11). Card 3’s current is one harmonic, not a real rectifier’s many. That many MCUs have two converters that trigger together, and that meters are phase-calibrated at a power factor of one half, will be read from data sheets for the specs; <b>neither is sourced yet</b>.</td></tr>
+<tr><td>3 Maths 100 %</td><td class="pass">pass</td><td>Every number recomputed in Node. Card 5’s formula was checked against a sampled simulation with 12-bit truncated codes: 0.5269 against 0.5270.</td></tr>
+<tr><td>4 Visualization 100 %</td><td class="pass">pass</td><td>Energy handed back is the rose area under the axis; the current’s two parts become the triangle’s two sides; the delay is seen on the wave, then as an angle, then as a wrong reading.</td></tr>
+<tr><td>5 Consistency</td><td class="pass">pass</td><td>Voltage azure, current amber, true value teal, wrong reading rose on every card. One converter (12 bits, 3.3 V, truncating), the capstone’s 325.3 V per volt, D3·040’s example 12.5 A per volt. Two alternating channels at 100 µs give 5 kS/s each, the capstone’s rate.</td></tr>
+<tr><td>6 Professional design</td><td class="pass">pass (EN only)</td><td>Checked in the browser at desktop and phone width (on a phone the drawings scroll sideways). French comes with the libraries.</td></tr></table></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const C={bg:'#0B0F14',ink:'#E8EAED',muted:'#9AA3AD',faint:'#3A424C',grid:'#1E262F',teal:'#2DD4BF',amber:'#F5B942',violet:'#A78BFA',lime:'#A3E635',rose:'#F472B6',azure:'#60A5FA'};
+function el(p,t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function tx(p,x,y,s,o={}){const e=el(p,'text',{x,y,fill:o.fill||C.muted,'font-size':o.size||13,'text-anchor':o.anchor||'middle','font-family':o.mono?'ui-monospace,Consolas,monospace':'system-ui,Segoe UI,sans-serif'});if(o.weight)e.setAttribute('font-weight',o.weight);e.textContent=s;return e}
+function path(p,d,col,w,dash){return el(p,'path',{d,fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'none','stroke-linejoin':'round'})}
+function radio(ids,cb){ids.forEach(id=>$(id).onclick=()=>{ids.forEach(j=>$(j).classList.toggle('on',j===id));cb(id)})}
+const ST={get(k){try{return localStorage.getItem('u032:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('u032:'+k,v)}catch(e){}},keys(){try{return Object.keys(localStorage).filter(k=>k.startsWith('u032:'))}catch(e){return[]}}};
+window.u032Feedback=()=>Object.fromEntries(ST.keys().sort().map(k=>[k.slice(5),ST.get(k.slice(5))]));
+function sum(){const n=ST.keys().length;$('fbsum').textContent=n?n+' saved':''}
+function showFb(){const f=u032Feedback(),k=Object.keys(f);$('fbout').style.display='block';$('fbout').textContent=k.length?k.map(x=>x+': '+f[x]).join('\n'):'Nothing entered yet.'}
+function clearFb(){ST.keys().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});document.querySelectorAll('textarea').forEach(t=>t.value='');document.querySelectorAll('.bar').forEach(b=>b.querySelectorAll('button').forEach(x=>x.classList.remove('on')));sum()}
+function axes(s,x0,x1,y0,y1,xs,ys,X,Y,fx=v=>v,fy=v=>v){xs.forEach(v=>{el(s,'line',{x1:X(v),y1:y0,x2:X(v),y2:y1,stroke:C.grid});tx(s,X(v),y1+18,fx(v),{size:12})});ys.forEach(v=>{el(s,'line',{x1:x0,y1:Y(v),x2:x1,y2:Y(v),stroke:C.grid});tx(s,x0-8,Y(v)+4,fy(v),{size:12,anchor:'end'})})}
+const line=(f,x0,x1,n,X,Y)=>{let d='';for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}return d};
+const S=Math.sin,PI=Math.PI,TAU=2*PI,LSB=3.3/4096,K=PI/(2*Math.SQRT2),V=i=>+$(i).value,out=(i,t)=>$(i+'O').textContent=t;
+const ro=(s,x,y,l,v,c)=>{tx(s,x,y,l,{anchor:'start'});tx(s,x,y+25,v,{anchor:'start',fill:c||C.ink,size:20,weight:700})};
+const pc=v=>(Math.abs(v)<.05?'0.0':(v<0?'−':'+')+Math.abs(v).toFixed(1))+' %';
+const pre=(ids,vals,inp,draw)=>{const mark=()=>ids.forEach((id,i)=>$(id).classList.toggle('on',Math.abs(V(inp)-vals[i])<1e-3));ids.forEach((id,i)=>$(id).onclick=()=>{$(inp).value=vals[i];draw();mark()});$(inp).addEventListener('input',()=>{draw();mark()});mark()};
+const cos=Math.cos,R=PI/180,num=(v,d)=>(v<0&&+Math.abs(v).toFixed(d)?'−':'')+Math.abs(v).toFixed(d);
+const area=(s,f,n,x1,X,Y)=>{for(const[c,g]of[[C.teal,v=>Math.max(v,0)],[C.rose,v=>Math.min(v,0)]])el(s,'path',{d:line(x=>g(f(x)),0,x1,n,X,Y)+`L${X(x1)} ${Y(0)}L${X(0)} ${Y(0)}Z`,fill:c,'fill-opacity':.28})};
+/* ---------- card 1 ---------- */
+function d1(){const s=$('p1');s.innerHTML='';const p=V('a1')*R,X=t=>90+t*16,Y=v=>130-v*62,Y2=v=>400-v*62,r2=Math.SQRT2,vf=t=>r2*S(TAU*t/20),cf=t=>r2*S(TAU*t/20-p);
+ axes(s,90,730,30,230,[0,10,20,30,40],[-1,0,1],X,Y,v=>v+' ms',v=>num(v,0));tx(s,90,20,'Voltage (V)',{anchor:'start',fill:C.azure});tx(s,180,20,'Current (A)',{anchor:'start',fill:C.amber});
+ path(s,line(vf,0,40,400,X,Y),C.azure,2.4);path(s,line(cf,0,40,400,X,Y),C.amber,2.4);
+ axes(s,90,730,270,470,[0,10,20,30,40],[-1,0,1,2],X,Y2,v=>v+' ms',v=>num(v,0)+' W');tx(s,90,262,'Power, v × i',{anchor:'start',fill:C.ink});area(s,t=>vf(t)*cf(t),800,40,X,Y2);path(s,line(t=>vf(t)*cf(t),0,40,800,X,Y2),C.ink,2);path(s,`M90 ${Y2(cos(p))}H730`,C.lime,2.2,'8 5');
+ ro(s,765,60,'V_RMS × I_RMS','1.00 VA');ro(s,765,300,'Average power (dashed)',num(cos(p),2)+' W',C.lime);ro(s,765,370,'Handed back (below zero)',(Math.abs(p)/PI*100).toFixed(0)+' % of the time',C.rose);
+ out('a1',num(V('a1'),0)+'°');const a=V('a1');$('n1').innerHTML=a===0?'In phase, the product never goes below zero, and its average is V_RMS × I_RMS.':Math.abs(a)===90?'A quarter of a cycle apart, as much is handed back as is taken: the average is zero, with 1 V and 1 A still there.':'For part of every cycle v and i have opposite signs, and the load hands energy back. The average falls to cos φ; the two RMS values do not move.'}
+pre(['a10','a11','a12','a13'],[0,60,90,-60],'a1',d1);
+/* ---------- card 2 ---------- */
+function d2(k){const s=$('p2');s.innerHTML='';const ph=Math.acos(.86),x0=70,y0=110,u=78,ix=x0+4.2*u*cos(ph),iy=y0+4.2*u*S(ph);
+ const arrow=(x1,y1,x2,y2,c,w)=>{path(s,`M${x1} ${y1}L${x2} ${y2}`,c,w||3.5);const a=Math.atan2(y2-y1,x2-x1);el(s,'path',{d:`M${x2} ${y2}L${x2-13*cos(a-.4)} ${y2-13*S(a-.4)}L${x2-13*cos(a+.4)} ${y2-13*S(a+.4)}Z`,fill:c})};
+ tx(s,x0,40,'The phasors',{anchor:'start',fill:C.ink,size:15});arrow(x0,y0,470,y0,C.azure);tx(s,470,y0-14,'V = 230 V',{anchor:'end',fill:C.azure,size:14});
+ if(k>=1){arrow(x0,y0,ix,iy,C.amber);path(s,`M${x0+70} ${y0}A70 70 0 0 1 ${x0+70*cos(ph)} ${y0+70*S(ph)}`,C.muted,1.5);tx(s,x0+82,y0+26,'φ = 30.7°',{anchor:'start',size:12});tx(s,x0+100,y0+110,'I = 4.2 A',{anchor:'middle',fill:C.amber,size:14})}
+ if(k>=2){path(s,`M${x0} ${y0+3}H${ix}`,C.teal,5);path(s,`M${ix} ${y0+3}V${iy}`,C.violet,4);tx(s,x0+190,y0-14,'I cos φ = 3.61 A',{fill:C.teal,size:14});tx(s,ix+10,(y0+iy)/2+4,'I sin φ = 2.14 A',{anchor:'start',fill:C.violet,size:14})}
+ const X=580,u2=.42,px=X+830.76*u2,qy=y0+492.94*u2;if(k>=3){tx(s,X,40,'The same two parts, each times 230 V',{anchor:'start',fill:C.ink,size:15});path(s,`M${X} ${y0}H${px}`,C.teal,5);path(s,`M${px} ${y0}V${qy}`,C.violet,5);tx(s,(X+px)/2,y0-14,'P = 831 W',{fill:C.teal,size:16,weight:700});tx(s,px+12,(y0+qy)/2,'Q = 493 var',{anchor:'start',fill:C.violet,size:16,weight:700});path(s,`M${px-14} ${y0}v14h14`,C.muted,1.2)}
+ if(k>=4){path(s,`M${X} ${y0}L${px} ${qy}`,C.ink,4);tx(s,X+130,y0+135,'S = 966 VA',{fill:C.ink,size:16,weight:700});tx(s,X,380,'S² = P² + Q²      power factor = P ÷ S = 0.86',{anchor:'start',fill:C.ink,size:15})}
+ $('n2').innerHTML=['The voltage points along the axis: everything else is measured from it.','The current lags it by 30.7°, the angle whose cosine is 0.86.','One part of the current lies along the voltage, the other at right angles to it.','The part along V does the work. The part at right angles carries energy in for a quarter of a cycle and out for the next.','The wires carry the whole 4.2 A. In phase, 3.61 A would do the same work (F7).'][k]}
+radio(['t0','t1','t2','t3','t4'],k=>d2(+k[1]));
+/* ---------- card 3 ---------- */
+let SG=-1;
+function d3(){const s=$('p3');s.innerHTML='';const h=V('hh'),n=Math.SQRT2/Math.sqrt(1+h*h),X=t=>80+t*17,Y=v=>140-v*52,Y2=v=>420-v*42,vf=t=>Math.SQRT2*S(TAU*t/20),cf=t=>n*(S(TAU*t/20)+SG*h*S(3*TAU*t/20)),pf=x=>1/Math.sqrt(1+x*x);
+ axes(s,80,420,30,250,[0,5,10,15,20],[-2,-1,0,1,2],X,Y,v=>v+' ms',v=>num(v,0));tx(s,80,20,'Voltage (V)',{anchor:'start',fill:C.azure});tx(s,170,20,'Current (A)',{anchor:'start',fill:C.amber});
+ path(s,line(vf,0,20,300,X,Y),C.azure,2);path(s,line(cf,0,20,600,X,Y),C.amber,2.6);path(s,line(t=>n*S(TAU*t/20),0,20,300,X,Y),C.amber,1.2,'4 5');
+ axes(s,80,420,295,470,[0,5,10,15,20],[-1,0,1,2],X,Y2,v=>v+' ms',v=>num(v,0)+' W');tx(s,80,287,'Power, v × i',{anchor:'start',fill:C.ink});area(s,t=>vf(t)*cf(t),800,20,X,Y2);path(s,line(t=>vf(t)*cf(t),0,20,800,X,Y2),C.ink,1.8);path(s,`M80 ${Y2(pf(h))}H420`,C.lime,2,'8 5');
+ const XH=x=>520+x*270,YH=v=>470-(v-.6)*1040;axes(s,520,790,50,470,[0,.2,.4,.6,.8,1],[.6,.7,.8,.9,1],XH,YH,v=>v,v=>v.toFixed(1));tx(s,655,508,'third harmonic, h',{size:12});path(s,`M520 ${YH(1)}H790`,C.muted,2.2,'7 5');tx(s,790,YH(1)-10,'cos φ of the fundamental',{anchor:'end',size:12});path(s,line(pf,0,1,200,XH,YH),C.teal,2.8);el(s,'circle',{cx:XH(h),cy:YH(pf(h)),r:6,fill:C.teal});
+ ro(s,850,80,'Power factor, P ÷ S',pf(h).toFixed(3),C.teal);ro(s,850,150,'cos φ','1.000');ro(s,850,220,'Current, RMS','1.00 A',C.amber);ro(s,850,290,'of it, the fundamental',pf(h).toFixed(2)+' A',C.amber);ro(s,850,360,'Average power',pf(h).toFixed(2)+' W',C.lime);
+ out('hh',h.toFixed(2));$('n3').innerHTML=(h<.005?'No harmonic: the current is a sine in phase with the voltage, and the power factor is 1.':'The fundamental (thin dashed) has not moved, yet the power factor has fallen: the harmonic is in the current’s RMS and not in the average power.')+(h>.3?(SG>0?' <b>As the PLAN writes it, this current is squashed at the voltage’s crest,</b> the opposite of a rectifier’s.':' With the sign turned, the current peaks at the voltage’s crest, as a rectifier with a smoothing capacitor makes it. The power factor is the same.'):'')}
+pre(['h0','h1','h2'],[0,.5,.8],'hh',d3);radio(['w0','w1'],k=>{SG=k==='w0'?1:-1;d3()});
+/* ---------- card 4 ---------- */
+let M=5;
+function d4(){const s=$('p4');s.innerHTML='';const col=[C.azure,C.amber,C.violet,C.lime],cur=M?(M-1)%4:-1,cy=i=>50+i*56;
+ for(let i=0;i<4;i++){const on=i===cur;el(s,'rect',{x:70,y:cy(i)-19,width:130,height:38,rx:6,fill:'#151B22',stroke:on?col[i]:C.faint,'stroke-width':on?2.5:1.2});tx(s,135,cy(i)+5,'Sensor '+(i+1),{fill:col[i],size:14});path(s,`M200 ${cy(i)}H400`,on?col[i]:C.faint,on?3:1.5);el(s,'circle',{cx:400,cy:cy(i),r:5,fill:on?col[i]:C.faint})}
+ el(s,'rect',{x:380,y:18,width:140,height:232,rx:8,fill:'none',stroke:C.muted});tx(s,450,268,'MUX: one switch',{size:12});if(cur>=0)path(s,`M406 ${cy(cur)}L500 134`,col[cur],3.5);el(s,'circle',{cx:500,cy:134,r:5,fill:C.ink});
+ path(s,'M500 134H600',cur>=0?col[cur]:C.faint,2.5);el(s,'rect',{x:600,y:104,width:150,height:60,rx:6,fill:'#151B22',stroke:C.muted});tx(s,675,130,'one sample-',{fill:C.ink});tx(s,675,148,'and-hold',{fill:C.ink});path(s,'M750 134H820',C.muted,2);el(s,'rect',{x:820,y:104,width:150,height:60,rx:6,fill:'#151B22',stroke:C.ink,'stroke-width':2});tx(s,895,139,'one converter',{fill:C.ink,size:14});
+ const X=t=>90+t*1.15;tx(s,90,305,'The converter’s time: 10,000 conversions a second',{anchor:'start',fill:C.ink});
+ for(let k=0;k<8;k++){const c=col[k%4],on=k<M;el(s,'rect',{x:X(k*100)+1,y:320,width:113,height:50,fill:on?c:'#151B22','fill-opacity':on?(k===M-1?.75:.32):1,stroke:C.faint});if(on)tx(s,X(k*100+50),351,'Sensor '+(k%4+1),{fill:C.ink,size:13})}
+ for(let t=0;t<=800;t+=100)tx(s,X(t),388,t,{size:12});tx(s,X(800)+34,388,'µs',{size:12});
+ if(M>=5){path(s,`M${X(0)} 405V418H${X(400)}V405`,C.azure,2);tx(s,X(200),440,'Sensor 1 again after 400 µs: 2,500 samples a second',{fill:C.azure,size:14})}
+ $('n4').innerHTML=M===0?'Nothing converted yet.':M<5?`Conversion ${M}: Sensor ${cur+1}, ${(M-1)*100} µs after the first.`:'Each input comes round every fourth slot, and its neighbour’s sample is always 100 µs away. Put voltage on one input and current on the next, and that 100 µs is the next card.'}
+$('m0').onclick=()=>{M=0;d4()};$('m1').onclick=()=>{M=Math.min(8,M+1);d4()};$('m2').onclick=()=>{M=8;d4()};
+/* ---------- card 5 ---------- */
+function d5(){const s=$('p5');s.innerHTML='';const D=V('dt')*1e-6,p=V('fi'),f=V('fr'),th=360*f*D,tr=cos(p*R),rp=cos((p-th)*R),T=1/f,X=x=>90+x*640,Y=v=>115-v*65;
+ axes(s,90,730,40,190,[0,.25,.5,.75,1],[-1,0,1],X,Y,v=>v===0?'0':v===1?'one cycle, '+(T*1e3).toFixed(T<.0095?2:0)+' ms':'',v=>'');tx(s,90,26,'Voltage',{anchor:'start',fill:C.azure});tx(s,155,26,'Current',{anchor:'start',fill:C.amber});
+ const vf=x=>S(TAU*x),cf=x=>S(TAU*x-p*R);path(s,line(vf,0,1,300,X,Y),C.azure,2);path(s,line(cf,0,1,300,X,Y),C.amber,2);const a=.08,b=a+f*D;
+ el(s,'rect',{x:X(a),y:40,width:Math.max(X(b)-X(a),.5),height:150,fill:C.rose,'fill-opacity':.25});el(s,'circle',{cx:X(a),cy:Y(vf(a)),r:6,fill:C.azure});el(s,'circle',{cx:X(b),cy:Y(cf(b)),r:6,fill:C.amber});
+ const XF=x=>90+x*.64,YF=v=>510-(v+.2)*225,YA=v=>745-v*1.9;
+ axes(s,90,730,240,510,[0,200,400,600,800,1000],[-.2,0,.2,.4,.6,.8,1],XF,YF,v=>'',v=>num(v,1));tx(s,90,232,'Power factor',{anchor:'start',fill:C.ink});path(s,`M90 ${YF(tr)}H730`,C.teal,2.2,'8 5');path(s,line(x=>Math.max(-.2,cos((p-360*x*D)*R)),0,1000,300,XF,YF),C.rose,2.8);
+ path(s,`M${XF(f)} 240V745`,C.muted,1,'3 5');el(s,'circle',{cx:XF(f),cy:YF(tr),r:5,fill:C.teal});if(rp>=-.2)el(s,'circle',{cx:XF(f),cy:YF(rp),r:6,fill:C.rose});
+ axes(s,90,730,555,745,[0,200,400,600,800,1000],[0,25,50,75],XF,YA,v=>v,v=>v+'°');tx(s,90,547,'Phase error, 360° × f × Δt',{anchor:'start',fill:C.violet});tx(s,410,785,'frequency, Hz',{size:12});path(s,line(x=>360*x*D,0,1000,2,XF,YA),C.violet,2.8);el(s,'circle',{cx:XF(f),cy:YA(th),r:6,fill:C.violet});
+ ro(s,765,60,'The delay, as part of a cycle',(f*D*100).toFixed(1)+' %');ro(s,765,130,'as an angle',th.toFixed(1)+'°',C.violet);ro(s,765,260,'True power factor',tr.toFixed(3),C.teal);ro(s,765,330,'Reported',Math.abs(p)<1&&f<100?rp.toFixed(4):num(rp,3),C.rose);ro(s,765,400,'Real power at 230 V, 4.2 A',`${num(966*rp,0)} W for ${num(966*tr,0)} W`);
+ tx(s,765,470,rp<-.0005?'Negative: the load would seem to supply power.':'',{anchor:'start',fill:C.rose,size:12});tx(s,765,600,'The load’s own angle is held the same',{anchor:'start',size:12});tx(s,765,617,'at every frequency; a real inductor’s grows.',{anchor:'start',size:12});
+ out('dt',V('dt')+' µs');out('fi',num(p,0)+'°');out('fr',f+' Hz');
+ $('n5').innerHTML=D===0?'No delay: the reported and true curves lie on top of each other at every frequency.':`The <b>angle</b> rises in a straight line: ${(360*50*D).toFixed(1)}° at 50 Hz, ${(360*400*D).toFixed(1)}° at 400 Hz, ${(360*1000*D).toFixed(1)}° at 1 kHz. The <b>power-factor</b> error is ${num(rp-tr,4)} here`+(p===0?', and on a resistive load it starts out growing with the square of the frequency (F2).':'; it is not proportional to the frequency (F2).')}
+pre(['q0','q1'],[0,100],'dt',d5);pre(['l0','l1','l2'],[60,-60,0],'fi',d5);pre(['f0','f1','f2'],[50,400,1000],'fr',d5);
+/* ---------- card 6 ---------- */
+let XM=0,YL=0;const LD=[['inductive',60,0],['capacitive',-60,0],['resistive',0,0],['distorted',0,.8]],MD=['delay on','corrected','simultaneous'];
+function meter(m,l){const[,ph,h]=LD[l],N=100,Ts=2e-4,dt=m===2?0:1e-4,A=4.2*Math.SQRT2/12.5/Math.sqrt(1+h*h),q=x=>(Math.floor((1.65+x)/LSB+1e-9)-2048)*LSB,w=TAU*50,v=[];for(let k=0;k<=N;k++)v.push(q(S(w*k*Ts)));
+ let vv=0,ii=0,vi=0;for(let k=0;k<N;k++){const t=k*Ts+dt,i=q(A*(S(w*t-ph*R)-h*S(3*w*t))),u=m===1?(v[k]+v[k+1])/2:v[k];vv+=u*u;ii+=i*i;vi+=u*i}
+ const Vr=Math.sqrt(vv/N)*325.3,I=Math.sqrt(ii/N)*12.5,P=vi/N*325.3*12.5;return{V:Vr,I,P,S:Vr*I,PF:P/Vr/I}}
+window.meter=meter;
+$('code6').innerHTML=['for k in range(N):                        # N pairs: a whole number of cycles','    v = volts(code_v[k])                  # bias taken off, as in the RMS routine','    i = volts(code_i[k])                  # converted DT later','    if CORRECT:                           # the voltage at the current’s instant','        v = v + <b>DT / TS</b> * (volts(code_v[k + 1]) - v)','    sum_vi += v * i;  sum_vv += v * v;  sum_ii += i * i','P = sum_vi / N * 325.3 * 12.5             # watts','S = sqrt(sum_vv / N) * 325.3 * sqrt(sum_ii / N) * 12.5','print(P, S, P / S)'].join('\n');
+function d6(){const s=$('p6');s.innerHTML='';const X=t=>90+t*1.35,vf=t=>325.3*S(TAU*50*t*1e-6),Y=v=>280-v*4.6;
+ axes(s,90,710,30,290,[0,100,200,300,400],[0,20,40],X,Y,v=>v+' µs',v=>v+' V');tx(s,90,20,'The voltage just after its zero, magnified',{anchor:'start',fill:C.azure});path(s,line(vf,0,430,60,X,Y),C.azure,2);
+ for(const t of[0,200,400]){el(s,'circle',{cx:X(t),cy:Y(vf(t)),r:7,fill:C.azure})}
+ for(const t of XM===2?[0,200,400]:[100,300]){path(s,`M${X(t)} 30V290`,C.amber,1.6,'4 4');tx(s,X(t)+5,44,'I',{anchor:'start',fill:C.amber,size:14,weight:700})}
+ if(XM===0)for(const t of[100,300]){path(s,`M${X(t-100)} ${Y(vf(t-100))}H${X(t)}`,C.rose,2.5);el(s,'circle',{cx:X(t),cy:Y(vf(t-100)),r:6,fill:'none',stroke:C.rose,'stroke-width':2.5})}
+ if(XM===1)for(const t of[100,300])el(s,'circle',{cx:X(t),cy:Y((vf(t-100)+vf(t+100))/2),r:7,fill:C.lime});
+ const r=meter(XM,YL);ro(s,765,60,'Real power, P',r.P.toFixed(1)+' W',C.lime);ro(s,765,130,'Apparent power, S',r.S.toFixed(1)+' VA');ro(s,765,200,'Power factor',r.PF.toFixed(4),[C.rose,C.teal,C.teal][XM]);
+ tx(s,765,265,['Each current is paired with a voltage from 100 µs earlier.','The two voltages either side give the one between.','Both are taken at the same instant.'][XM],{anchor:'start',size:12});
+ let h='<tr><th>power factor printed</th>'+LD.map(l=>`<th>${l[0]}</th>`).join('')+'</tr>';for(let m=0;m<3;m++)h+=`<tr><th>${MD[m]}</th>`+LD.map((_,l)=>`<td style="${m===XM&&l===YL?'color:var(--amber)':''}">${meter(m,l).PF.toFixed(4)}</td>`).join('')+'</tr>';$('t6').innerHTML=h;
+ $('n6').innerHTML=YL===2?'<b>The resistive load hardly notices.</b> With the delay left in it prints 0.9995, which any three-digit display shows as 1.000: the check the card gives passes with nothing fixed (F1). The 0.50 loads catch it at once.':YL===3?'The distorted load gives card 3’s 0.78 from the samples alone. The delay moves it by less than 0.001: with a clean sine of voltage, the harmonics’ shift costs nothing (F3).':'Both fixes bring the 0.50 load back to 0.500. The correction needs Δt and the time between voltage samples, and not the frequency.'}
+radio(['x0','x1','x2'],k=>{XM=+k[1];d6()});radio(['y0','y1','y2','y3'],k=>{YL=+k[1];d6()});
+
+const F=[
+['F1',true,'Card 6, Flow: “the check, whichever fix you use: a purely resistive load must read a power factor of 1.000”; the checkpoint’s last item','That check passes with nothing fixed. Your own card 5 says a resistive load reads 0.9995 with the delay in, and a three-digit display shows that as 1.000. Near φ = 0 the cosine is flat, so this load is the one that cannot see a phase error. At a power factor of one half the same delay moves the reading by 0.027.',['Flow: “And the check, whichever fix you use: a load whose power factor you know to be 0.500 must read 0.500. A resistive load will not tell you: it read 0.9995 before you fixed anything.” The checkpoint item: “the check: a known 0.50 load must read 0.500; a resistive one hides the fault”','Keep the resistive check and add the 0.50 load after it','Keep']],
+['F2',true,'Card 5, second ask: “what happens to that error at a higher frequency?” Answer: “It grows in proportion”','The sentence just before is about the power-factor error (0.527, 0.473). That one does not grow in proportion: on the 60° load it is 0.027 at 50 Hz and 0.200 at 400 Hz, seven times and not eight, and 0.414 at 1 kHz, fifteen times and not twenty. On a resistive load it starts out growing with the square, which is one of the wrong options. The angle does grow in proportion.',['Ask, in the Flow and the PLAN: “Before the sweep: what happens to that 1.8° at a higher frequency?” Reveal: “The angle grows in proportion.” The option reads “it stays at 1.8°” already','Teacher tip only','Keep']],
+['F3',true,'Card 5, Flow: “The harmonics of a distorted current are higher frequencies, so they are shifted most of all”','True, but it suggests that they spoil the power most. With the clean sine of voltage card 3 has just used, a harmonic of current carries no average power, so shifting it changes nothing: the h = 0.8 load reads 0.781 with the delay and without it. It counts only where the voltage has the same harmonic.',['Add: “With a clean sine of voltage that costs nothing, because they carry no average power; it counts when the voltage is distorted too.”','Remove the sentence','Keep']],
+['F4',true,'Card 3, explain: “P/S falls below cos φ; the shortfall is the distortion power factor”','The distortion power factor is the factor that multiplies cos φ (0.78 at h = 0.8), as your Flow says. The shortfall is 0.22.',['“…so P/S falls below cos φ: it is cos φ times the distortion power factor.”','Keep','—']],
+['F5',true,'Card 3, PLAN: i = sin(ωt) + h·sin(3ωt); Flow: rectifiers, switch-mode supplies and LED drivers “draw exactly this kind of current”','With the plus sign the current is squashed at the voltage’s crest. A rectifier with a smoothing capacitor does the opposite: it draws a pulse at the crest, which is a minus sign. The power factor is the same either way. “Exactly” also claims too much: the real pulse has many harmonics, and supplies with power-factor correction do not draw it.',['PLAN: − h. Flow: “Rectifiers with a smoothing capacitor, and switch-mode supplies and LED drivers without power-factor correction, draw this kind of current, with more harmonics than our one: often nearly in phase, and still with a power factor well below 1.”','Change the sign only','Keep']],
+['F6',true,'Card 2, Flow: “The part at right angles flows into the load for a quarter of a cycle and back out for the next quarter: the negative lobes we saw in p(t)”','It is the energy that goes in and out by quarters, not the current. And the lobes the room saw at 60° each last a sixth of a cycle, not a quarter; they are quarters only at 90°.',['“The part at right angles carries energy into the load for a quarter of a cycle and back out for the next quarter. At 90° that was all there was; at 60° it is what pulls p(t) below zero.” The next sentence is unchanged','Teacher tip only','Keep']],
+['F7',true,'Card 2, Flow: “The cables and the fuse have to carry the 966; only the 831 does any work”','Cables and fuses carry amperes, not volt-amperes. The current is 4.2 A; in phase, 3.6 A would do the same work.',['“The cables and the fuse have to carry the whole 4.2 A; in phase, 3.6 A would do the same work.” The PLAN’s “S is what the wiring has to carry” likewise','Keep','—']],
+['F8',true,'Card 2, Flow: P = (1/N) Σ v_n i_n, with no word on what N covers','The last module’s rule applies here too. Over one and a quarter cycles the 60° load’s power reads up to a quarter high or low, depending on where the window starts. The bias must also come off both channels.',['Add after the formula: “As with the RMS, the bias comes off both channels first, and N covers a whole number of cycles.”','Bench caption and teacher tip only','Keep']],
+['F9',true,'Card 6, Flow: “or sample voltage, current, voltage and average the two voltage samples”','Right only if the current sits halfway. In card 4’s four-input scan the next voltage comes 300 µs after the current; the average then belongs to a moment 100 µs too late, and the inductive 0.500 load reads about 0.47.',['“…or sample voltage, current, voltage, evenly spaced, and average the two voltage samples.” The checkpoint item likewise','Teacher tip only','Keep']],
+['F10',true,'“This morning”, two places: S73 and the card 5 Flow (“This morning we said…”)','DAY23-F1: the day starts at 12:00 GMT, and D3·030 runs in the early afternoon. The time of day depends on where each person is.',['“Earlier today” in both','Keep','—']],
+['F11',true,'Card 5, the sweep: the load stays at 60° while the frequency goes from 50 Hz to 1 kHz','A real inductive load’s own angle grows with frequency, so its true power factor would fall as well. The graph holds it at 0.50 to show the sampler’s error alone, and does not say so.',['The Flow unchanged; the bench’s caption says “the load’s own angle is held the same at every frequency; a real inductor’s grows”, with a teacher tip','Say it in the Flow as well','Keep']],
+['F12',true,'Card 6, Flow: “Or rotate the result by the angle 2πf × Δt, but then you need the frequency as well”','You also need Q: from P alone you cannot tell an inductive load from a capacitive one, so you do not know which way to turn.',['“Or rotate the result by the angle 2πf × Δt, but then you need the frequency, and Q as well as P.” The checkpoint item likewise','Teacher tip only','Keep']],
+['D1',false,'Cards 1, 3 and 5: the graphs','The PLAN says Plot. The last three modules’ graphs went to the Maths Bench.',['Maths Bench works, three in all; the Flow’s “Plot Bench” and “On the Plot bench” become “Maths Bench”. Card 5 gains the picture of one cycle with its two samples','Plot, as the PLAN']],
+['D2',false,'Card 2: the power triangle','The PLAN extends a drawing that turns. The wall does not play Draw’s motion yet.',['A new Draw drawing in five steps, each complete when it lands; nothing needs to turn, because the turning phasor was Day 2’s','An Animation Bench scene, turning into the triangle']],
+['D3',false,'Card 4: the figure','Day 1’s four-input scene is built, but it converts every 2 µs, and this card needs 100 µs.',['A Figure in that scene’s look, with the timeline under it: eight slots, stepped, the 400 µs bracket at the answer','Reuse Day 1’s scene and put only the timeline in a Figure']],
+['D4',false,'Cards 2, 3 and 6: the program','The PLAN names one program, power.',['One Python work, in the style of the RMS program: load and sampling as settings, P, S and power factor printed to four decimals, so that 0.9995 can be seen','Three decimals, as in the RMS program']],
+['D5',false,'A second source of phase error','The anti-alias filter of the earlier module turns 50 Hz by 2.9°, more than this delay. It cancels only when both channels have the same filter.',['A teacher tip on card 6','One sentence in the Flow','Leave it out']]];
+$('fd').innerHTML=F.map(([k,acc,t,w,o])=>`<div><div class="q"><b>${k} · ${t}.</b>${acc?'<span class="block">accuracy</span>':''} ${w}</div><div class="bar" data-c="${k}">${o.filter(x=>x!=='—').map((x,i)=>`<button>${i?'':'(recommended) '}${x}</button>`).join('')}</div><textarea data-k="${k}" placeholder="Optional note"></textarea></div>`).join('');
+document.querySelectorAll('.bar').forEach(b=>{const k=b.dataset.c+':choice',bs=[...b.querySelectorAll('button')],v=ST.get(k);bs.forEach((x,i)=>{if(v===String(i+1))x.classList.add('on');x.onclick=()=>{bs.forEach(y=>y.classList.toggle('on',y===x));ST.set(k,String(i+1));sum()}})});
+document.querySelectorAll('textarea').forEach(t=>{t.value=ST.get(t.dataset.k)||'';t.oninput=()=>{t.value?ST.set(t.dataset.k,t.value):localStorage.removeItem('u032:'+t.dataset.k);sum()}});
+d1();d2(4);d3();d4();d5();d6();sum();
+</script></body></html>
