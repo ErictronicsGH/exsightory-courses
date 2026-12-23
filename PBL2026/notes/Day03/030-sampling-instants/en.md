@@ -11,7 +11,7 @@ concepts: [sampling-jitter]
 
 <!-- PATH: … → CONDITIONING → ADC INPUT →[ CONVERSION: when ]→ REFERENCE → … → NUMBER
      AC pass: not how often the converter looks, but exactly when each look happens.
-     TOOL: Plot (centrepiece: a sine sampled at jittered instants, and the error it makes) · Draw (loop-paced against
+     TOOL: Maths Bench (centrepiece: a sine sampled at jittered instants, and the error it makes) · Draw (loop-paced against
            timer-paced timeline) · Equation (error ≈ 2πf·A·Δt) · Coding Bench (jitter-rms: RMS error against jitter,
            averaging on and off).
      SOURCES: training-overview.md Day 2 Module 5 and "Everything here is simulated" (DMA/interrupts/registers);
@@ -28,7 +28,8 @@ SHOW     Draw — a timeline of the loop: "read ADC", "print", "check button" as
          read; above it, the evenly spaced ticks the firmware assumes. Drive: the assumed ticks first, then the
          loop's blocks one at a time, then its actual ticks, drifting against the assumed row.
          Look for: the interval between reads is the sum of everything else the loop did.
-         Status: needs Draw: loop-paced sampling timeline (its timer-paced row is added in the last card)
+         Status: Draw has `sampling/loop-or-timer-sampling` (five steps; this card stops before its timer step); asked
+         a time scale with real durations (a print is its characters × 10 bits ÷ 115,200 baud)
 ASK      poe (after the statement) — "Your loop reads the ADC, prints a value, checks a button, then reads the ADC
          again. Is the time between two samples constant?"
          options: yes — the code is the same every pass | no — it varies with what the print and the button check
@@ -79,14 +80,17 @@ A sample interval that varies with whatever else the loop is doing produces an e
 indistinguishable from noise.
 
 <!-- PLAN
-SHOW (centrepiece) Plot — a 50 Hz, 1 V sine sampled at fs = 2 kHz, two staircases: at the intended instants,
+SHOW (centrepiece) Maths Bench — a 50 Hz, 1 V sine sampled at fs = 2 kHz, two staircases: at the intended instants,
          sin(2π·50·n/fs), and at the actual ones, sin(2π·50·(n/fs + J·u(n))), with n = floor(t·fs) and
          u(n) = mod(43758.5453·sin(12.9898·n), 1) − 0.5, a fixed pseudo-random offset for each sample; below,
          their difference with fill. Slider: J, the spread of the timing error (0 → 200 µs). Drive: J = 0 (the
          staircases coincide), then 50, 100 and 200 µs.
+         Caption: each sample up to half the spread early or late (at 200 µs, 100 µs: the last card's loop); the
+         average rate is held at 2 kHz. A real loop also drifts, as on the first card.
          Look for: the error looks like noise, but it is largest where the sine is steepest (the zero crossings)
          and almost nothing at the peaks — its size follows the slope of the signal.
-         Status: ready (deterministic pseudo-random u(n); the Plot bench has no random source)
+         Status: needs Maths Bench: the graph `jittered-samples` (deterministic pseudo-random u(n), so every showing is
+         the same)
 ASK      poll (after the statement) — "If you only had the numbers, and not this picture, what would you have
          called that?"
          options: noise | a real change in the signal | quantization | a firmware bug
@@ -101,7 +105,7 @@ Let us see what uneven spacing does to the numbers.
 
 [[demo]] Sampling-jitter widget — even spacing, then loop-paced spacing.
 
-Here it is on the Plot bench: a 50 Hz sine sampled 2,000 times a second. One staircase uses the instants the firmware
+Here it is on the Maths Bench: a 50 Hz sine sampled 2,000 times a second. One staircase uses the instants the firmware
 assumes; the other, the instants the samples were really taken. Underneath, the difference. With no timing
 spread, the two coincide.
 
@@ -123,19 +127,21 @@ sample was, so its size is set by the signal itself. That is what makes it diffe
 
 ## Jitter error and averaging
 
-Jitter error is signal-dependent, so it does not average away the way independent noise does. The
-widget sweeps jitter magnitude against RMS error.
+Jitter error depends on the signal, and when the timing itself depends on the signal it does not average
+away the way independent noise does. The widget sweeps jitter magnitude against RMS error.
 
 <!-- PLAN
 SHOW     Coding Bench — a sampling loop on a simulated 50 Hz, 1 V sine at a nominal 200 µs interval, computing RMS
-         over 500 samples per window and printing its error against 0.7071 V. Two timing modes: (1) random jitter
-         independent of the signal (σ = 50 µs); (2) loop-paced, where the loop does 100 µs of extra work whenever
-         |v| > 0.7 (a branch that logs high readings). Averaging over 1, 16 or 256 windows. Drive: mode 1 at 1, 16,
-         256; then mode 2 at the same three.
-         Look for: mode 1 scatters by about ±0.5 % and its average closes in on the true value; mode 2 reads about
-         6.6 % low at every averaging count — the timing depends on the signal, so every reading is wrong the same
-         way.
-         Status: needs Coding Bench: jitter-rms (two timing modes, averaging count, error printout)
+         over 500 samples per window and printing its error against 0.7071 V. Two timing modes: (1) every interval off by a random
+         amount, independent of the signal (σ = 50 µs); (2) loop-paced, where the loop does 100 µs of extra work whenever
+         |v| > 0.7 (a branch that logs high readings). Averaging over 1, 16 or 256 windows. A size control: σ in
+         mode 1 (0 → 100 µs), the extra work in mode 2 (0 → 200 µs). A fixed seed, so every run prints the same
+         readings; each reading is also a dot against the true value. Drive: mode 1 at 1, 16, 256; then mode 2 at the
+         same three; then its extra work at 50 and 200 µs.
+         Look for: mode 1 scatters by about 0.5 % (single readings reach 2 %) and its average closes in on the true
+         value; mode 2 reads about 6.6 % low at every averaging count — the timing depends on the signal, so every
+         reading is wrong the same way — and lower still with more extra work: 3.6 % at 50 µs, 11.3 % at 200 µs.
+         Status: needs Coding Bench: jitter-rms (two timing modes, averaging count, size control, error printout)
 ASK      poe (before the statement) — "On Day 2 averaging beat noise down. So average many readings: does the
          jitter error go away?"
          options: yes, all of it | the scatter shrinks, but part of the error stays | no, none of it
@@ -167,12 +173,13 @@ and printing its error. First, random jitter that has nothing to do with the sig
 The single readings scatter by about half a percent. Averaging pulls them together, and the average closes in
 on the true value. That part behaves like noise.
 
-Now the loop the way people really write it: whenever the reading is above 0.7 V, it does an extra
-100 µs of work. Say it logs the high value. Same averaging: 1, 16, 256.
+Now the loop the way people really write it: whenever the reading is more than 0.7 V from zero, either way, it
+does an extra 100 µs of work. Say it logs the high value. Same averaging: 1, 16, 256.
 
 [[reveal]] Name what the averaging did, and did not, remove.
 
-About 6.6 % low, every time, however many readings we average.
+About 6.6 % low, every time, however many readings we average. And it grows with the delay: with 50 µs of
+extra work the reading is 3.6 % low, with 200 µs, 11.3 %.
 
 Here the timing depends on the signal. The loop runs slower while the signal is high, so fewer samples land
 near the peaks, in every single window. Every reading is wrong in the same direction, and averaging keeps what
@@ -189,13 +196,16 @@ else the code is doing. Its register-level setup is named, not simulated: there 
 
 <!-- PLAN
 SHOW     Equation — error ≈ 2πf·A·Δt, the worst-case error of a sample taken Δt late, at the zero crossing;
-         graphed against f (0 → 1 kHz) with Δt as the slider; worked examples at A = 1 V, f = 50 Hz: Δt = 100 µs
+         graphed against f (0 → 1 kHz) on a logarithmic voltage scale (1 µV → 1 V) with a line at 1 LSB, Δt as the
+         slider (10 ns → 200 µs) and the exact A·sin(2πf·Δt) dashed beside it; one assumption with its "breaks when":
+         2πf·Δt small — breaks when it nears 1; worked examples at A = 1 V, f = 50 Hz: Δt = 100 µs
          (a loop) → 31.4 mV, about 39 LSB at 12 bits on 3.3 V; Δt = 50 ns (a timer-triggered conversion) →
          15.7 µV, about 0.02 LSB. Then the Draw timeline from the first card gains its timer-paced row: evenly
          spaced ticks, the loop's blocks now free to take whatever time they like.
          Look for: the error grows with both f and Δt; hardware pacing does not make the loop faster, it takes the
          loop out of the timing.
-         Status: ready (Equation); needs Draw: loop-paced timeline, timer-paced row
+         Status: needs Equation: the graph on a logarithmic scale; Draw has `sampling/loop-or-timer-sampling` (its
+         timer step), asked a time scale
 ASK      checkpoint (after the statement) — "Think of a project you have built that samples from a loop. What
          decides when its samples are taken — and what could pace them instead?"
          items: what paces it now | how much the interval could vary | which hardware could pace it (a timer

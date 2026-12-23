@@ -177,7 +177,7 @@ Day 1, S50 for Day 2, S70 for Day 3), and list them in their report.
 | **2·090** Ground as an impedance: returns, loops and differential sensing | Maths Bench + Animation — Graph first: 2 A × 10 mΩ = 20 mV; 1 LSB = 3.3 V / 4096 ≈ | 2 poe, 1 numeric, 1 checkpoint | 3 understand, 1 use |
 | **3·010** Parasitic C and L: what probes and wiring add | Maths Bench — the ×10 probe and the scope input as a compensated divider: 9 MΩ ∥ C_comp in the | 3 poe, 1 poll, 1 checkpoint | 5 understand |
 | **3·020** Conditioning AC for the ADC: bias, aliasing and the anti-alias filter | Maths Bench — a true sine sin(2π·f·t) (thin), its sampled-and-held staircase sin(2π·f·floor(t·fs)/fs), | 3 poe, 2 numeric, 2 flash, 1 checkpoint | 4 use, 3 understand, 1 create |
-| **3·030** Sampling instants: timing and jitter | Plot — a 50 Hz, 1 V sine sampled at fs = 2 kHz, two staircases: at the intended instants, | 2 poe, 1 poll, 1 checkpoint | 3 understand, 1 create |
+| **3·030** Sampling instants: timing and jitter | Maths Bench — a 50 Hz, 1 V sine sampled at fs = 2 kHz, two staircases: at the intended instants, | 2 poe, 1 poll, 1 checkpoint | 3 understand, 1 create |
 | **3·040** True RMS on an MCU vs on a meter | Plot — a 0/V PWM wave (V = 1) in two views. Top: the waveform over two periods, | 3 poe, 1 numeric, 1 flash, 1 checkpoint | 4 understand, 2 use |
 | **3·050** Power on an MCU: real, reactive, and the phase-error trap | Plot — the power factor a sequential (V, then I) sampler reports, against frequency f | 3 poe, 2 numeric, 1 checkpoint | 3 understand, 2 use, 1 create |
 | **3·060** Capstone: build an AC power meter | Coding Bench — the whole ac-meter program: front end (source and load; sensors with offset, | 11 checkpoint, 3 poe | 9 use, 3 understand, 2 create |
@@ -302,7 +302,7 @@ New fixtures to build from **existing** parts: `level-shift`, `open-drain-bus`, 
 | `oversample` (noisy / too quiet / dithered), `filters` (moving average, IIR, median) | D2·040 | bits bought with time, and the latency each filter costs |
 | `two-point`, `four-ways` | D2·050 | calibration constants; one conversion written four ways with its live error |
 | `dc-lab` | D2·060 | the whole DC path to a number, fault by fault |
-| `jitter-rms` | D3·030 | random vs signal-dependent timing, averaging on and off |
+| `jitter-rms` | D3·030 | random vs signal-dependent timing, averaging on and off, a size control (spec `D3-030-03`) |
 | `true-rms` | D3·040 | whole-cycle windows, offsets, the meter's error |
 | `power` (mux delay, correction, distorted load) | D3·050 | the reported power factor drifting with frequency, then corrected |
 | `ac-meter` (full) | D3·060 | the capstone: scenarios 1–8 through six views |

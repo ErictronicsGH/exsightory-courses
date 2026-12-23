@@ -27,7 +27,7 @@ Generated from the `<!-- PLAN -->` block of every card in `notes/`. Every card a
 | 2·090 | Ground as an impedance: returns, loops and differential sensing | 40 | Animation Bench ×4, Predict–observe–explain ×2, Maths Bench: Graph ×1, Numeric answer ×1, Figure Bench ×1, Checkpoint ×1 |
 | 3·010 | Parasitic C and L: what probes and wiring add | 35 | Maths Bench: Graph ×4, Predict–observe–explain ×3, Draw Bench ×2, Figure Bench ×1, Poll ×1, Checkpoint ×1 |
 | 3·020 | Conditioning AC for the ADC: bias, aliasing and the anti-alias filter | 45 | Maths Bench: Graph ×6, Predict–observe–explain ×3, Draw Bench ×3, Numeric answer ×2, Flash quiz ×2, Figure Bench ×1, Animation Bench ×1, Analogy ×1, Checkpoint ×1 |
-| 3·030 | Sampling instants: timing and jitter | 30 | Predict–observe–explain ×2, Draw Bench ×1, Plot Bench ×1, Poll ×1, Coding Bench ×1, Equation Bench ×1, Checkpoint ×1 |
+| 3·030 | Sampling instants: timing and jitter | 30 | Predict–observe–explain ×2, Draw Bench ×2, Maths Bench: Graph ×1, Poll ×1, Coding Bench ×1, Equation Bench ×1, Checkpoint ×1 |
 | 3·040 | True RMS on an MCU vs on a meter | 40 | Predict–observe–explain ×3, Plot Bench ×2, Equation Bench ×2, Coding Bench ×1, Numeric answer ×1, Draw Bench ×1, Flash quiz ×1, Figure Bench ×1, Checkpoint ×1 |
 | 3·050 | Power on an MCU: real, reactive, and the phase-error trap | 45 | Plot Bench ×3, Predict–observe–explain ×3, Numeric answer ×2, Draw Bench ×1, Figure Bench ×1, Coding Bench ×1, Checkpoint ×1 |
 | 3·060 | Capstone: build an AC power meter | 70 | Checkpoint ×11, Coding Bench ×5, Figure Bench ×4, Draw Bench ×3, Predict–observe–explain ×3, Plot Bench ×2, Equation Bench ×1 |
@@ -352,14 +352,14 @@ Plus on every card: wall text and **Flow**. Not authored, because the compiler e
 
 ### 3·030 Sampling instants: timing and jitter · 30 min
 
-**Elements:** Predict–observe–explain ×2, Draw Bench ×1, Plot Bench ×1, Poll ×1, Coding Bench ×1, Equation Bench ×1, Checkpoint ×1.
+**Elements:** Predict–observe–explain ×2, Draw Bench ×2, Maths Bench: Graph ×1, Poll ×1, Coding Bench ×1, Equation Bench ×1, Checkpoint ×1.
 
 | # | Card | What the wall shows (bench) | Learner action | Also |
 |---|---|---|---|---|
 | 1 | When you sample matters as much as what you sample | Draw Bench: a timeline of the loop: "read ADC", "print", "check button" as blocks of different widths (the print's width c… | Predict–observe–explain | S17 |
-| 2 | Uneven spacing looks like noise | ★ Plot Bench: a 50 Hz, 1 V sine sampled at fs = 2 kHz, two staircases: at the intended instants, sin(2π·50·n/fs), and at the… | Poll |  |
+| 2 | Uneven spacing looks like noise | ★ Maths Bench: a 50 Hz, 1 V sine sampled at fs = 2 kHz, two staircases: at the intended instants, sin(2π·50·n/fs), and at the… | Poll |  |
 | 3 | Jitter error and averaging | Coding Bench: a sampling loop on a simulated 50 Hz, 1 V sine at a nominal 200 µs interval, computing RMS over 500 samples pe… | Predict–observe–explain |  |
-| 4 | Hardware-paced conversion is the fix | Equation Bench: error ≈ 2πf·A·Δt, the worst-case error of a sample taken Δt late, at the zero crossing; | Checkpoint | S73 |
+| 4 | Hardware-paced conversion is the fix | Equation Bench: error ≈ 2πf·A·Δt, the worst-case error of a sample taken Δt late, at the zero crossing; then Draw Bench: the timeline's timer row | Checkpoint | S73 |
 
 ### 3·040 True RMS on an MCU vs on a meter · 40 min
 

@@ -20,13 +20,13 @@ Conversion, but this time the question is *when* the converter looks, not how of
 
 1. **When you sample matters as much as what you sample** — The ADC does not observe every instant; it takes samples at discrete time intervals.
 2. **Uneven spacing looks like noise** — A sample interval that varies with whatever else the loop is doing produces an error that is indistinguishable from noise.
-3. **Jitter error and averaging** — Jitter error is signal-dependent, so it does not average away the way independent noise does.
+3. **Jitter error and averaging** — Jitter error depends on the signal, and when the timing itself depends on the signal it does not average away the way independent noise does.
 4. **Hardware-paced conversion is the fix** — Let the hardware, not the loop, pace each conversion, so the interval no longer depends on whatever else the code is doing.
 
 ## What the wall shows
 
 - When you sample matters as much as what you sample: Draw — a timeline of the loop: "read ADC", "print", "check button" as blocks of different widths (the
-- Uneven spacing looks like noise: Plot — a 50 Hz, 1 V sine sampled at fs = 2 kHz, two staircases: at the intended instants,
+- Uneven spacing looks like noise: Maths Bench — a 50 Hz, 1 V sine sampled at fs = 2 kHz, two staircases: at the intended instants,
 - Jitter error and averaging: Coding Bench — a sampling loop on a simulated 50 Hz, 1 V sine at a nominal 200 µs interval, computing RMS
 - Hardware-paced conversion is the fix: Equation — error ≈ 2πf·A·Δt, the worst-case error of a sample taken Δt late, at the zero crossing;
 

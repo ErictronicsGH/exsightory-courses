@@ -61,7 +61,8 @@ Existing drawings in `bench-courses/draw` that this course can reuse:
   - the wire as R, L and C, and its final state (D3·010): `wire-as-rlc` and `probe-parasitics` exist in `circuit-ideas`;
   - the anti-alias filter chain, and the capstone voltage path with a waveform at each node (D3·020): asked of Benches,
     `filter-before-the-sampler` and `capstone-voltage-path`; the fold, `frequency-folding`, exists in `sampling`;
-  - the loop timeline (D3·030);
+  - the loop timeline (D3·030): drawn, in Draw's `sampling` (`loop-or-timer-sampling`); a time scale with real durations
+    asked of Benches;
   - `half-wave-mean` (D3·040, exists);
   - the capstone architecture, both paths, and its reverse walk (D3·060).
 

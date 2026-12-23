@@ -29,8 +29,8 @@ One line each. Status: `done` · `in-progress` · `paused` · `not-started` · `
 | U027 | Bench specs, D2·090 Ground as an impedance: returns, loops and differential sensing (40 min) | done | U002, U003 |
 | U028 | Bench specs, D3·010 Parasitic C and L: what probes and wiring add (35 min) | done | U002, U003 |
 | U029 | Bench specs, D3·020 Conditioning AC for the ADC: bias, aliasing and the anti-alias filter (45 min) | done | U002, U003 |
-| U030 | Bench specs, D3·030 Sampling instants: timing and jitter (30 min) | in-progress | U002, U003 |
-| U031 | Bench specs, D3·040 True RMS on an MCU vs on a meter (40 min) | not-started | U002, U003 |
+| U030 | Bench specs, D3·030 Sampling instants: timing and jitter (30 min) | done | U002, U003 |
+| U031 | Bench specs, D3·040 True RMS on an MCU vs on a meter (40 min) | in-progress | U002, U003 |
 | U032 | Bench specs, D3·050 Power on an MCU: real, reactive, and the phase-error trap (45 min) | not-started | U002, U003 |
 | U033 | Bench specs, D3·060 Capstone: build an AC power meter (70 min) | not-started | U002, U003 |
 | U034 | Bench specs, D3·070 Wrap-up: staged faults, the checklist and Q&A (35 min) | not-started | U002, U003 |
