@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U031 brief — D3·040 True RMS</title>
+<style>
+:root{color-scheme:dark;--bg:#0E1217;--panel:#151B22;--ink:#E8EAED;--muted:#9AA3AD;--faint:#3A424C;--teal:#2DD4BF;--amber:#F5B942;--violet:#A78BFA;--lime:#A3E635;--rose:#F472B6;--azure:#60A5FA}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:16px}h1{font-size:22px;margin:8px 0 4px}h2{font-size:18px;margin:0 0 6px}h3{font-size:15px;margin:12px 0 4px}
+section{background:var(--panel);border:1px solid var(--faint);border-radius:10px;padding:14px 16px;margin:14px 0;scroll-margin-top:64px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--faint)}
+button{background:#1C242D;color:var(--ink);border:1px solid var(--faint);border-radius:6px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--muted)}button.on{border-color:var(--teal);color:var(--teal)}
+.tag{display:inline-block;font-size:12px;border-radius:4px;padding:1px 7px;margin-right:6px;border:1px solid}
+.t-code{color:var(--teal);border-color:var(--teal)}.t-eq{color:var(--violet);border-color:var(--violet)}.t-el{color:var(--amber);border-color:var(--amber)}
+.t-act{color:var(--lime);border-color:var(--lime)}.t-acc{color:var(--rose);border-color:var(--rose)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.map a{display:block;background:#10161C;border:1px solid var(--faint);border-radius:8px;padding:8px;color:var(--ink);text-decoration:none;font-size:13px}
+.map a b{display:block;font-size:14px;margin:2px 0}
+svg{width:100%;height:auto;display:block;background:#0B0F14;border-radius:8px}
+.sl{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0}
+.sl label{flex:1 1 220px;font-size:13px;color:var(--muted)}.sl label span{float:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.sl input{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.note{color:var(--muted);font-size:13px}
+textarea{width:100%;min-height:54px;background:#0B0F14;color:var(--ink);border:1px solid var(--faint);border-radius:6px;padding:6px;font:inherit;font-size:14px}
+.fb label{font-size:13px;color:var(--amber)}
+.q{margin:14px 0 4px}.block{display:inline-block;font-size:11px;color:#0E1217;background:var(--rose);border-radius:3px;padding:0 5px;margin:0 6px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--faint);padding:5px 6px;text-align:left;vertical-align:top}
+.pass{color:var(--lime)}.wait{color:var(--amber)}
+pre.code{background:#0B0F14;border:1px solid var(--faint);border-radius:8px;padding:10px 12px;font:13px/1.5 ui-monospace,Consolas,monospace;overflow-x:auto;margin:8px 0}
+pre.code b{color:var(--amber);font-weight:400}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.scroll{overflow-x:auto}
+table.run{font:13px/1.35 ui-monospace,Consolas,monospace;background:#0B0F14;border-radius:8px}table.run td,table.run th{padding:2px 8px;text-align:right;border-bottom:1px solid #1E262F}
+table.run th{color:var(--muted);font-weight:400}table.run tr.cur td{color:var(--amber)}table.run tr.dim td{color:#4B5560}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){main{padding:10px}section{scroll-margin-top:96px}.scroll svg{min-width:760px}}
+</style></head><body><main>
+<h1>U031 brief: D3·040 True RMS on an MCU vs on a meter</h1>
+<p class="note">40 minutes, seven cards, the fourth module of Day 3, at 14:05 GMT. Each card shows the visual this unit proposes, live. <b>The accuracy check ran first.</b> The module’s main numbers all hold: 0.707 V and 230 V, the window’s 11 % low to 10 % high, the form factors, the meter 11 % high at 50 % duty and a third low at 10 %, the 1.80 V. <b>Nine points need your decision.</b> Two change what a number means. <b>F1:</b> the buffer’s codes 2432 and 2778 are rounded; the course’s converter truncates and gives 2431 and 2777. <b>F6:</b> on PWM the meter reads high at 50 % only if the firmware also drops the wave’s average level; if it keeps it, the meter reads 21 % low there.</p>
+<div class="top"><span class="note">Feedback</span><button onclick="showFb()">Show what I've entered</button><button onclick="clearFb()">Clear</button><a href="#find" style="color:var(--teal);font-size:13px">Go to the decisions</a><span id="fbsum" class="note"></span></div>
+<pre id="fbout" style="display:none;white-space:pre-wrap;background:#0B0F14;border:1px solid var(--faint);border-radius:8px;padding:10px;font-size:13px"></pre>
+<section><h2>The module at a glance</h2><div class="map">
+<a href="#c1">Card 1<b>Accumulate squares, divide, root</b><span class="tag t-code">Coding</span><span class="tag t-act">numeric</span><span class="tag t-acc">F1 F2 F9</span></a>
+<a href="#c2">Card 2<b>Over a whole number of cycles</b><span class="tag t-eq">Maths</span><span class="tag t-act">predict</span><span class="tag t-acc">F3 F4</span></a>
+<a href="#c3">Card 3<b>The integrated average</b><span class="tag t-el">Draw</span><span class="tag t-acc">F5</span></a>
+<a href="#c4">Card 4<b>An average-responding meter assumes a sine</b><span class="tag t-eq">Equation</span><span class="tag t-act">flash</span></a>
+<a href="#c5">Card 5<b>On PWM, wrong by a predictable amount (centrepiece)</b><span class="tag t-eq">Maths</span><span class="tag t-act">predict</span><span class="tag t-acc">F6 F7</span></a>
+<a href="#c6">Card 6<b>Coupling and DC offset</b><span class="tag t-eq">Equation</span><span class="tag t-code">Coding</span><span class="tag t-act">predict</span><span class="tag t-acc">F9</span></a>
+<a href="#c7">Card 7<b>Firmware can beat the multimeter</b><span class="tag t-el">Figure</span><span class="tag t-act">checkpoint</span><span class="tag t-acc">F8</span></a>
+<a href="#find">Decisions<b>nine accuracy, five design</b><span class="tag t-act">your choice</span></a></div>
+<p class="note"><b>Time: no slack.</b> The Flow is 1,480 words, 11.4 min at 130 wpm. The rest is estimated: 12 min for the six learner actions, 13 for the demonstrations, 3 for moving between seven cards. That makes <b>about 39 of 40 minutes</b>. The recommended wording adds about 70 words, half a minute. Reported only.</p>
+<p class="note"><b>Cross-references checked (A4).</b> ✓ D3·030’s hand-off (evenly spaced samples; the first thing wanted is the true RMS). ✓ S26 from D2·070 (equal heating). ✓ S24 from D2·040 and D2·070 (mean, median, mode; RMS as another average). ✓ S25 from D2·070 (0.707 flagged hard; square 1.000, triangle 0.577). ✓ S72 from D3·020 (“somebody has to take it out again”), apart from “this morning” (F9). ✓ S74 is harvested in D3·060. ✓ 325.3 V and the 1.0 V peak at the pin are the capstone’s. ✓ D2·070 already said a true-RMS meter’s specification states its crest factor. A meter’s bandwidth is new on card 7; its figure shows it.</p></section>
+
+<section id="c1"><h2>Card 1 · Accumulate squares, divide, root</h2><p><span class="tag t-code">Coding Bench (D1)</span> One 50 Hz cycle of the capstone’s voltage path: 20 codes, bias at code 2048. Each row is one pass of the loop.</p>
+<pre class="code" id="code1"></pre><div class="two"><div class="scroll"><table class="run" id="t1"></table></div><div class="scroll"><svg id="p1" viewBox="0 0 620 520"></svg></div></div>
+<div class="row"><button id="s0">Start</button><button id="s1">Step</button><button id="s2">Run to the end of the window</button><span class="note" style="margin-left:10px">Buffer</span><button id="b0">As written: 2048, 2432, 2778</button><button id="b1" class="on">Truncating converter: 2048, 2431, 2777 (F1)</button></div>
+<p class="note" id="n1"></p><div class="fb"><label>Your feedback on card 1</label><textarea data-k="c1"></textarea></div></section>
+
+<section id="c2"><h2>Card 2 · Over a whole number of cycles</h2><p><span class="tag t-eq">Maths Bench (D2)</span> The RMS a window reports, against the window’s length in cycles. Signal: a 1 V sine plus an offset. Dashed: the true RMS. The shaded band is everything the reading can be as the start of the window moves.</p>
+<div class="scroll"><svg id="p2" viewBox="0 0 1100 420"></svg></div>
+<div class="sl"><label>Where the window starts (φ) <span id="phO"></span><input type="range" id="ph" min="0" max="360" step="1" value="45"></label><label>DC offset (b) <span id="bbO"></span><input type="range" id="bb" min="0" max="0.5" step="0.01" value="0"></label></div>
+<div class="row"><button id="w0">Clean sine</button><button id="w1">Offset 0.3 V</button></div>
+<p class="note" id="n2"></p><div class="fb"><label>Your feedback on card 2</label><textarea data-k="c2"></textarea></div></section>
+
+<section id="c3"><h2>Card 3 · The integrated average</h2><p><span class="tag t-el">Draw Bench</span> The drawing <i>half-wave-mean</i> already exists on the Draw Bench and is reused unchanged (D3). This is a sketch of what it shows.</p>
+<div class="scroll"><svg id="p3" viewBox="0 0 1100 330"></svg></div>
+<div class="row"><button id="h0">Half a sine</button><button id="h1">The area under it</button><button id="h2" class="on">The same area as a rectangle</button></div>
+<p class="note" id="n3"></p><div class="fb"><label>Your feedback on card 3</label><textarea data-k="c3"></textarea></div></section>
+
+<section id="c4"><h2>Card 4 · An average-responding meter assumes a sine</h2><p><span class="tag t-eq">Equation Bench</span> Three waves with a 1 V peak. The meter rectifies, takes the average (amber) and multiplies by 1.11 (rose). The true RMS is teal.</p>
+<div class="scroll"><svg id="p4" viewBox="0 0 1100 360"></svg></div>
+<div class="row"><button id="f0" class="on">Sine</button><button id="f1">Square</button><button id="f2">Triangle</button></div>
+<p class="note" id="n4"></p><div class="fb"><label>Your feedback on card 4</label><textarea data-k="c4"></textarea></div></section>
+
+<section id="c5"><h2>Card 5 · On PWM, the meter is wrong by a predictable amount</h2><p><span class="tag t-eq">Maths Bench (D2)</span> A PWM wave between 0 and 1 V. Top: the wave, with its average level dashed. Bottom, against the duty cycle: the true RMS of its AC part (teal) and what an average-responding meter shows (rose).</p>
+<div class="scroll"><svg id="p5" viewBox="0 0 1100 560"></svg></div>
+<div class="sl"><label>Duty cycle (D) <span id="duO"></span><input type="range" id="du" min="0.02" max="0.98" step="0.002" value="0.5"></label></div>
+<div class="row"><button id="u0">50 %: a square wave</button><button id="u1">28 %: they agree</button><button id="u2">10 %</button><span class="note" style="margin-left:10px">Firmware</span><button id="k0" class="on">Drops the average level</button><button id="k1">Keeps the average level (F6)</button></div>
+<p class="note" id="n5"></p><div class="fb"><label>Your feedback on card 5</label><textarea data-k="c5"></textarea></div></section>
+
+<section id="c6"><h2>Card 6 · Coupling and DC offset</h2><p><span class="tag t-eq">Equation Bench</span> V<sub>RMS</sub> = √(V<sub>DC</sub>² + V<sub>AC,RMS</sub>²), drawn as a right triangle: the DC part along the bottom, the AC part (0.707 V) up the side, the reading along the slope (D4). <span class="tag t-code">Coding Bench</span> then runs card 1’s program with its bias line switched off.</p>
+<div class="scroll"><svg id="p6" viewBox="0 0 1100 330"></svg></div>
+<div class="sl"><label>DC part (V<sub>DC</sub>) <span id="dcO"></span><input type="range" id="dc" min="0" max="1.65" step="0.01" value="1.65"></label></div>
+<div class="row"><button id="g0">No DC part</button><button id="g1">Our bias: 1.65 V</button></div>
+<p class="note" id="n6"></p><div class="fb"><label>Your feedback on card 6</label><textarea data-k="c6"></textarea></div></section>
+
+<section id="c7"><h2>Card 7 · Your firmware can be more accurate than your multimeter</h2><p><span class="tag t-el">Figure Bench</span> Two handheld meters on the same wave, and the AC lines of the true-RMS one’s specification. Our own unbranded drawings in place of the photographs the PLAN asks for (D5). <b>This sketch is a placeholder for the layout only.</b></p>
+<div class="scroll"><svg id="p7" viewBox="0 0 1100 380"></svg></div>
+<div class="row"><button id="m0" class="on">The TRUE RMS mark</button><button id="m1">The crest-factor line</button><button id="m2">The bandwidth line</button></div>
+<p class="note" id="n7"></p><div class="fb"><label>Your feedback on card 7</label><textarea data-k="c7"></textarea></div></section>
+
+<section id="find"><h2>Decisions: yours</h2><p class="note">The accuracy points block this module until you choose. The first option is my recommendation on each. Click your choices here, or answer in the chat; “apply all recommended” is enough.</p><div id="fd"></div>
+<div class="fb"><label>Anything else on this unit</label><textarea data-k="general"></textarea></div></section>
+<section id="gates"><h2>Six-gate report for this page</h2><table><tr><th>Gate</th><th>Result</th><th>This pass</th></tr>
+<tr><td>1 Realism ≥ 95 %</td><td class="wait">schematic only</td><td>Graphs, a table and a triangle. Card 7’s two meters are a layout placeholder, not the drawing: the real one is the Benches lane’s, to the unbranded rule.</td></tr>
+<tr><td>2 Science 100 %</td><td class="pass">pass, with limits stated</td><td>Ideal waves and an ideal meter: full-wave rectifier, perfect averaging, the sine’s form factor π/(2√2), an AC-coupled input. Card 5 says which part of the wave each instrument reads. <b>Card 7’s specification figures are illustrative</b> and say so on the picture; a data sheet is to be read before the spec quotes any.</td></tr>
+<tr><td>3 Maths 100 %</td><td class="pass">pass</td><td>Every number recomputed in Node; card 2’s formula also against a numerical integral (agreement to 11 digits). The graphs compute theirs live from the same formulas. Card 1 prints three decimals, so that the program’s 1.795 V and the equation’s 1.795 V agree on card 6 (at two decimals they would read 1.79 and 1.80).</td></tr>
+<tr><td>4 Visualization 100 %</td><td class="pass">pass</td><td>The accumulator grows as a staircase under the samples; the window’s error is a band round the true line; the meter’s three levels sit on the wave they come from; the DC and AC parts are the sides of one triangle.</td></tr>
+<tr><td>5 Consistency</td><td class="pass">pass</td><td>One converter (12 bits, 3.3 V, truncating), one signal at the pin (1 V peak on 1.65 V, 230 V at 325.3 V per volt), teal for the true RMS and rose for the meter on every card. Card 7’s two displays show card 5’s wave at 10 % duty. The sampling rate here is 1 kS/s (20 per cycle); D3·030 used 5 kS/s and the capstone uses 5 kS/s: each says its own.</td></tr>
+<tr><td>6 Professional design</td><td class="pass">pass (EN only)</td><td>Checked in the browser at desktop and phone width (on a phone the drawings scroll sideways). French comes with the libraries.</td></tr></table></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const C={bg:'#0B0F14',ink:'#E8EAED',muted:'#9AA3AD',faint:'#3A424C',grid:'#1E262F',teal:'#2DD4BF',amber:'#F5B942',violet:'#A78BFA',lime:'#A3E635',rose:'#F472B6',azure:'#60A5FA'};
+function el(p,t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function tx(p,x,y,s,o={}){const e=el(p,'text',{x,y,fill:o.fill||C.muted,'font-size':o.size||13,'text-anchor':o.anchor||'middle','font-family':o.mono?'ui-monospace,Consolas,monospace':'system-ui,Segoe UI,sans-serif'});if(o.weight)e.setAttribute('font-weight',o.weight);e.textContent=s;return e}
+function path(p,d,col,w,dash){return el(p,'path',{d,fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'none','stroke-linejoin':'round'})}
+function radio(ids,cb){ids.forEach(id=>$(id).onclick=()=>{ids.forEach(j=>$(j).classList.toggle('on',j===id));cb(id)})}
+const ST={get(k){try{return localStorage.getItem('u031:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('u031:'+k,v)}catch(e){}},keys(){try{return Object.keys(localStorage).filter(k=>k.startsWith('u031:'))}catch(e){return[]}}};
+window.u031Feedback=()=>Object.fromEntries(ST.keys().sort().map(k=>[k.slice(5),ST.get(k.slice(5))]));
+function sum(){const n=ST.keys().length;$('fbsum').textContent=n?n+' saved':''}
+function showFb(){const f=u031Feedback(),k=Object.keys(f);$('fbout').style.display='block';$('fbout').textContent=k.length?k.map(x=>x+': '+f[x]).join('\n'):'Nothing entered yet.'}
+function clearFb(){ST.keys().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});document.querySelectorAll('textarea').forEach(t=>t.value='');document.querySelectorAll('.bar').forEach(b=>b.querySelectorAll('button').forEach(x=>x.classList.remove('on')));sum()}
+function axes(s,x0,x1,y0,y1,xs,ys,X,Y,fx=v=>v,fy=v=>v){xs.forEach(v=>{el(s,'line',{x1:X(v),y1:y0,x2:X(v),y2:y1,stroke:C.grid});tx(s,X(v),y1+18,fx(v),{size:12})});ys.forEach(v=>{el(s,'line',{x1:x0,y1:Y(v),x2:x1,y2:Y(v),stroke:C.grid});tx(s,x0-8,Y(v)+4,fy(v),{size:12,anchor:'end'})})}
+const line=(f,x0,x1,n,X,Y)=>{let d='';for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}return d};
+const S=Math.sin,PI=Math.PI,TAU=2*PI,LSB=3.3/4096,K=PI/(2*Math.SQRT2),V=i=>+$(i).value,out=(i,t)=>$(i+'O').textContent=t;
+const ro=(s,x,y,l,v,c)=>{tx(s,x,y,l,{anchor:'start'});tx(s,x,y+25,v,{anchor:'start',fill:c||C.ink,size:20,weight:700})};
+const pc=v=>(Math.abs(v)<.05?'0.0':(v<0?'−':'+')+Math.abs(v).toFixed(1))+' %';
+const pre=(ids,vals,inp,draw)=>{const mark=()=>ids.forEach((id,i)=>$(id).classList.toggle('on',Math.abs(V(inp)-vals[i])<1e-3));ids.forEach((id,i)=>$(id).onclick=()=>{$(inp).value=vals[i];draw();mark()});$(inp).addEventListener('input',()=>{draw();mark()});mark()};
+
+/* ---------- card 1: the true-RMS routine ---------- */
+let BUF=1,K1=3;
+const codes=r=>Array.from({length:20},(_,n)=>{const v=(1.65+S(TAU*n/20))/LSB;return r?Math.round(v):Math.floor(v+1e-9)});
+function d1(){const c=codes(!BUF),v=c.map(x=>(x-2048)*LSB),q=v.map(x=>x*x);let acc=0;const run=q.map(x=>acc+=x);
+ $('code1').innerHTML=['total = 0.0','for code in buffer:               # 20 codes: one 50 Hz cycle','    v = (code - <b>2048</b>) * 3.3 / 4096  # volts, with the bias taken off','    total += v * v                # accumulate the squares','rms = sqrt(total / 20)            # divide, then root'].join('\n');
+ let h='<tr><th>n</th><th>code</th><th>v (V)</th><th>v² (V²)</th><th>total (V²)</th></tr>';
+ for(let n=0;n<20;n++)h+=`<tr class="${n<K1?(n===K1-1&&K1<20?'cur':''):'dim'}"><td>${n}</td><td>${c[n]}</td><td>${n<K1?(v[n]<0?'−':'')+Math.abs(v[n]).toFixed(3):''}</td><td>${n<K1?q[n].toFixed(3):''}</td><td>${n<K1?run[n].toFixed(3):''}</td></tr>`;$('t1').innerHTML=h;
+ const s=$('p1');s.innerHTML='';const X=n=>70+n*26,Y=y=>130-y*85,Y2=y=>480-y*19;
+ axes(s,70,590,35,225,[0,5,10,15,20],[-1,0,1],X,Y,v=>v,v=>v+' V');tx(s,70,22,'The samples, bias removed',{anchor:'start',fill:C.ink});path(s,line(n=>S(TAU*n/20),0,20,200,X,Y),C.faint,1.4);
+ for(let n=0;n<20;n++){const on=n<K1;path(s,`M${X(n)} ${Y(0)}V${Y(v[n])}`,on?C.teal:C.faint,on?2:1);el(s,'circle',{cx:X(n),cy:Y(v[n]),r:4,fill:on?C.teal:C.faint})}
+ axes(s,70,590,290,480,[0,5,10,15,20],[0,5,10],X,Y2,v=>v,v=>v+' V²');tx(s,70,277,'The accumulator: it only ever adds squares',{anchor:'start',fill:C.ink});tx(s,330,515,'sample number',{size:12});
+ let d=`M${X(0)} ${Y2(0)}`;for(let n=0;n<K1;n++)d+=`V${Y2(run[n]).toFixed(1)}H${X(n+1)}`;path(s,d,C.amber,2.5);
+ const done=K1===20,tot=run[K1-1]||0,r=Math.sqrt(run[19]/20);
+ if(K1)tx(s,Math.min(X(K1)+8,520),Y2(tot)-8,tot.toFixed(3)+' V²',{anchor:'start',fill:C.amber,size:15,weight:700,mono:true});
+ if(done){tx(s,84,312,`÷ 20 = ${(run[19]/20).toFixed(4)} V²`,{anchor:'start',fill:C.lime,size:14,weight:700,mono:true});tx(s,84,334,`√ = ${r.toFixed(3)} V`,{anchor:'start',fill:C.lime,size:14,weight:700,mono:true});tx(s,84,356,`× 325.3 = ${(r*325.3).toFixed(0)} V`,{anchor:'start',fill:C.lime,size:14,weight:700,mono:true})}
+ $('n1').innerHTML=(K1===0?'Nothing added yet.':done?`Twenty squares add up to ${run[19].toFixed(3)} V². Divided by 20 and rooted: <b>${r.toFixed(3)} V at the pin</b>, and the path’s 325.3 V per volt turns that back into ${(r*325.3).toFixed(0)} V.`:`After ${K1} sample${K1>1?'s':''} the running sum is <b>${tot.toFixed(3)} V²</b>.`)+(K1===3?(BUF?' With the truncating converter’s codes the room’s answer is 0.440 V², not 0.442 (F1).':' This is the PLAN’s 0.442 V²: its codes are rounded to the nearest (F1).'):'')}
+$('s0').onclick=()=>{K1=0;d1()};$('s1').onclick=()=>{K1=Math.min(20,K1+1);d1()};$('s2').onclick=()=>{K1=20;d1()};radio(['b0','b1'],k=>{BUF=+k[1];d1()});
+
+/* ---------- card 2: the RMS window ---------- */
+const RW=(W,p,b)=>Math.sqrt(Math.max(0,b*b+2*b*(Math.cos(p)-Math.cos(TAU*W+p))/(TAU*W)+.5-(S(2*TAU*W+2*p)-S(2*p))/(8*PI*W)));
+function rng(W,b){let lo=9,hi=0;for(let d=0;d<360;d+=1){const r=RW(W,d*PI/180,b);if(r<lo)lo=r;if(r>hi)hi=r}return[lo,hi]}
+function d2(){const s=$('p2');s.innerHTML='';const p=V('ph')*PI/180,b=V('bb'),T=Math.sqrt(b*b+.5),X=w=>90+(w-.5)*256,Y=v=>370-(v-.3)*355;
+ axes(s,90,730,30,370,[.5,1,1.5,2,2.5,3],[.4,.6,.8,1,1.2],X,Y,v=>v,v=>v.toFixed(1)+' V');tx(s,410,410,'length of the window, in cycles',{size:12});
+ let up='',dn='';for(let i=0;i<=250;i++){const w=.5+2.5*i/250,[lo,hi]=rng(w,b);up+=(i?'L':'M')+X(w).toFixed(1)+' '+Y(hi).toFixed(1);dn='L'+X(w).toFixed(1)+' '+Y(lo).toFixed(1)+dn}
+ el(s,'path',{d:up+dn+'Z',fill:C.teal,'fill-opacity':.13});path(s,`M90 ${Y(T)}H730`,C.lime,1.8,'7 5');tx(s,730,22,'Dashed: the true RMS, '+T.toFixed(3)+' V',{anchor:'end',fill:C.lime,size:12});
+ path(s,line(w=>RW(w,p,b),.5,3,500,X,Y),C.teal,2.5);
+ [[1,C.azure],[1.25,C.violet],[1.5,C.amber]].forEach(([w,c])=>{path(s,`M${X(w)} 30V370`,c,1,'3 5');el(s,'circle',{cx:X(w),cy:Y(RW(w,p,b)),r:6,fill:c})});
+ const row=(y,w,c)=>{const e=(RW(w,p,b)/T-1)*100,[lo,hi]=rng(w,b);tx(s,765,y,`Over ${w} cycle${w>1?'s':''}`,{anchor:'start'});tx(s,765,y+25,pc(e),{anchor:'start',fill:c,size:20,weight:700});tx(s,765,y+45,Math.max(T-lo,hi-T)<5e-4?'true wherever the window starts':`from ${pc((lo/T-1)*100)} to ${pc((hi/T-1)*100)} as the start moves`,{anchor:'start',size:12})};
+ row(60,1,C.azure);row(150,1.5,C.amber);row(240,1.25,C.violet);
+ tx(s,765,335,'A fixed 20 ms window at 49.5 Hz holds 0.99 cycle:',{anchor:'start',size:12});const[lo,hi]=rng(.99,b);tx(s,765,353,`${pc((lo/T-1)*100)} to ${pc((hi/T-1)*100)}`,{anchor:'start',fill:C.ink});
+ out('ph',V('ph')+'°');out('bb',b.toFixed(2)+' V');
+ $('n2').innerHTML=b<.005?'With no offset the band closes to a point at every half cycle: the square of a sine repeats twice a cycle, so one cycle and one and a half read the same. At one and a quarter the clean sine is still up to 6.6 % off (F3).':'With an offset the band closes only at whole cycles. At one and a half cycles the reading now depends on where the window starts; at one, two and three it does not.'}
+$('ph').oninput=d2;pre(['w0','w1'],[0,.3],'bb',d2);
+
+/* ---------- card 3: half-wave mean ---------- */
+function d3(k){const s=$('p3');s.innerHTML='';const X=t=>150+t*520,Y=v=>280-v*220,M=2/PI;
+ axes(s,150,670,60,280,[0,.25,.5,.75,1],[0,.5,1],X,Y,v=>['0','','T/4','','T/2'][v*4],v=>v===0?'0':v===1?'peak':'');
+ if(k>=1)el(s,'path',{d:line(t=>S(PI*t),0,1,120,X,Y)+`L${X(1)} ${Y(0)}L${X(0)} ${Y(0)}Z`,fill:C.teal,'fill-opacity':k>=2?.12:.3});
+ path(s,line(t=>S(PI*t),0,1,120,X,Y),C.teal,3);
+ if(k>=2){el(s,'rect',{x:X(0),y:Y(M),width:520,height:Y(0)-Y(M),fill:C.amber,'fill-opacity':.22,stroke:C.amber,'stroke-width':2});tx(s,X(1)+10,Y(M)+5,'0.637 of the peak',{anchor:'start',fill:C.amber,size:15,weight:700});path(s,`M150 ${Y(Math.SQRT1_2)}H670`,C.muted,1,'4 5');tx(s,X(1)+10,Y(Math.SQRT1_2)+2,'RMS, 0.707 (Day 2)',{anchor:'start',size:12})}
+ ro(s,880,90,'Area under the hump','(2/π) × peak × T/2');if(k>=2)ro(s,880,170,'Divided by its width, T/2','2/π = 0.637',C.amber);
+ $('n3').innerHTML=['Half a cycle of a sine, from zero to zero.','The area under the curve: what an integrator adds up over that half cycle.','<b>An average that is an area divided by a time.</b> The rectangle has the hump’s area and its width; its height is the integrated average. A full-wave rectifier makes every half cycle this hump, so this is the level a slow RC filter settles to inside the meter of the next card.'][k]}
+radio(['h0','h1','h2'],k=>d3(+k[1]));
+
+/* ---------- card 4: form factor ---------- */
+const WV=[['a sine',x=>S(TAU*x),2/PI,Math.SQRT1_2],['a square wave',x=>(x%1)<.5?1:-1,1,1],['a triangle wave',x=>{const u=x%1;return u<.25?4*u:u<.75?2-4*u:4*u-4},.5,1/Math.sqrt(3)]];
+function d4(i){const s=$('p4');s.innerHTML='';const[nm,f,mean,rms]=WV[i],X=t=>90+t*320,Y=v=>180-v*130,rd=K*mean,e=(rd/rms-1)*100;
+ axes(s,90,730,50,310,[0,.5,1,1.5,2],[-1,0,1],X,Y,v=>v?v+' T':'0',v=>v+' V');
+ el(s,'path',{d:line(x=>Math.abs(f(x)),0,2,800,X,Y)+`L${X(2)} ${Y(0)}L${X(0)} ${Y(0)}Z`,fill:C.amber,'fill-opacity':.13});path(s,line(f,0,2,800,X,Y),C.muted,1.6,'5 4');path(s,line(x=>Math.abs(f(x)),0,2,800,X,Y),C.ink,2.2);
+ [[mean,C.amber,2],[rms,C.teal,4.5],[rd,C.rose,2]].forEach(([v,c,w])=>path(s,`M90 ${Y(v)}H730`,c,w));
+ tx(s,90,34,'Solid: the wave after the rectifier. Dashed: the wave itself.',{anchor:'start'});
+ ro(s,765,60,'Rectified average',mean.toFixed(3)+' V',C.amber);ro(s,765,128,'True RMS',rms.toFixed(3)+' V',C.teal);ro(s,765,196,'Form factor (RMS ÷ average)',(rms/mean).toFixed(3));ro(s,765,264,'The meter shows 1.11 × average',rd.toFixed(3)+' V',C.rose);
+ tx(s,765,335,Math.abs(e)<.05?'right':pc(e).replace('+','').replace('−','')+(e>0?' high':' low'),{anchor:'start',fill:Math.abs(e)<.05?C.lime:C.rose,size:17,weight:700});
+ $('n4').innerHTML=i===0?'On a sine the rose line lies on the teal one: 1.11 is the sine’s own form factor, π/(2√2) = 1.1107.':i===1?'A square wave’s average is already its RMS. The meter multiplies by 1.11 all the same, and reads 11 % high.':'A triangle’s RMS is 1.155 times its average. The meter’s 1.11 falls short: 3.8 % low.'}
+radio(['f0','f1','f2'],k=>d4(+k[1]));
+
+/* ---------- card 5: PWM ---------- */
+let KEEP=0;
+function d5(){const s=$('p5');s.innerHTML='';const D=V('du'),X=t=>90+t*320,Y=v=>170-v*120,XD=d=>90+d*640,YB=v=>520-v*290;
+ axes(s,90,730,40,170,[0,.5,1,1.5,2],[0,1],X,Y,v=>v?v+' T':'0',v=>v+' V');let d=`M${X(0)} ${Y(1)}`;for(let k=0;k<2;k++)d+=`H${X(k+D)}V${Y(0)}H${X(k+1)}`+(k<1?`V${Y(1)}`:'');path(s,d,C.ink,2.4);
+ path(s,`M90 ${Y(D)}H730`,C.amber,1.5,'6 5');tx(s,724,Y(D)-6,'average level '+D.toFixed(2)+' V',{anchor:'end',fill:C.amber,size:12});
+ axes(s,90,730,220,520,[0,.2,.4,.6,.8,1],[0,.2,.4,.6,.8,1],XD,YB,v=>(v*100).toFixed(0)+' %',v=>v.toFixed(1)+' V');tx(s,410,552,'duty cycle',{size:12});
+ const t=x=>Math.sqrt(x*(1-x)),m=x=>K*2*x*(1-x);
+ el(s,'path',{d:line(t,0,1,300,XD,YB)+line(m,1,0,300,XD,YB).replace('M','L')+'Z',fill:C.rose,'fill-opacity':.14});
+ path(s,line(t,0,1,300,XD,YB),C.teal,2.8);path(s,line(m,0,1,300,XD,YB),C.rose,2.8);if(KEEP)path(s,line(x=>Math.sqrt(x),0,1,300,XD,YB),C.azure,2.4,'7 5');
+ path(s,`M${XD(D)} 220V520`,C.muted,1,'3 5');el(s,'circle',{cx:XD(D),cy:YB(t(D)),r:6,fill:C.teal});el(s,'circle',{cx:XD(D),cy:YB(m(D)),r:6,fill:C.rose});if(KEEP)el(s,'circle',{cx:XD(D),cy:YB(Math.sqrt(D)),r:6,fill:C.azure});
+ const ref=KEEP?Math.sqrt(D):t(D),e=(m(D)/ref-1)*100;
+ ro(s,765,60,'True RMS of the AC part',t(D).toFixed(3)+' V',C.teal);ro(s,765,130,'Average-responding meter',m(D).toFixed(3)+' V',C.rose);
+ if(KEEP)ro(s,765,200,'Firmware, average level kept',Math.sqrt(D).toFixed(3)+' V',C.azure);
+ ro(s,765,KEEP?270:200,KEEP?'The meter against that firmware':'The meter against the firmware',Math.abs(e)<.05?'they agree':pc(e).replace('+','').replace('−','')+(e>0?' high':' low'),Math.abs(e)<.05?C.lime:C.rose);
+ tx(s,765,360,'Peak ÷ RMS of the AC part (crest factor)',{anchor:'start',size:12});tx(s,765,380,(Math.max(D,1-D)/t(D)).toFixed(2),{anchor:'start',fill:C.ink,size:15});
+ tx(s,765,420,'Meter: ideal, AC-coupled, full-wave,',{anchor:'start',size:12});tx(s,765,437,'scaled by the sine’s 1.1107.',{anchor:'start',size:12});
+ out('du',(D*100).toFixed(1)+' %');
+ $('n5').innerHTML=KEEP?'<b>If the firmware squares the wave as it arrives, average level included, it reports √D (dashed).</b> Against that number the meter reads low at every duty: 21 % low at 50 %. The card’s “11 % high” needs both instruments to read the AC part only (F6).':'The gap is a function of the shape alone: 11 % high at 50 %, nothing near 28 % and 72 %, a third low at 10 %. Narrower than that it keeps falling: 52 % low at 5 % (F7).'}
+pre(['u0','u1','u2'],[.5,.282,.1],'du',d5);radio(['k0','k1'],k=>{KEEP=+k[1];d5()});
+
+/* ---------- card 6: DC and AC as a triangle ---------- */
+function d6(){const s=$('p6');s.innerHTML='';const dc=V('dc'),ac=Math.SQRT1_2,r=Math.hypot(dc,ac),x0=110,y0=270,u=300,x1=x0+dc*u,y1=y0-ac*u;
+ [0,.5,1,1.5].forEach(v=>{el(s,'line',{x1:x0+v*u,y1:40,x2:x0+v*u,y2:y0,stroke:C.grid});tx(s,x0+v*u,y0+20,v.toFixed(1)+' V',{size:12})});
+ el(s,'path',{d:`M${x0} ${y0}H${x1}V${y1}Z`,fill:C.teal,'fill-opacity':.08});path(s,`M${x0} ${y0}H${x1}`,C.amber,4);path(s,`M${x1} ${y0}V${y1}`,C.azure,4);path(s,`M${x0} ${y0}L${x1} ${y1}`,C.teal,4);
+ if(dc>.25)tx(s,(x0+x1)/2,y0+40,'DC part '+dc.toFixed(2)+' V',{fill:C.amber});tx(s,x1+10,(y0+y1)/2+4,'AC part 0.707 V',{anchor:'start',fill:C.azure});
+ if(dc>.25)tx(s,(x0+x1)/2-14,(y0+y1)/2-14,'RMS '+r.toFixed(3)+' V',{fill:C.teal,size:15,weight:700,anchor:'end'});
+ ro(s,765,50,'Firmware, bias not removed',r.toFixed(3)+' V',C.teal);tx(s,765,98,dc<.005?'the AC part alone':`${(r/ac).toFixed(2)} times the AC part alone`,{anchor:'start',size:12});
+ ro(s,765,135,'Firmware, bias removed first','0.707 V',C.azure);ro(s,765,205,'A meter’s AC-coupled range on this pin','0.707 V',C.azure);ro(s,765,275,'A DC-coupled “AC+DC” true-RMS range',r.toFixed(3)+' V',C.teal);
+ out('dc',dc.toFixed(2)+' V');
+ $('n6').innerHTML=dc>1.64?'<b>1.795 V, about 1.80: more than double.</b> Still a true RMS, of the wrong thing. Card 1’s program with its bias line switched off prints the same 1.795 V from the same buffer.':'A DC part adds its square to the mean of the squares, so the two parts add like the sides of a right triangle, not end to end.'}
+pre(['g0','g1'],[0,1.65],'dc',d6);
+
+/* ---------- card 7: two meters and a specification (placeholder) ---------- */
+function meter(s,x,read,mark,hot){el(s,'rect',{x,y:40,width:190,height:310,rx:22,fill:'#1A222B',stroke:C.faint,'stroke-width':2});el(s,'rect',{x:x+20,y:62,width:150,height:70,rx:6,fill:'#0B0F14',stroke:C.faint});
+ tx(s,x+160,112,read,{anchor:'end',fill:C.ink,size:34,mono:true});tx(s,x+162,126,'V AC',{anchor:'end',size:11});
+ if(mark){el(s,'rect',{x:x+24,y:140,width:86,height:20,rx:3,fill:'none',stroke:hot?C.lime:C.muted,'stroke-width':hot?2.5:1});tx(s,x+67,154,'TRUE RMS',{fill:hot?C.lime:C.muted,size:12,weight:700})}
+ el(s,'circle',{cx:x+95,cy:232,r:48,fill:'#10161C',stroke:C.faint,'stroke-width':2});path(s,`M${x+95} 232L${x+70} 196`,C.ink,4);
+ [50,95,140].forEach((dx,i)=>el(s,'circle',{cx:x+dx,cy:318,r:11,fill:'#0B0F14',stroke:i===1?C.muted:C.rose,'stroke-width':2}))}
+function d7(k){const s=$('p7');s.innerHTML='';meter(s,60,'1.999',false);meter(s,290,'3.000',true,k===0);
+ tx(s,155,372,'average-responding',{size:12});tx(s,385,372,'true RMS',{size:12});tx(s,270,26,'Both on card 5’s wave at 10 % duty, 10 V high',{fill:C.ink});
+ el(s,'rect',{x:540,y:40,width:520,height:310,rx:8,fill:'#F4F1EA'});tx(s,560,72,'AC voltage',{anchor:'start',fill:'#1A222B',size:17,weight:700});
+ const L=[['Conversion','AC-coupled, true RMS'],['Accuracy, 45 Hz to 1 kHz','±(1.0 % + 3 counts)'],['Crest factor','≤ 3 at full scale, ≤ 6 at half scale'],['Bandwidth','45 Hz to 1 kHz'],['Input impedance','10 MΩ, < 100 pF']];
+ L.forEach(([a,b],i)=>{const y=112+i*44,hot=(k===1&&i===2)||(k===2&&i===3);if(hot)el(s,'rect',{x:550,y:y-24,width:500,height:36,rx:4,fill:'#F5B942','fill-opacity':.45});tx(s,560,y,a,{anchor:'start',fill:'#1A222B',size:14});tx(s,1040,y,b,{anchor:'end',fill:'#1A222B',size:14,weight:hot?700:400});el(s,'line',{x1:560,y1:y+14,x2:1040,y2:y+14,stroke:'#C9C4B8'})});
+ tx(s,560,338,'Illustrative figures of the usual order. The spec will quote a data sheet.',{anchor:'start',fill:'#7A2E4D',size:12});
+ $('n7').innerHTML=['The same wave, two readings: 3.000 V and 1.999 V. Only one front panel says which kind of meter it is.','The 10 % duty wave has a crest factor of exactly 3.0: at this meter’s limit on a full-scale reading. A 5 % pulse (4.4) is outside it.','Harmonics above the stated band are not in the reading, and a PWM edge has harmonics far above 1 kHz. Knowing both limits is what makes the meter a reference.'][k]}
+radio(['m0','m1','m2'],k=>d7(+k[1]));
+
+const F=[
+['F1',true,'Card 1, PLAN: “The buffer starts 2048, 2432, 2778”, answer 0.442 V², explain “0, 0.309 and 0.588 V … 0, 0.096 and 0.346 V²”','Those codes are rounded to the nearest. The course’s converter truncates: 1.959 V is code 2431 (2431.6) and 2.238 V is code 2777 (2777.6). With them the samples are 0, 0.309 and 0.587 V, the squares 0, 0.095 and 0.345 V², the sum 0.440 V². The whole window still gives 0.707 V and 230 V. The first sample, 1.65 V, sits exactly on the edge between 2047 and 2048 (D1·070); the buffer is a fixed list, so it stays 2048.',['PLAN: “2048, 2431, 2777”, answer 0.440 V² ± 0.005, explain “0, 0.309 and 0.587 V, whose squares, 0, 0.095 and 0.345 V², add to 0.440 V²”. The Flow quotes none of these and is unchanged','Keep the codes and say on the bench that this buffer was rounded to the nearest','Keep']],
+['F2',true,'Card 1, Flow: “V_ADC ≈ (Code / Code_max) × V_ref”, then the numeric’s “(code − 2048) × 3.3/4096”','Code_max is 4095 on 12 bits; the course’s step is 3.3 V / 4096, and the numeric and the program use it. For code 3102 the two give 2.4998 and 2.4992 V: three quarters of an LSB apart. The room sees one rule spoken and another on the bench.',['Add one sentence after the formula: “For our converter, 12 bits on a 3.3 V reference, that is the code times 3.3 V over 4096.” The formula and its ≈ stay','Change Code_max to 2ᴺ in the formula','Keep']],
+['F3',true,'Card 2, Flow: “Even the clean sine is off by up to about 6 % over one and a quarter cycles”','It is 6.6 % low to 6.2 % high, as your PLAN says. “Up to” takes the larger, which rounds to 7.',['“…off by up to about 7 % over one and a quarter cycles.”','“…off by 6 to 7 %…”','Keep']],
+['F4',true,'Card 2, Flow and explain: “An offset, or an even harmonic, repeats only once per cycle”','An offset does not repeat at all, and a second harmonic repeats twice a cycle. What repeats once per cycle is the square of the signal that carries one. (Checked: with a third harmonic the half-cycle rule still holds; with a second it does not.)',['Flow: “With an offset, or an even harmonic, the square repeats only once per cycle, so only whole cycles average it fairly.” The explain likewise','Keep','Teacher tip only']],
+['F5',true,'Card 3, Flow: an RC low-pass “or an RC operational-amplifier circuit called a Miller integrator … The output of the circuit is proportional to the time average of the input signal”','True of the RC low-pass. A Miller integrator’s output is the running integral: with a steady input it keeps ramping. It gives the average only when it is read after a fixed time, or has a resistor across its capacitor (which makes it a low-pass filter). The sentence is from your Chapter 14.',['Add one sentence: “With the integrator, that means reading it after a fixed time, or putting a resistor across its capacitor; left alone, its output keeps growing.”','Teacher tip only','Keep']],
+['F6',true,'Card 5, ask and Flow: “The same PWM waveform goes into our firmware’s true RMS and into an average-responding meter”; “two readings of the same wave on an AC range”','The plot’s true RMS, V·√(D(1 − D)), is of the AC part only. Firmware reports that only if it subtracts the window’s mean, which card 6 teaches next. If it squares the 0-to-V wave as it arrives it reports V·√D: 0.707 V at 50 %, and the meter’s 0.555 V is then 21 % low, not 11 % high. The assumption changes the direction of the answer.',['Add after “Start at 50 %: a square wave.”: “Both readings are of the wave’s AC part, with its average level taken out: the meter by its input capacitor, the firmware by subtracting the mean. The next card says why that matters.” The bench’s caption says the same','Bench caption and teacher tip only','Keep']],
+['F7',true,'Card 5, FAULT: “disagrees with correct firmware by −33 % to +11 % depending on duty”','That is the range between 10 % and 90 % duty. Narrower pulses read lower still: 52 % low at 5 %, 78 % low at 1 %.',['“…by +11 % at 50 % duty to −33 % at 10 %, and lower still for narrower pulses…”','Keep','—']],
+['F8',true,'Card 7, checkpoint item: “a sample rate above the waveform’s significant harmonics”','D3·020 taught “greater than twice”. A rate just above the highest harmonic aliases it.',['“…a sample rate more than twice the highest harmonic that matters”. The Flow’s “fast enough for the harmonics” is unchanged','Keep','—']],
+['F9',true,'“This morning”, four places: card 1 Flow (“this morning’s bias”), S72, card 6 Flow twice','DAY23-F1: every day starts at 12:00 GMT and the bias was added at 12:35, in D3·020. The time of day depends on where each person is.',['“earlier today” in all four (“And remember the bias we added earlier today…”)','Keep','—']],
+['D1',false,'Card 1: the program','The PLAN asks for per-step columns and stepping the first three samples one line at a time.',['A Python program as on Day 2 and in D3·030: a fixed 20-code buffer, one printed row per sample (code, volts, square, total), run for three samples and then for the window, with the samples and the accumulator drawn beside the printout. Three decimals, so 0.707 and 1.795 agree with the Equation. The same work serves cards 2 and 6 (window length, bias line)','Printout only']],
+['D2',false,'Cards 2 and 5: the graphs','The PLAN says Plot. D3·020 and D3·030’s graphs went to the Maths Bench.',['Maths Bench works, as in the last two modules; the Flow’s two “On the Plot bench” become “On the Maths Bench”. Card 2 gains the shaded band (every reading the start of the window can give)','Plot, as the PLAN']],
+['D3',false,'Card 3: the drawing','half-wave-mean exists on the Draw Bench.',['Reuse it unchanged. The optional RC plot is left out (no time for it)','Reuse it and add the RC plot as Explore, off the wall']],
+['D4',false,'Card 6: how the Equation is pictured','The PLAN gives the formula with V_DC as the slider.',['The formula with a right triangle beside it: DC along the bottom, AC up the side, the reading along the slope, and the four instruments’ readings listed','The formula and its worked example only']],
+['D5',false,'Card 7: the Figure','The PLAN asks for two front-panel photographs and a specification page. The course’s rule is real but unbranded.',['Our own unbranded drawings of two handheld meters, both reading card 5’s wave at 10 % duty (3.000 and 1.999 V), and a specification table in our own layout whose figures are read from a real data sheet, cited in the spec only','Your own photographs and a data sheet page, with the brand covered']]];
+$('fd').innerHTML=F.map(([k,acc,t,w,o])=>`<div><div class="q"><b>${k} · ${t}.</b>${acc?'<span class="block">accuracy</span>':''} ${w}</div><div class="bar" data-c="${k}">${o.filter(x=>x!=='—').map((x,i)=>`<button>${i?'':'(recommended) '}${x}</button>`).join('')}</div><textarea data-k="${k}" placeholder="Optional note"></textarea></div>`).join('');
+document.querySelectorAll('.bar').forEach(b=>{const k=b.dataset.c+':choice',bs=[...b.querySelectorAll('button')],v=ST.get(k);bs.forEach((x,i)=>{if(v===String(i+1))x.classList.add('on');x.onclick=()=>{bs.forEach(y=>y.classList.toggle('on',y===x));ST.set(k,String(i+1));sum()}})});
+document.querySelectorAll('textarea').forEach(t=>{t.value=ST.get(t.dataset.k)||'';t.oninput=()=>{t.value?ST.set(t.dataset.k,t.value):localStorage.removeItem('u031:'+t.dataset.k);sum()}});
+d1();d2();d3(2);d4(0);d5();d6();d7(0);sum();
+</script></body></html>
