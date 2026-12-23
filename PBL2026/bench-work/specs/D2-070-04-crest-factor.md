@@ -169,6 +169,8 @@ None injected. The card names the two limits that matter: the converter's range 
 
 As card 2's §12. **New here**: the shapes over one another with the RMS held.
 
+Asked of Benches by crossing 2869 (2026-12-23).
+
 ## 13. Stand-in for the lecture
 
 The still of each step from the brief page.

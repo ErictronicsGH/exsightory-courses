@@ -203,6 +203,8 @@ None: ideal supplies and identical resistors.
 
 **New here**: a resistor whose temperature follows the mean power; a wave above its square with the mean's area moving; a choice of shape, holding the peak or the RMS.
 
+Asked of Benches by crossing 2869 (2026-12-23).
+
 ## 13. Stand-in for the lecture
 
 The stills of the brief page. They lose the turning of the knob; every number is there.

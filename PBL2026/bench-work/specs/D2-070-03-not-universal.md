@@ -171,6 +171,8 @@ None: ideal edges and slopes, said on the model line.
 
 As card 2's §12. **New here**: the choice of shape with the peak held, the three side by side, and a column named by the course. D3·040 card 4 can use the same scene again.
 
+Asked of Benches by crossing 2869 (2026-12-23).
+
 ## 13. Stand-in for the lecture
 
 The still of each shape from the brief page.

@@ -162,6 +162,8 @@ None: a perfect sine. A real supply's shape is slightly flattened; the stage say
 
 **New here**: a phasor joined to its trace on one clock. The step that changes to the Draw Bench (s1) is a change of picture on the wall, shown as the course's page allows; if one card can carry only one bench, s1 is the drawing as a still.
 
+Asked of Benches by crossing 2869 (2026-12-23).
+
 ## 13. Stand-in for the lecture
 
 `waveform-construction` step by step, then the path strip as a still.

@@ -41,5 +41,5 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
 - 2026-12-23 (done): owner *"Apply all recommended"*. F1–F9 and D1–D4 applied to D2·070 and D3·040, re-checked (Flow 788 words, 6.1 min). The three
   `[[demo]]` cues of cards 3 and 4 and the PLANs follow D1 and D2 (*"The same scene"*, *"Animation Bench"*). Panel, elements, course-plan, course-organization,
   studio-presentation-plan and draw-bench-status synced. **Four specs spec-ready** (19.6 of 30 min, about 1.5 more with changes of bench).
-  Scenes asked of Benches by crossing: `turning-phasor` (card 1) and `wave-rms` (cards 2, 3, 4).
+  Scenes asked of Benches by crossing **2869**: `turning-phasor` (card 1) and `wave-rms` (cards 2, 3, 4).
   **The course's own to make**: card 1's AC-pass layer on `every-stage`, once `measurement-chain` is released.
