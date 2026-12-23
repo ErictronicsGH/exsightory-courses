@@ -29,7 +29,7 @@ All of it. Every stage of the AC pass, built as one instrument, in path order.
 7. **Digitizing: the ADC and sampling** — The ADC turns each conditioned waveform into a sequence of samples: v₁ v₂ v₃ … and i₁ i₂ i₃ … Its resolution, reference, sampling rate, input range, channel architecture, offset, gain error and noise
 8. **Voltage and current need a known timing relationship** — Because p_n = v_n · i_n, each voltage sample must belong with its current sample.
 9. **Transfer and processing: the interface and the MCU** — The ADC produces the data, the interface determines how it is transferred, and the protocol defines the rules.
-10. **Codes to volts and amperes, then RMS** — A raw code is not a voltage: code → ADC voltage → conditioning scale → sensor scale → measured value.
+10. **Codes to volts and amperes, then RMS** — A raw code is not a voltage: code → ADC voltage → minus the bias → conditioning scale → sensor scale → measured value.
 11. **Power, power factor and frequency** — Instantaneous power p_n = v_n · i_n; real power is its average; apparent power is V_RMS · I_RMS; power factor is P / S.
 12. **Calibration and engineering units** — First run the meter without calibration.
 13. **Stress the meter** — Switch on controlled imperfections — sensor, analog, ADC and timing errors, and changed signal conditions — and run the core scenarios.
@@ -41,7 +41,7 @@ All of it. Every stage of the AC pass, built as one instrument, in path order.
 - From v(t) and i(t) to 230 V, 4.2 A and 0.86 PF: Figure — the AC doc §30 meter face, numbers only, waveforms hidden: 230.4 V, 3.21 A, 50.02 Hz, 612 W,
 - The architecture: two paths, one processor: Draw — the AC doc §4 architecture, built stage by stage on the Day 1 path diagram: the system splits into
 - The build, in twelve milestones: Figure — the twelve milestones (AC doc §29) as a progress bar laid along the path, each milestone under the
-- The source and the load: Plot — View 1: v(t) = 325.3·sin(2π·50·t) and i(t) = I_pk·sin(2π·50·t − φ), with φ (resistive 0°,
+- The source and the load: Maths Bench — View 1: v(t) = 325.3·sin(2π·50·t) and i(t) = I_pk·sin(2π·50·t − φ), with φ (resistive 0°,
 - Sensing voltage and current: Equation — the two sensor scales: k_V = 1.0 V / 325.3 V ≈ 3.07 mV per volt, and k_I = 0.8 V / I_pk. The AC
 - Conditioning both paths: Draw — the capstone voltage path from 020's last card, now with the current path beside it. Then View 3 in
 - Digitizing: the ADC and sampling: Coding Bench — View 4 of the ac-meter program: sampling points and codes for both channels, with
@@ -49,7 +49,7 @@ All of it. Every stage of the AC pass, built as one instrument, in path order.
 - Transfer and processing: the interface and the MCU: Figure — ADC ⇄ SPI ⇄ Microcontroller, then Digital code → Numerical processing → Engineering value, with
 - Codes to volts and amperes, then RMS: Coding Bench — View 5 of the ac-meter program: code → ADC volts → minus the bias → ÷ conditioning scale →
 - Power, power factor and frequency: Coding Bench — the power stage of the ac-meter program: p_n = v_n·i_n as View 5's instantaneous power, P as
-- Calibration and engineering units: Plot — the Day 2 · 050 calibration view re-used: known DC levels applied to the sensor model as the
+- Calibration and engineering units: Maths Bench — the Day 2 · 050 calibration view re-used: known DC levels applied to the sensor model as the
 - Stress the meter: Coding Bench — the whole ac-meter program: front end (source and load; sensors with offset,
 - The final meter: Figure — the AC doc §30 meter face from the first card, now with both waveforms; beside it, the room's own
 - Where did every number come from?: Draw — the capstone architecture from the second card, stepped backwards from the display to the mains as

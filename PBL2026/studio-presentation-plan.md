@@ -217,7 +217,7 @@ feature · 🧩 needs a widget .
 | 030 Sampling instants | **Maths: one sine sampled at the assumed and at the actual instants, the difference below, with the spread as the slider.** **Coding**: `jitter-rms`, random and loop-paced timing, averaging and size. **Equation**: error ≈ 2πf·A·Δt on a logarithmic scale, with the 1 LSB line. **Draw**: the loop timeline and its timer row (exists; a time scale asked). | asked of Benches · timeline ✅ |
 | 040 True RMS | **Plot: a PWM wave with a duty-cycle slider — true RMS against an average-responding meter's reading.** **Equation**: form factor 1.11, and where it breaks. Plot: v and v² with fill. Electronics DMMs are DC only. | ✅ |
 | 050 Power | **Plot: v(t), i(t) and p = v·i with a φ slider — the negative lobes filled.** **Equation**: P = V<sub>RMS</sub>·I<sub>RMS</sub>·cos φ. **Equation**: phase error = 2πf·Δt between sequential V and I samples, graphed against f. **Draw**: the phasor diagram. | ✅ |
-| 060 Capstone | **Coding Bench** (the front end, and codes → RMS → power → PF). **Plot**: each scenario's readings against truth. **Draw**: the final path, every stage named. | Coding Bench |
+| 060 Capstone | **Coding Bench** (the front end, and codes → RMS → power → PF). **Maths**: the source and load, and the calibration. **Draw**: the final path, every stage named. | Coding Bench |
 | 070 Wrap-up | Staged faults rebuilt on benches already used: Electronics (loading, burden, lead resistance), Plot (aliasing, a quiet signal under oversampling, a phase error), Equation (offset at gain). | ✅ |
 
 **In short:** most of the demos can be built on today's benches.

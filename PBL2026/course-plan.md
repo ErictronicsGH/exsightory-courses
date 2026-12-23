@@ -289,7 +289,7 @@ New fixtures to build from **existing** parts: `level-shift`, `open-drain-bus`, 
   - the capstone's voltage and current paths;
   - loop-paced vs timer-paced timeline;
   - the power triangle (`power-triangle`, new, six steps; nothing turns);
-  - the capstone architecture with six view markers, plus a reverse walk.
+  - the capstone architecture with six view markers, plus a reverse walk (`capstone-architecture`, one drawing).
 - **Existing and reused:** `waveform-construction` (a phasor drawing a sine), `half-wave-mean`.
 
 ### Coding Bench — programs
@@ -305,7 +305,7 @@ New fixtures to build from **existing** parts: `level-shift`, `open-drain-bus`, 
 | `jitter-rms` | D3·030 | random vs signal-dependent timing, averaging on and off, a size control (spec `D3-030-03`) |
 | `true-rms` | D3·040 | whole-cycle windows, offsets, the meter's error |
 | `power` (mux delay, correction, distorted load) | D3·050 | 0.527 on a 0.500 load with the delay on, then corrected (spec `D3-050-06`) |
-| `ac-meter` (full) | D3·060 | the capstone: scenarios 1–8 through six views |
+| `ac-meter` (full) | D3·060 | the capstone: scenarios 1–8 through six views; one finished program, its stages switched on (spec `D3-060-13`) |
 
 ### Assets to source or make
 

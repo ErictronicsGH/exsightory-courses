@@ -64,7 +64,8 @@ Existing drawings in `bench-courses/draw` that this course can reuse:
   - the loop timeline (D3·030): drawn, in Draw's `sampling` (`loop-or-timer-sampling`); a time scale with real durations
     asked of Benches;
   - `half-wave-mean` (D3·040, exists);
-  - the capstone architecture, both paths, and its reverse walk (D3·060).
+  - the capstone architecture, both paths, and its reverse walk (D3·060): asked of Benches 2026-12-23, `capstone-architecture`,
+    with the current path added to `capstone-voltage-path`.
 
 **B. Needs M59n** (motion played on the wall), 1 card (D2·070's turning phasor went to the Animation Bench,
 2026-12-23; only its AC pass on the path is drawn here): the power triangle (D3·050), since decided as six steps that need no motion. Today the

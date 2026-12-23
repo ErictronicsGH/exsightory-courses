@@ -13,8 +13,10 @@ concepts: [ac-biasing, aliasing, true-rms, ac-power, mux-phase-error, calibratio
          → DIGITAL INTERFACE → FIRMWARE → NUMBER ] — the whole AC path, built as one instrument.
      TOOL: Coding Bench (centrepiece: the ac-meter program — source and load, sensors, conditioning, ADC and channel
            timing, the firmware path codes → V, A → RMS → P, S, PF → Hz, calibration; scenario selector 1–8; the six
-           views) · Plot and Equation (re-used from 020, 040, 050, and Day 2 · 050's calibration fit) · Draw (the
-           capstone architecture) · Figure (meter face, milestone bar, interface diagrams; assets).
+           views. The program is finished: its stages switch on one milestone at a time, and the room chooses the
+           values, predicts and reads; the code of each stage is there to open) · Maths Bench and Equation (re-used
+           from 020, 040, 050, and Day 2 · 050's calibration fit) · Draw (the capstone architecture) · Figure (meter
+           face, milestone bar, interface diagrams; assets).
      SOURCES: AC_Metering_System_Simulation_Project.md (all; §29 milestones are the build sequence). -->
 
 ## From v(t) and i(t) to 230 V, 4.2 A and 0.86 PF
@@ -25,9 +27,11 @@ to say where every final number came from.
 
 <!-- PLAN
 SHOW     Figure — the AC doc §30 meter face, numbers only, waveforms hidden: 230.4 V, 3.21 A, 50.02 Hz, 612 W,
-         739 VA, PF 0.828. Drive: put it up, say nothing about it, move on.
+         739 VA, PF 0.828. Its caption: another load than the title's (3.21 A at 0.828, not 4.2 A at 0.86).
+         Drive: put it up, say nothing about it, move on.
          Look for: the motivates question — every one of these numbers will have to be defended by the end.
-         Status: needs asset: meter face as SVG (from AC doc §30; reused at Milestone 12)
+         Status: needs Figure: `meter-face`, a realistic panel meter, unbranded, two states (numbers; numbers and waveforms;
+                 from AC doc §30; reused at Milestone 12)
 ASK      checkpoint (after the statement) — "Before you touch the simulator: write down the path from the mains to
          the display as a chain of stages. Keep it."
          items: one stage per line, from the quantity to the display | for each, the form the information takes
@@ -107,8 +111,8 @@ the final meter.
 <!-- PLAN
 SHOW     Figure — the twelve milestones (AC doc §29) as a progress bar laid along the path, each milestone under the
          stage it builds: M1 source and load, M2 sensors, M3 conditioning, M4 ADC, M5 interface, M6 codes to units,
-         M7 RMS, M8 power, M9 S and PF, M10 calibration, M11 stress, M12 the meter. It stays on the wall; each later
-         card spotlights its milestones.
+         M7 RMS, M8 power, M9 S and PF, M10 calibration, M11 stress, M12 the meter. The ac-meter program carries the same
+         twelve marks along its top edge, the current one lit.
          Status: needs asset: milestone bar (SVG, M1–M12 as named parts for spotlighting)
 -->
 
@@ -141,12 +145,12 @@ resistive, inductive, capacitive or nonlinear, each with a different relationshi
 current.
 
 <!-- PLAN
-SHOW     Plot — View 1: v(t) = 325.3·sin(2π·50·t) and i(t) = I_pk·sin(2π·50·t − φ), with φ (resistive 0°,
-         inductive +40°, capacitive −40°) and I_pk as sliders. Then the same source in the Coding Bench ac-meter
+SHOW     Maths Bench — View 1: v(t) = 325.3·sin(2π·50·t) and i(t) = I_pk·sin(2π·50·t − φ), with φ (resistive 0°,
+         inductive +60°, capacitive −60°: the last module's loads, used by the whole meter) and I_pk as sliders. Then the same source in the Coding Bench ac-meter
          program with its load selector (resistive, inductive, capacitive, nonlinear). Drive: resistive, inductive,
          capacitive, in that order.
          Look for: Scenarios 1–3 at the source, before anything measures them — current in phase, lagging, leading.
-         Status: ready (Plot); needs Coding Bench: ac-meter (source and load, View 1). Ideal on-circuit version →
+         Status: needs Maths Bench: `source-and-load`; needs Coding Bench: ac-meter (source and load, View 1). Ideal on-circuit version →
                  needs Electronics: 230 V 50 Hz AC source, inductor class, scope.
 ASK      checkpoint (after the statement) — "Milestone 1. Simulate the voltage and current for the resistive and
          the inductive load, and put them on one plot."
@@ -191,7 +195,8 @@ the signal the current-sensing system produces.
 <!-- PLAN
 SHOW     Equation — the two sensor scales: k_V = 1.0 V / 325.3 V ≈ 3.07 mV per volt, and k_I = 0.8 V / I_pk. The AC
          doc's "5 A → ±0.8 V" does not say whether 5 A is RMS or peak: 0.113 V/A if RMS (7.07 A peak), 0.16 V/A if
-         peak — put both on the wall and have the room choose and state theirs. Then View 2 in the ac-meter
+         peak — put both on the wall and have the room choose and state theirs. The ac-meter program takes RMS
+         (0.113 V/A, 8.84 A per volt) and says so. Then View 2 in the ac-meter
          program: both sensor outputs.
          Look for: the ADC will never see 230 V or 5 A, only these two small signals.
          Status: ready (Equation); needs Coding Bench: ac-meter (sensor stage: ratio, offset, gain error,
@@ -212,6 +217,8 @@ scales the high-voltage AC waveform into a small electrical signal suitable for 
 
 The current path follows the same idea: AC current → current transducer → signal conditioning → ADC
 input. For example, **5 A AC → current sensing → ±0.8 V**. Again, the relationship is configurable.
+Is that 5 A RMS, or peak? The document does not say, and the two answers differ by 41 per cent. Choose,
+and write it beside the number.
 
 And the distinction to keep clear: **the ADC does not directly measure the physical current.** It
 measures an electrical signal produced by the current-sensing system.
@@ -245,8 +252,9 @@ FAULT    Scenario 4 (noisy measurement): noise added before the filter; with the
 -->
 
 ```flow
-Both paths now get the treatment from this morning. **Scaling**, so the signal fits within the ADC input
-range: ±325 V becomes ±1.0 V. **Level shifting**: if the ADC accepts only positive voltages, the bipolar
+Both paths now get the treatment from earlier today. **Scaling**, so the signal fits within the ADC input
+range: the sensor has already brought ±325 V down to ±1.0 V, so here the gain is 1, and it is the setting
+you would raise for a smaller signal. **Level shifting**: if the ADC accepts only positive voltages, the bipolar
 waveform is shifted around a bias voltage, to keep the entire waveform within the ADC's allowable input
 range. **Filtering**: unwanted high-frequency components or noise are introduced in the model and then
 attenuated, which ties together signal bandwidth, sampling rate, noise and anti-aliasing. **Buffering**,
@@ -267,7 +275,7 @@ are all settings you can change.
 
 <!-- PLAN
 SHOW     Coding Bench — View 4 of the ac-meter program: sampling points and codes for both channels, with
-         resolution, reference and sampling rate as parameters; the 020 staircase Plot beside it if the picture is
+         resolution, reference and sampling rate as parameters; the 020 staircase graph beside it if the picture is
          needed again. Drive: a sensible rate first (5 kS/s, 100 samples per cycle), then down to 60 S/s.
          Look for: Scenario 7 — at 60 S/s the 50 Hz waveform appears as a smooth 10 Hz one, and the frequency
          reading says 10 Hz, steadily.
@@ -279,7 +287,7 @@ ASK      poe (after the statement) — "Milestone 4. Add sampling and quantizati
          explain: 50 Hz sampled at 60 S/s lies 10 Hz below the sample rate, so its samples are those of a 10 Hz
                   signal.
          depth: use    practice: analysing data
-HARVEST  S71 — "This morning I promised you a meter that would show a stable, clean, entirely fictitious number.
+HARVEST  S71 — "Earlier today I promised you a meter that would show a stable, clean, entirely fictitious number.
          Here it is: 10 Hz, rock steady, on a 50 Hz supply."
 FAULT    Scenario 7 (insufficient sampling).
 -->
@@ -287,16 +295,21 @@ FAULT    Scenario 7 (insufficient sampling).
 ```flow
 The conditioned voltage and current are digitized by the ADC. In the model you can change its
 resolution, reference voltage, sampling rate, input range, number of channels, channel architecture,
-offset, gain error, quantization and noise. A 16-bit ADC, for example, has 2¹⁶ = 65,536 possible digital
-levels.
+offset, gain error, quantization and noise. Our meter uses 12 bits, 4,096 levels; a 16-bit ADC, for
+example, has 2¹⁶ = 65,536.
 
 The waveforms are continuous in time. The ADC does not observe every instant; it takes samples at
 discrete intervals, v₁ v₂ v₃ … and i₁ i₂ i₃ … The sampling rate must be high enough for the measurement
 objectives, and the model lets you test different rates: adequate sampling, undersampling, aliasing,
 anti-alias filtering, and sampling synchronisation.
 
-[[ask]] Milestone 4. Add sampling and quantization. Then lower the sampling rate and tell me what
-happens to the waveform in View 4.
+[[ask]] Milestone 4. Add sampling and quantization. Then drop the sampling rate to 60 samples per second.
+What will the frequency reading show?
+
+[[pause]]
+
+[[reveal]] 10 Hz, and it does not flicker. 50 Hz is 10 Hz below the sample rate, so these are the samples of
+a 10 Hz wave.
 ```
 
 ***
@@ -309,11 +322,12 @@ answers.
 
 <!-- PLAN
 SHOW     Coding Bench — the ac-meter program on the inductive load (φ = 60°, PF 0.50), its channel architecture
-         switched from simultaneous to sequential (100 µs between V and I); then the capacitive load. The 050 Plot
-         (PF against f with Δt) beside it.
+         switched from simultaneous to sequential (100 µs between V and I); then the capacitive load. 050's Maths Bench graph
+         `sequential-sampler` (PF against f with Δt) beside it. If there is time, last: the "corrected" setting, 050's fix,
+         and PF is back at 0.500.
          Look for: V_RMS, I_RMS and S do not move; P and PF do — PF 0.500 → 0.527 on the inductive load and
          → 0.473 on the capacitive: Scenario 3's "the direction of the phase shift matters", here twice over.
-         Status: needs Coding Bench: ac-meter (channel architecture: simultaneous, or sequential with Δt)
+         Status: needs Coding Bench: ac-meter (channel architecture: simultaneous, or sequential with Δt; corrected)
 ASK      poe (after the statement) — "Take the inductive load and switch from simultaneous to sequential sampling.
          Which number on the meter moves?"
          options: V_RMS and I_RMS | P and PF only | every number | none of them      answer: P and PF only
@@ -341,6 +355,8 @@ meter moves?
 [[pause]]
 
 [[demo]] Run it.
+
+[[reveal]] Real power and power factor, and nothing else: 0.500 has become 0.527.
 ```
 
 ***
@@ -355,7 +371,7 @@ scaling, RMS, power, power factor and frequency.
 SHOW     Figure — ADC ⇄ SPI ⇄ Microcontroller, then Digital code → Numerical processing → Engineering value, with
          the three labels the Flow keeps apart: the ADC produces the data, the interface moves it, the protocol sets
          the rules. Then the data-rate check on the Equation bench: 2 channels × 16 bits × 5 kS/s = 160 kbit/s of
-         payload, against an SPI clock of a few MHz.
+         payload (12-bit codes sent as 16-bit words), against an SPI clock of a few MHz.
          Status: needs asset: the two block diagrams (SVG); Equation ready
 ASK      checkpoint (after the statement) — "Milestone 5. Put the digital interface between the ADC and the MCU in
          your model."
@@ -366,8 +382,8 @@ ASK      checkpoint (after the statement) — "Milestone 5. Put the digital inte
 
 ```flow
 If the ADC is treated as an external device, the samples must be transferred to the microcontroller.
-SPI, I²C or a parallel interface would all do; for the core project, use **SPI**: ADC ⇄ SPI ⇄
-microcontroller. Three things to keep separate: **the ADC produces the digital data; the interface
+SPI or a parallel interface would do, and I²C only in a fast enough mode; for the core project, use
+**SPI**: ADC ⇄ SPI ⇄ microcontroller. Three things to keep separate: **the ADC produces the digital data; the interface
 determines how that data is transferred; the protocol defines the communication rules governing the
 transfer.** The interface is part of the measurement system, not an unrelated communication topic.
 
@@ -384,13 +400,14 @@ value**.
 
 ## Codes to volts and amperes, then RMS
 
-A raw code is not a voltage: code → ADC voltage → conditioning scale → sensor scale → measured value.
+A raw code is not a voltage: code → ADC voltage → minus the bias → conditioning scale → sensor scale →
+measured value.
 Then square each sample, average the squares and take the root, for voltage and for current.
 
 <!-- PLAN
 SHOW     Coding Bench — View 5 of the ac-meter program: code → ADC volts → minus the bias → ÷ conditioning scale →
-         ÷ sensor scale, then the true-rms routine from 040 on both channels. Drive: one stage at a time on the
-         first sample, then the whole window.
+         ÷ sensor scale, then the true-rms routine from 040 on both channels. The bias taken off is a fixed 1.65 V
+         (code 2048), never the window's mean. Drive: one stage at a time on the first sample, then the whole window.
          Look for: 230 V and the load current coming back, within what the quantization and the window allow; then
          Scenario 5 — a sensor offset hardly moves the RMS at full load (it adds in quadrature: 50 mV under
          0.707 V RMS raises it by about 0.25 %), but at a light load the current's offset is a large share of the
@@ -405,10 +422,11 @@ FAULT    Scenario 5 (sensor offset): the RMS hides it at full load and shows it 
 -->
 
 ```flow
-The ADC gives a raw code, say 3102. That does not mean 3102 V or 3102 A. For a simple ADC,
+The ADC gives a raw code, say 3102 from our 12-bit converter. That does not mean 3102 V or 3102 A. For a simple ADC,
 V_ADC ≈ (Code / Code_max) × V_ref, and the system then applies the scaling of the sensing circuit: ADC
-code → ADC voltage → conditioning scale → sensor scale → measured voltage. The same principle applies to
-current.
+code → ADC voltage → minus the bias → conditioning scale → sensor scale → measured voltage. The same
+principle applies to current. We take off a fixed 1.65 V here, so that you can see what an offset does.
+Subtracting the window's own mean, as we did earlier, would hide it.
 
 Then RMS, with every intermediate stage visible: samples → square each sample → average the squares →
 square root. V_RMS = √((1/N) Σ v_n²), in volts; I_RMS = √((1/N) Σ i_n²), in amperes.
@@ -471,13 +489,14 @@ and apply calibration coefficients. The theoretical measurement relationship and
 system are not necessarily identical.
 
 <!-- PLAN
-SHOW     Plot — the Day 2 · 050 calibration view re-used: known DC levels applied to the sensor model as the
-         reference (−300, −150, 0, +150, +300 V) against the codes the meter reads, as data with a linear fit;
-         offset and gain read off the fit. Then the ac-meter program with the coefficients applied.
+SHOW     Maths Bench — the Day 2 · 050 calibration view re-used: known DC levels applied to the sensor model as the
+         reference (−330, −165, 0, +165, +330 V; for the current −9, −4.5, 0, +4.5, +9 A, past the crest of every load)
+         against the codes the meter reads, as data with a linear fit; offset and gain read off the fit. The bench says:
+         our simulated sensors pass DC; a transformer would not. Then the ac-meter program with the coefficients applied.
          Look for: Scenario 6 (a +2 % sensor gain error) is the slope, Scenario 5 (offset) the intercept, and two
          points fix both; what calibration cannot fix shows in the fit's residuals (nonlinearity), and the channel
          skew of the timing card is neither a gain nor an offset.
-         Status: ready (Plot, with the room's readings pasted as series); needs Coding Bench: ac-meter (error
+         Status: needs Maths Bench: `meter-calibration`; needs Coding Bench: ac-meter (error
                  parameters, calibration coefficients)
 ASK      checkpoint (after the statement) — "Milestone 10. Introduce errors on both paths, then derive and apply
          your corrections."
@@ -496,8 +515,8 @@ reference → measurement system → compare → determine error → calibration
 measurement. The point is that **the theoretical measurement relationship and the real measurement
 system are not necessarily identical.**
 
-And keep the transformations visible all the way to the unit: ADC code → ADC voltage → sensor and
-conditioning relationship → electrical quantity → calibration correction → engineering value. Code →
+And keep the transformations visible all the way to the unit: ADC code → ADC voltage → minus the
+bias → sensor and conditioning relationship → electrical quantity → calibration correction → engineering value. Code →
 volts; code → amperes; voltage and current → watts; real over apparent → PF. **A raw number is not
 necessarily an engineering value.**
 
@@ -518,7 +537,7 @@ SHOW (centrepiece) Coding Bench — the whole ac-meter program: front end (sourc
          quantization, channel architecture and skew, jitter), and the firmware path (codes → V, A → RMS → P, S,
          PF → Hz, calibration), with a scenario selector 1–8 and the six views as tabs. Drive: for each scenario
          the room writes its prediction, then the presenter switches it on and opens the view where it shows:
-         1–3 View 1 and View 6; 4 View 3; 5 and 6 View 5 and the calibration; 7 View 4; 8 View 5's instantaneous
+         1–3 View 1 and View 6; 4 View 3; 5 and 6 View 5 and the calibration; 7 View 4, the inductive load and then the distorted one; 8 View 5's instantaneous
          power.
          Look for: the stage each error enters at, and which final numbers it reaches — an error early in the
          chain arriving, transformed, at the display.
@@ -535,9 +554,11 @@ ASK      poe (after the statement) — "Scenario 1, a resistive load. Scenario 2
 ASK      checkpoint (after the statement; predictions written before each run) — "Scenario 4, noise. 5, a sensor
          offset. 6, a sensor gain error. 7, a reduced sampling rate. 8, a distorted current. Which numbers move,
          and which stage would you fix?"
-         items: 4 → RMS and P scatter; the filter and the averaging | 5 → small in RMS at full load, larger at light
+         items: 4 → RMS and P scatter, and at light load the current reads high, because noise adds its own square; the
+                filter first, averaging only for the scatter | 5 → small in RMS at full load, larger at light
                 load; calibration | 6 → V or I, P and S off by the same fraction, PF unchanged; calibration |
-                7 → waveform, frequency and everything after; sample rate and anti-alias filter | 8 → PF below
+                7 → the waveform and the frequency; on a sine the other five numbers stay right, which is why nobody
+                notices; with a distorted current, I, S and PF go too; sample rate and anti-alias filter | 8 → PF below
                 cos φ; nothing to repair — PF measured as P/S
          depth: understand    practice: arguing from evidence
 -->
@@ -567,9 +588,10 @@ which stage would you fix?
 
 [[pause]]
 
-[[reveal]] Noise shows filtering, ADC noise, measurement uncertainty and its effect on RMS and power.
+[[reveal]] Noise shows filtering, ADC noise, measurement uncertainty and its effect on RMS and power:
+the readings scatter, and at light load the current reads high, because noise adds its own square.
 The offset shows why calibration is necessary; the gain error shows gain calibration. Insufficient
-sampling shows poor waveform representation, aliasing and wrong results. And the distorted current is
+sampling shows poor waveform representation, aliasing, and a frequency that is wrong beside five numbers that are right. And the distorted current is
 where PF = cos φ stops being enough, and PF = P / (V_RMS I_RMS) becomes the meaningful calculation.
 
 [[ask]] That is Milestone 11.
@@ -585,9 +607,9 @@ is the final layer; the real value is everything that happened before those numb
 <!-- PLAN
 SHOW     Figure — the AC doc §30 meter face from the first card, now with both waveforms; beside it, the room's own
          View 6. Drive: compare face with face, number by number.
-         Look for: the face is self-consistent — 230.4 V × 3.21 A = 739.6 VA, and 612 W / 739 VA = 0.828 — and no
-         digit on it is finer than the chain behind it supports.
-         Status: needs asset: meter face SVG (as in the first card, waveforms shown)
+         Look for: the face agrees with itself within its rounding: 230.4 V × 3.21 A = 739.6 VA against 739, and
+         612 / 739 = 0.828. Then ask which of its digits this chain has earned: 0.1 V is 0.04 % of the reading.
+         Status: needs Figure: `meter-face` (as in the first card, waveforms shown; its digits can take the room's own run)
 ASK      checkpoint (after the statement) — "Milestone 12. Present your final engineering values."
          items: V, A, Hz, W, VA and PF from your own run | S = V_RMS·I_RMS and PF = P/S checked on your own face |
                 no more digits than your chain supports

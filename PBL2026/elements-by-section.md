@@ -30,7 +30,7 @@ Generated from the `<!-- PLAN -->` block of every card in `notes/`. Every card a
 | 3·030 | Sampling instants: timing and jitter | 30 | Predict–observe–explain ×2, Draw Bench ×2, Maths Bench: Graph ×1, Poll ×1, Coding Bench ×1, Equation Bench ×1, Checkpoint ×1 |
 | 3·040 | True RMS on an MCU vs on a meter | 40 | Predict–observe–explain ×3, Maths Bench ×2, Equation Bench ×2, Coding Bench ×1, Numeric answer ×1, Draw Bench ×1, Flash quiz ×1, Figure Bench ×1, Checkpoint ×1 |
 | 3·050 | Power on an MCU: real, reactive, and the phase-error trap | 45 | Maths Bench ×3, Predict–observe–explain ×3, Numeric answer ×2, Draw Bench ×1, Figure Bench ×1, Coding Bench ×1, Checkpoint ×1 |
-| 3·060 | Capstone: build an AC power meter | 70 | Checkpoint ×11, Coding Bench ×5, Figure Bench ×4, Draw Bench ×3, Predict–observe–explain ×3, Plot Bench ×2, Equation Bench ×1 |
+| 3·060 | Capstone: build an AC power meter | 70 | Checkpoint ×11, Coding Bench ×5, Figure Bench ×4, Draw Bench ×3, Predict–observe–explain ×3, Maths Bench ×2, Equation Bench ×1 |
 | 3·070 | Wrap-up: staged faults, the checklist and Q&A | 35 | Figure Bench ×2, Checkpoint ×2, Benches already used ×1, Predict–observe–explain ×1, Poll ×1, Q&A ×1, Draw Bench ×1 |
 
 ## Totals across the course
@@ -390,14 +390,14 @@ Plus on every card: wall text and **Flow**. Not authored, because the compiler e
 
 ### 3·060 Capstone: build an AC power meter · 70 min
 
-**Elements:** Checkpoint ×11, Coding Bench ×5, Figure Bench ×4, Draw Bench ×3, Predict–observe–explain ×3, Plot Bench ×2, Equation Bench ×1.
+**Elements:** Checkpoint ×11, Coding Bench ×5, Figure Bench ×4, Draw Bench ×3, Predict–observe–explain ×3, Maths Bench ×2, Equation Bench ×1.
 
 | # | Card | What the wall shows (bench) | Learner action | Also |
 |---|---|---|---|---|
 | 1 | From v(t) and i(t) to 230 V, 4.2 A and 0.86 PF | Figure Bench: the AC doc §30 meter face, numbers only, waveforms hidden: 230.4 V, 3.21 A, 50.02 Hz, 612 W, 739 VA, PF 0.828. | Checkpoint | S75 |
 | 2 | The architecture: two paths, one processor | Draw Bench: the AC doc §4 architecture, built stage by stage on the Day 1 path diagram: the system splits into voltage and… | — |  |
 | 3 | The build, in twelve milestones | Figure Bench: the twelve milestones (AC doc §29) as a progress bar laid along the path, each milestone under the stage it bu… | — |  |
-| 4 | The source and the load | Plot Bench: View 1: v(t) = 325.3·sin(2π·50·t) and i(t) = I_pk·sin(2π·50·t − φ), with φ (resistive 0°, inductive +40°, capa… | Checkpoint | Staged fault |
+| 4 | The source and the load | Maths Bench: View 1: v(t) = 325.3·sin(2π·50·t) and i(t) = I_pk·sin(2π·50·t − φ), with φ (resistive 0°, inductive +60°, capa… | Checkpoint | Staged fault |
 | 5 | Sensing voltage and current | Equation Bench: the two sensor scales: k_V = 1.0 V / 325.3 V ≈ 3.07 mV per volt, and k_I = 0.8 V / I_pk. | Checkpoint | Staged fault |
 | 6 | Conditioning both paths | Draw Bench: the capstone voltage path from 020's last card, now with the current path beside it. | Checkpoint | Staged fault |
 | 7 | Digitizing: the ADC and sampling | Coding Bench: View 4 of the ac-meter program: sampling points and codes for both channels, with resolution, reference and sa… | Predict–observe–explain | S71, Staged fault |
@@ -405,7 +405,7 @@ Plus on every card: wall text and **Flow**. Not authored, because the compiler e
 | 9 | Transfer and processing: the interface and the MCU | Figure Bench: ADC ⇄ SPI ⇄ Microcontroller, then Digital code → Numerical processing → Engineering value, with the three labe… | Checkpoint |  |
 | 10 | Codes to volts and amperes, then RMS | Coding Bench: View 5 of the ac-meter program: code → ADC volts → minus the bias → ÷ conditioning scale → ÷ sensor scale, the… | Checkpoint | Staged fault |
 | 11 | Power, power factor and frequency | Coding Bench: the power stage of the ac-meter program: p_n = v_n·i_n as View 5's instantaneous power, P as its mean, S = V_R… | Checkpoint | S74, Staged fault |
-| 12 | Calibration and engineering units | Plot Bench: the Day 2 · 050 calibration view re-used: known DC levels applied to the sensor model as the reference (−300, … | Checkpoint | Staged fault |
+| 12 | Calibration and engineering units | Maths Bench: the Day 2 · 050 calibration view re-used: known DC levels applied to the sensor model as the reference (−330, … | Checkpoint | Staged fault |
 | 13 | Stress the meter | ★ Coding Bench: the whole ac-meter program: front end (source and load; | Predict–observe–explain, Checkpoint |  |
 | 14 | The final meter | Figure Bench: the AC doc §30 meter face from the first card, now with both waveforms; | Checkpoint | S4 |
 | 15 | Where did every number come from? | Draw Bench: the capstone architecture from the second card, stepped backwards from the display to the mains as the pairs r… | Checkpoint | S75 |
