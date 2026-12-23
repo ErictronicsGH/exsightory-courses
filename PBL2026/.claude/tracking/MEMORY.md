@@ -33,6 +33,7 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
 
 ## Progress
 
-- 2026-12-23: loaded; nothing done yet. U024 and U025 are finished and archived.
-- **Next:** list the crossings (from the worktree), then run A1–A7 on D2·080 before its brief. Known already: *"this morning"* (DAY23-F1) is not in this module's list, but check;
-  body-current thresholds only from IEC 60479-1, cited; the Electronics widgets are deferred. The brief's pattern is `bench-work/previews/u025-preview.html`.
+- 2026-12-23: accuracy check A1–A7 run; F1–F9 and D2·090-F2 logged **open** in `ACCURACY.md`. Brief built and checked: `bench-work/previews/u026-preview.html` (F1–F9, 090-F2, D1–D4; feedback read with `u026Feedback()`). No spec written, `en.md` unchanged.
+- Crossings listed: nothing owed; the 25 answers are Benches' (none new acted on).
+- Sources not read in the original: IEC 60479-1 thresholds, IEC 61010 transient table (secondary sources only). No threshold goes on the wall until the owner has the standard.
+- **Next:** the owner's choices on the brief. Then apply them to `en.md`, sync `transcript.en.md`, `elements-by-section.md` and `course-plan.md`, re-check, write the specs (card 6 deferred if D4 is as recommended), and ask Benches for `isolation-barrier` by crossing.
