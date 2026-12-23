@@ -323,6 +323,8 @@ framing.
 released Animation Bench carries it yet, so the stand-in stays until Benches says one does. Differences: RL sits on a 100 × 100 mm finned heatsink; R1 and
 R2 are 0.1 % chips; the board is also shown 3 times larger; the track's rating is left out until D2·090 asks for it. The meter's accuracy row is not sourced: not quoted.
 
+**Benches, 2026-12-23 (2865)**: `ground-return` **0.1.0** is released and Animation Bench **0.39.0** carries it. Every setting §4a needs exists. The stand-in stays until Studio and Scope have 0.39.0.
+
 ## 13. Stand-in for the lecture
 
 **Proposal (Q6 a): none**: the card is three spoken sentences and a seed; it plays from its words until the library

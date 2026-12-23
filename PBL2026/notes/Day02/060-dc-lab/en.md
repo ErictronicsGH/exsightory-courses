@@ -218,7 +218,7 @@ constants cannot touch a bend in the line, and no calibration can touch what mov
 
 ***
 
-## Checking against the Day 1 budget
+## Checking against an uncertainty budget
 
 The final error should land inside an uncertainty window computed for this chain, the way Day 1 ·
 020 computed one. Ideal against non-ideal, the gap between what the datasheet says and what the

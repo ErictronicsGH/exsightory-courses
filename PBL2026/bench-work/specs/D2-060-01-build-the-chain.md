@@ -185,6 +185,8 @@ None on this card. The one non-ideal thing left is the converter's own step.
 
 **New here**: those parts joined in one chain, an in-amp with an offset, a reference that can drift, and a recording table beside the scene (card 2).
 
+**Benches, 2026-12-23 (2803, 2865)**: `dc-chain` **0.1.0** is released and Animation Bench **0.39.0** carries it. Every setting §4a needs exists (`built`, `strip`); words are from 14 px on a 1920 stage, and it does not run on a phone (a tablet plays it). The stand-in stays until Studio and Scope have 0.39.0.
+
 ## 13. Stand-in for the lecture
 
 The still of each stage from the brief page. It loses the build; every number is there.

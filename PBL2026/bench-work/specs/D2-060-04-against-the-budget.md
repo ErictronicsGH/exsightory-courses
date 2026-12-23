@@ -1,8 +1,8 @@
-# D2-060-04: Checking against the Day 1 budget
+# D2-060-04: Checking against an uncertainty budget
 
 ```yaml
 id: D2-060-04-against-the-budget
-card: "Checking against the Day 1 budget"
+card: "Checking against an uncertainty budget"
 module: notes/Day02/060-dc-lab/en.md
 bench: Maths (Graph)
 library: "dc-budget (Maths work)"
@@ -185,7 +185,7 @@ The still of each step from the brief page. Nothing is computed live in this car
 
 ## 14. Findings for the owner
 
-**F12, open**: the heading still says *"the Day 1 budget"*; since F2 the card uses Day 1's method on this chain's own tolerances. Recommended: *"Checking against an uncertainty budget"*. The Flow has no cue for some of these steps; as in D2·040 (owner, 2026-12-22: *"Leave them out"*), none is proposed and the presenter presses Next on the words of §4a.
+None open. F12 (the heading) applied 2026-12-23: *"Checking against an uncertainty budget"*. The Flow has no cue for some of these steps; as in D2·040 (owner, 2026-12-22: *"Leave them out"*), none is proposed and the presenter presses Next on the words of §4a.
 
 ## 15. Acceptance: how we know it is built right
 

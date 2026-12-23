@@ -128,7 +128,7 @@ should only half-notice it, until it comes back.
 | S22 | D1·090 | Reference error passes through one-for-one. | D2·050 (recalibrating absorbs it: both constants move) |
 | S23 | D2·030 | Return current makes a voltage in the ground path. | D2·090 (ground as an impedance) |
 | S24 | D2·040 | Mean, median, mode: which "average"? | D2·070 (RMS is another average); D3·040 (an average-responding meter) |
-| S25 | D2·070 | 0.707 belongs to the sine only. | D3·040 (the meter that assumes a sine) |
+| S25 | D2·070 | 0.707 is the sine's constant, not a universal one. | D3·040 (the meter that assumes a sine) |
 | S26 | D2·070 | Equal heating is the definition of RMS. | D3·040 (true RMS computed in firmware); D3·050 (real power is average power) |
 
 Agents planning a day may add seeds that start and end inside their own day (numbered from S30 for
@@ -172,7 +172,7 @@ Day 1, S50 for Day 2, S70 for Day 3), and list them in their report.
 | **2·040** Oversampling, dither and digital filtering | Coding Bench — `oversample`: input 2047.9 LSB, N = 256, result (the average plus half a step) printed to 1/100 LSB | 5 poe, 2 numeric, 1 flash | 6 understand, 2 use |
 | **2·050** Scaling, calibration and the maths that loses your precision | Maths Bench: Graph — the calibration table as a data series, reference 0, 25, 50, 75 °C against | 3 poe, 1 poll, 1 checkpoint, 1 numeric, 1 multi-select | 5 understand, 2 use |
 | **2·060** Lab: the DC chain end to end, ideal vs non-ideal | Electronics + Plot — inject in order, one row each, every row keeping the ones before: | 2 checkpoint, 2 poe, 1 flash, 1 multi-select | 5 understand, 1 use |
-| **2·070** AC as the quantity: RMS and crest factor | Plot — v(t) = 325.3·sin(2π·50·t) over two cycles; v²(t) on a second axis with its area | 3 poe | 3 understand |
+| **2·070** AC as the quantity: RMS and crest factor | Animation — two resistors heated equally, one on AC, one on DC; then v, v², its mean and the root | 3 poe | 3 understand |
 | **2·080** Isolation and electrical safety | Electronics — `overpower` (existing): V1 across R1 (470 Ω) in series with R2 (2.2 kΩ), | 2 poll, 2 numeric, 1 flash, 1 poe, 1 circuit | 3 understand, 3 use, 1 create |
 | **2·090** Ground as an impedance: returns, loops and differential sensing | Equation + Electronics — Equation first: 2 A × 10 mΩ = 20 mV; 1 LSB = 3.3 V / 4096 ≈ | 2 circuit, 1 numeric, 1 checkpoint | 3 understand, 1 use |
 | **3·010** Parasitic C and L: what probes and wiring add | Plot — the ×10 probe and the scope input as a compensated divider: 9 MΩ ∥ C_comp in the | 3 poe, 1 poll, 1 checkpoint | 5 understand |

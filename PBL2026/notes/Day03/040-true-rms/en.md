@@ -191,12 +191,12 @@ SHOW     Equation — the meter's reading = 1.11 × rectified mean, beside the f
          Look for: 1.11 is the sine's form factor, built into the instrument.
          Status: ready
 ASK      flash (after the statement) — "Quick recall from Day 2: for which waveform is 0.707 the right constant?"
-         options: any periodic waveform | the sine only | sine and square | any symmetrical waveform
-         answer: the sine only
-         explain: 0.707 is 1/√2, the ratio of RMS to peak that the sine's shape produces, and the meter's 1.11 is
-                  the same kind of constant: the sine's RMS over its rectified mean.
+         options: any periodic waveform | the sine | the square | any symmetrical waveform
+         answer: the sine
+         explain: 0.707 is 1/√2, the ratio of RMS to peak that the sine's shape produces; another shape has to be
+                  worked out. The meter's 1.11 is the same kind of constant: the sine's RMS over its rectified mean.
          depth: use    practice: constructing explanations
-HARVEST  S25 — "0.707 belongs to the sine only — I flagged it hard on Day 2. This meter has its cousin, 1.11, built
+HARVEST  S25 — "0.707 is the sine's constant — I flagged it hard on Day 2. This meter has its cousin, 1.11, built
          into its front end: it assumes every waveform you show it is a sine."
 -->
 
@@ -216,7 +216,7 @@ exactly.
 
 [[pause]]
 
-[[reveal]] The sine only. And 1.11 is built from 0.707, so it belongs to the sine only too. I flagged it hard on
+[[reveal]] The sine. And 1.11 is built from 0.707, so it is the sine's constant too. I flagged it hard on
 Day 2, and this is where it bites: the meter assumes every waveform you show it is a sine.
 
 [[demo]] Equation — the meter's reading against the true RMS, driven with a sine, then a square, then a

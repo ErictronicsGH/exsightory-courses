@@ -216,6 +216,8 @@ show or skip: it has no step here.
 
 As card 1's §12. **New here**: a recording table and a small graph that fill row by row with the scene; faults that add up or stand alone; a value hidden until its step.
 
+**Benches, 2026-12-23 (2803, 2865)**: `dc-chain` **0.1.0** is released and Animation Bench **0.39.0** carries it. Every setting §4a needs exists (`panel: record`, `row`, `hide`, `places`, `faults: free`); words are from 14 px on a 1920 stage, and it does not run on a phone (a tablet plays it). The stand-in stays until Studio and Scope have 0.39.0.
+
 ## 13. Stand-in for the lecture
 
 One still per row from the brief page, with the room's own table on the script panel. It loses the change happening; the numbers are all there.

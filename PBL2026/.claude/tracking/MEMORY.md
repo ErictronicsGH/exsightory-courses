@@ -1,22 +1,22 @@
 ---
-id: U025
-title: Bench specs for D2·070 — AC as the quantity: RMS and crest factor
+id: U026
+title: Bench specs for D2·080 — Isolation and electrical safety
 status: in-progress
 depends_on: [U002, U003]
 refs:
   - .claude/standards/bench-spec-template.md
   - .claude/standards/bench-quality-bar.md
   - .claude/standards/authoring-digest.md
-  - notes/Day02/070-ac-quantity/en.md
+  - notes/Day02/080-isolation-and-safety/en.md
   - elements-by-section.md
 ---
 
 ## Goal
 
-Write one spec in `bench-work/specs/` for every card of D2·070 (30 min) that shows a bench, so each
+Write one spec in `bench-work/specs/` for every card of D2·080 (35 min) that shows a bench, so each
 activity can be built straight from its file when its bench is ready.
 
-Elements in this module (from elements-by-section.md): Predict–observe–explain ×3, Plot Bench ×2, Draw Bench ×1, Equation Bench ×1.
+Elements in this module (from elements-by-section.md): Poll ×2, Draw Bench ×2, Numeric answer ×2, Equation Bench ×1, Analogy ×1, Flash quiz ×1, Figure Bench ×1, Predict–observe–explain ×1, Electronics Bench ×1, Circuit predict ×1.
 
 ## Acceptance criteria
 
@@ -33,11 +33,6 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
 
 ## Progress
 
-- 2026-12-23: A1–A7 run; every number holds; **F1–F9 open** in `ACCURACY.md`. **Brief ready: `bench-work/previews/u025-preview.html`**
-  (served on 8795; choices in localStorage `u025:*`, read with `u025Feedback()`), with design questions D1–D4: card 2 as one Animation scene
-  (two heated resistors, then v, v², mean, root); the same scene with a choice of shape for cards 3 and 4; `half-wave-mean` as Explore; the
-  phasor as animation. Benches has an unreleased video, `rms-of-a-sine` (325 V, sine only): name it in the crossing as the starting point.
-- 2026-12-23: Benches' answers 2778, 2781, 2790, 2800, 2804, 2805 recorded in the specs' §12; request 2853 answered (no circuit here names the library).
-- **U024 (D2·060) is parked in the backlog on F12 alone**; the brief's last question asks it.
-- **Next: the owner's choices** (F1–F9, D1–D4, F12). Then: apply to `en.md` (and D3·040 for F2), sync the companions, write the four specs
-  (generator: the U024 specs are the pattern), send the crossing, close F12 and archive U024.
+- 2026-12-23: loaded; nothing done yet. U024 and U025 are finished and archived.
+- **Next:** list the crossings (from the worktree), then run A1–A7 on D2·080 before its brief. Known already: *"this morning"* (DAY23-F1) is not in this module's list, but check;
+  body-current thresholds only from IEC 60479-1, cited; the Electronics widgets are deferred. The brief's pattern is `bench-work/previews/u025-preview.html`.

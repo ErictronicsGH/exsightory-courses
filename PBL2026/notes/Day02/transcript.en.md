@@ -17,7 +17,7 @@ design choice, with the ADS1115 and INA226 (020). At 13:00 we meet noise where t
 it, in the flickering last digit, and trace it back up the path (030). **Break at 13:35.** At 13:50
 the firmware filters: oversampling, dither, and the mean and median as filters (040). At 14:30 it
 scales and calibrates, without losing precision in the arithmetic (050). At 15:05 the DC lab walks the
-whole path end to end and checks the final error against the Day 1 budget (060). That closes the DC
+whole path end to end and checks the final error against an uncertainty budget (060). That closes the DC
 pass. **Break at 15:30.**
 
 **The second half is where time enters.** We walk the path again, from the quantity inwards. At 15:45

@@ -4,7 +4,7 @@ includeInExport: false
 
 <!-- Restructured from: transcripts/Chapter 14 - what_is_average.md (the RMS paragraph of "Integrated, RMS
      and RSS averages", tidied from note form); AC_Metering_System_Simulation_Project.md §5 "The AC Source"
-     (230 V RMS, 50 Hz, v(t) = V_peak sin(2πft), V_peak = 230√2 ≈ 325.3 V). The sine-only 0.707 and crest
+     (230 V RMS, 50 Hz, v(t) = V_peak sin(2πft), V_peak = 230√2 ≈ 325.3 V). The sine's 0.707 and crest
      factor: no transcript yet (training-overview Day 2 Module 6). Integrated average → D3·040.
      Where on the path: back at the very beginning — the QUANTITY — because the AC pass walks the path
      again from the quantity inwards. -->
@@ -20,15 +20,15 @@ Back at the very beginning — the QUANTITY — because the AC pass walks the pa
 
 1. **The quantity starts to move** — The DC pass assumed the quantity stood still.
 2. **230 V of what?** — The RMS value of an AC wave is the DC level that would produce the same amount of heating in an electrical resistance.
-3. **Is 0.707 universal?** — 0.707 is a sine-only constant.
+3. **Is 0.707 universal?** — 0.707 is the sine's constant, not a universal one.
 4. **Crest factor** — Crest factor is the shape descriptor that decides what copes with what.
 
 ## What the wall shows
 
-- The quantity starts to move: Draw — `waveform-construction` (existing): the phasor turning and drawing v(t) = V_peak·sin(2πft),
-- 230 V of what?: Plot — v(t) = 325.3·sin(2π·50·t) over two cycles; v²(t) on a second axis with its area
-- Is 0.707 universal?: Equation — V_RMS = √(mean of v²) with `simulate` driving v as a sine, then a square, then a triangle,
-- Crest factor: Plot — the three waveforms at the same RMS, 230 V: square peak 230 V, sine 325 V, triangle 398 V,
+- The quantity starts to move: Animation Bench — the phasor turning and drawing v(t) = V_peak·sin(2πft), then the AC pass on the path (Draw)
+- 230 V of what?: Animation Bench — one scene, two views: two resistors heated equally, one on AC, one on DC; then v, v², its mean, the root
+- Is 0.707 universal?: Animation Bench — card 2's scene with v as a sine, then a square, then a triangle, all with a 1 V peak
+- Crest factor: Animation Bench — card 2's scene, the three waveforms at the same RMS, 230 V: square peak 230 V, sine 325 V, triangle 398 V
 
 ## Learner actions
 

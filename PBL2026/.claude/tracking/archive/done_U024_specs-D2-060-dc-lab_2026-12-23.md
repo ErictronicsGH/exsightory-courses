@@ -1,7 +1,7 @@
 ---
 id: U024
 title: Bench specs for D2·060 — Lab: the DC chain end to end, ideal vs non-ideal
-status: blocked
+status: done
 depends_on: [U002, U003]
 refs:
   - .claude/standards/bench-spec-template.md
@@ -20,7 +20,7 @@ Elements in this module (from elements-by-section.md): Electronics Bench ×2, Ch
 
 ## Acceptance criteria
 
-- [ ] **Accuracy (blocking):** check A1–A7 of `.claude/standards/course-accuracy.md` run on the module before the brief and on everything produced; results in `tracking/ACCURACY.md`; **no open accuracy finding** on this module.
+- [x] **Accuracy (blocking):** check A1–A7 of `.claude/standards/course-accuracy.md` run on the module before the brief and on everything produced; results in `tracking/ACCURACY.md`; **no open accuracy finding** on this module.
 - [x] One spec per bench card, in the template's shape, named `D<day>-<module>-<card>-<slug>.md`.
 - [x] Each spec gives the minutes on the bench, inside the module's budget, and says where they come from.
 - [x] Each spec meets the quality bar: real values and units, the faithfulness checklist filled, the four views named.
@@ -48,6 +48,7 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
   `python-p3@1` and CPython, same output. Crossings **2803** (Animation `dc-chain`), **2804** (Graph `dc-budget`), **2805** (Coding `dc-lab`) pushed.
   Corrected in our own work: the brief called the 5.6 kΩ an *input filter*; it is a series resistor with no capacitor, or row 4 shows nothing.
   **The course's own to make**: card 5's layer of pins on `every-stage`, once `measurement-chain` is released.
-- **Next: F12, open with the owner** (`notes/Day02/transcript.en.md` l. 20 and card 4's heading, *"the Day 1 budget"*). On the answer: change the heading in `en.md`, `transcript.en.md` (three
+- *(then)* F12, open with the owner (`notes/Day02/transcript.en.md` l. 20 and card 4's heading, *"the Day 1 budget"*). On the answer: change the heading in `en.md`, `transcript.en.md` (three
   places), `elements-by-section.md`, spec 04 and its README row; close F12; archive U024; load U025 (D2·070), listing the crossings first.
 - 2026-12-23: parked on **F12** only (asked again at the end of `u025-preview.html`). Benches' 2804 and 2805 recorded in specs 04 and 03; `dc-lab` corrected on their two points and run again.
+- 2026-12-23 (done): owner *"Apply all recommended"*: F12 applied in `en.md`, the panel (three places), the Day 2 overview, elements and spec 04. No open accuracy finding.

@@ -339,6 +339,8 @@ its circuit on its own clock: **settled by 505 (a)**. Nothing is asked of the Pl
 **Benches answered 2778 and 2781 on 2026-12-22**: this spec fits the scene `adc-sampler` (their unit B054, after `dc-chain`; not built). Every number was recomputed and
 holds. Plot (b) is logarithmic as written; a value under the 0.1 LSB floor rests on it with its value written, and *< 0.01 LSB* below that.
 
+**Benches, 2026-12-23 (2865)**: `adc-sampler` **0.1.0** is released and Animation Bench **0.39.0** carries it. Every setting §4a needs exists; add `focus` per step (`circuit`, `a`, `b`), so a phone opens the right graph. The stand-in stays until Studio and Scope have 0.39.0.
+
 ## 13. Stand-in for the lecture
 
 **A Plot block, `sampler-charge`**, ready today (`exp`, `min`, `floor`, sliders, markers). x is time in µs, 0–2;

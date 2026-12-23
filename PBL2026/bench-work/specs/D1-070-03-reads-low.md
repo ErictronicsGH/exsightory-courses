@@ -201,6 +201,8 @@ stills with their `say` and §8's table.
 **Benches answered 2778 and 2781 on 2026-12-22**: this spec fits the scene `adc-sampler` (their unit B054, after `dc-chain`; not built). Every number was recomputed and
 holds. In Explore the scene refuses a sample with more than 3.3 V on the pin and says why, because the model has no protection diodes. Taken.
 
+**Benches, 2026-12-23 (2865)**: `adc-sampler` **0.1.0** is released and Animation Bench **0.39.0** carries it. Every setting §4a needs exists; add `focus` per step (`circuit`, `a`, `b`). The stand-in stays until Studio and Scope have 0.39.0.
+
 ## 13. Stand-in for the lecture
 
 **A Plot block, `sampler-dividers`**: card 2's two plots with four sliders: V (the divider's open-circuit voltage, 0–3.5 V,

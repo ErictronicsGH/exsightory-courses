@@ -22,7 +22,7 @@ Generated from the `<!-- PLAN -->` block of every card in `notes/`. Every card a
 | 2·040 | Oversampling, dither and digital filtering | 40 | Coding Bench ×6, Predict–observe–explain ×5, Numeric answer ×2, Flash quiz ×1, Equation Bench ×1, Analogy ×1 |
 | 2·050 | Scaling, calibration and the maths that loses your precision | 35 | Draw Bench ×3, Predict–observe–explain ×3, Figure Bench ×2, Plot Bench ×2, Coding Bench ×2, Poll ×1, Equation Bench ×1, Checkpoint ×1, Numeric answer ×1, Analogy ×1, Multi-select ×1 |
 | 2·060 | Lab: the DC chain end to end, ideal vs non-ideal | 25 | Animation Bench ×2, Checkpoint ×2, Predict–observe–explain ×2, Flash quiz ×1, Coding Bench ×1, Multi-select ×1, Maths Bench: Graph ×1, Draw Bench ×1 |
-| 2·070 | AC as the quantity: RMS and crest factor | 30 | Predict–observe–explain ×3, Plot Bench ×2, Draw Bench ×1, Equation Bench ×1 |
+| 2·070 | AC as the quantity: RMS and crest factor | 30 | Animation Bench ×4, Predict–observe–explain ×3, Draw Bench ×1 |
 | 2·080 | Isolation and electrical safety | 35 | Poll ×2, Draw Bench ×2, Numeric answer ×2, Equation Bench ×1, Analogy ×1, Flash quiz ×1, Figure Bench ×1, Predict–observe–explain ×1, Electronics Bench ×1, Circuit predict ×1 |
 | 2·090 | Ground as an impedance: returns, loops and differential sensing | 40 | Electronics Bench ×4, Circuit predict ×2, Equation Bench ×1, Numeric answer ×1, Draw Bench ×1, Checkpoint ×1 |
 | 3·010 | Parasitic C and L: what probes and wiring add | 35 | Plot Bench ×3, Predict–observe–explain ×3, Draw Bench ×2, Figure Bench ×1, Poll ×1, Checkpoint ×1 |
@@ -280,19 +280,19 @@ Plus on every card: wall text and **Flow**. Not authored, because the compiler e
 | 1 | Build the chain ideal | Animation Bench: the lab chain, built stage by stage as the Flow names it: supply and load set to exactly 1.000 A (a calibrated b… | Checkpoint |  |
 | 2 | One non-ideality at a time | ★ Animation Bench, card 1's scene: inject in order, one row each, every row keeping the ones before: (1) R_S at +1 % (10.1 mΩ) → code 1253, 1.009… | Predict–observe–explain, Flash quiz | S3, Staged fault, Staged fault, Staged fault, Staged fault, Staged fault, Staged fault |
 | 3 | Through the firmware to a number | Coding Bench: `dc-lab`: row 5's code scaled by the 050 equation (1.0345 A), then a two-point calibration taken through the w… | Multi-select | S55 |
-| 4 | Checking against the Day 1 budget | Maths Bench: Graph: a budget for this chain, built by D1·020's method, as two bands round 1.000 A: worst case ±4.6 % (1 + 1 + 1 + 0.5 + 1 % plus one… | Predict–observe–explain | S5 |
+| 4 | Checking against an uncertainty budget | Maths Bench: Graph: a budget for this chain, built by D1·020's method, as two bands round 1.000 A: worst case ±4.6 % (1 + 1 + 1 + 0.5 + 1 % plus one… | Predict–observe–explain | S5 |
 | 5 | The DC pass, closed | Draw Bench: the course path drawing complete, each stage lit with the row number that entered there, and the thesis writte… | Checkpoint | S4 |
 
 ### 2·070 AC as the quantity: RMS and crest factor · 30 min
 
-**Elements:** Predict–observe–explain ×3, Plot Bench ×2, Draw Bench ×1, Equation Bench ×1.
+**Elements:** Animation Bench ×4, Predict–observe–explain ×3, Draw Bench ×1.
 
 | # | Card | What the wall shows (bench) | Learner action | Also |
 |---|---|---|---|---|
-| 1 | The quantity starts to move | Draw Bench: `waveform-construction` (existing): the phasor turning and drawing v(t) = V_peak·sin(2πft), labelled 230 V RMS… | — |  |
-| 2 | 230 V of what? | ★ Plot Bench: v(t) = 325.3·sin(2π·50·t) over two cycles; | Predict–observe–explain | S26, S24 |
-| 3 | Is 0.707 universal? | Equation Bench: V_RMS = √(mean of v²) with `simulate` driving v as a sine, then a square, then a triangle, all with a 1 V peak… | Predict–observe–explain | S25 |
-| 4 | Crest factor | Plot Bench: the three waveforms at the same RMS, 230 V: square peak 230 V, sine 325 V, triangle 398 V, each with its crest… | Predict–observe–explain | S56 |
+| 1 | The quantity starts to move | Animation Bench: the phasor turning and drawing v(t) = V_peak·sin(2πft), labelled 230 V RMS, 50 Hz; then Draw Bench: the AC pass on the path | — |  |
+| 2 | 230 V of what? | ★ Animation Bench: one scene, two resistors heated equally (12 V RMS AC, 12.0 V DC), then v, v², its mean 52,900 V² and the root, 230 V | Predict–observe–explain | S26, S24 |
+| 3 | Is 0.707 universal? | Animation Bench: card 2's scene with a sine, a square and a triangle, all with a 1 V peak: RMS 0.707, 1.000, 0.577 V | Predict–observe–explain | S25 |
+| 4 | Crest factor | Animation Bench: card 2's scene, the three waveforms at the same RMS, 230 V: square peak 230 V, sine 325 V, triangle 398 V, each with its crest… | Predict–observe–explain | S56 |
 
 ### 2·080 Isolation and electrical safety · 35 min
 
