@@ -82,7 +82,7 @@ add up to exactly 300 (`scheduledMinutes` in [course.yaml](course.yaml)).
 | — | | *Break* | 15:30 | 15 | | |
 | 7 | `070-ac-quantity` | AC as the quantity: RMS and crest factor | 15:45 | 30 | quantity (AC pass) | **Animation** + Draw |
 | 8 | `080-isolation-and-safety` | Isolation and electrical safety | 16:15 | 35 | sensor at the mains | *Discussion-led* + **Animation** + Electronics |
-| 9 | `090-ground` | Ground as an impedance: returns, loops and differential sensing | 16:50 | 40 | path | Electronics + Equation |
+| 9 | `090-ground` | Ground as an impedance: returns, loops and differential sensing | 16:50 | 40 | path | **Animation** (`ground-return`, `ground-loop`) + Maths + Figure |
 
 ### Day 3 — The AC chain, power, and the capstone (Mon 12 Oct)
 

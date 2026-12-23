@@ -174,7 +174,7 @@ Day 1, S50 for Day 2, S70 for Day 3), and list them in their report.
 | **2·060** Lab: the DC chain end to end, ideal vs non-ideal | Electronics + Plot — inject in order, one row each, every row keeping the ones before: | 2 checkpoint, 2 poe, 1 flash, 1 multi-select | 5 understand, 1 use |
 | **2·070** AC as the quantity: RMS and crest factor | Animation — two resistors heated equally, one on AC, one on DC; then v, v², its mean and the root | 3 poe | 3 understand |
 | **2·080** Isolation and electrical safety | Electronics — `overpower` (existing): V1 across R1 (470 Ω) in series with R2 (2.2 kΩ), | 2 poll, 2 numeric, 1 flash, 1 poe, 1 circuit | 3 understand, 3 use, 1 create |
-| **2·090** Ground as an impedance: returns, loops and differential sensing | Equation + Electronics — Equation first: 2 A × 10 mΩ = 20 mV; 1 LSB = 3.3 V / 4096 ≈ | 2 circuit, 1 numeric, 1 checkpoint | 3 understand, 1 use |
+| **2·090** Ground as an impedance: returns, loops and differential sensing | Maths Bench + Animation — Graph first: 2 A × 10 mΩ = 20 mV; 1 LSB = 3.3 V / 4096 ≈ | 2 poe, 1 numeric, 1 checkpoint | 3 understand, 1 use |
 | **3·010** Parasitic C and L: what probes and wiring add | Plot — the ×10 probe and the scope input as a compensated divider: 9 MΩ ∥ C_comp in the | 3 poe, 1 poll, 1 checkpoint | 5 understand |
 | **3·020** Conditioning AC for the ADC: bias, aliasing and the anti-alias filter | Plot — a true sine sin(2π·f·t) (thin), its sampled-and-held staircase sin(2π·f·floor(t·fs)/fs), | 3 poe, 2 numeric, 2 flash, 1 checkpoint | 4 use, 3 understand, 1 create |
 | **3·030** Sampling instants: timing and jitter | Plot — a 50 Hz, 1 V sine sampled at fs = 2 kHz, two staircases: at the intended instants, | 2 poe, 1 poll, 1 checkpoint | 3 understand, 1 create |
@@ -280,7 +280,7 @@ New fixtures to build from **existing** parts: `level-shift`, `open-drain-bus`, 
 - **Day 1:** the eye laid over the path; a redraw of `image-3.png`; the pressure → voltage chain; the
   five defences; four targets (accuracy vs precision); the Thévenin redraw; the S/H inside the pin with
   its timing; the mux timeline; a 4-bit SAR search.
-- **Day 2:** wired-AND; the calibration chain; the ground loop (the optocoupler barrier and the barrier positions went to the
+- **Day 2:** wired-AND; the calibration chain (the optocoupler barrier, the barrier positions and the ground loop went to the
   Animation Bench, owner 2026-12-23).
 - **Day 3:**
   - the wire as R, L and C (two states);

@@ -24,7 +24,7 @@ Generated from the `<!-- PLAN -->` block of every card in `notes/`. Every card a
 | 2·060 | Lab: the DC chain end to end, ideal vs non-ideal | 25 | Animation Bench ×2, Checkpoint ×2, Predict–observe–explain ×2, Flash quiz ×1, Coding Bench ×1, Multi-select ×1, Maths Bench: Graph ×1, Draw Bench ×1 |
 | 2·070 | AC as the quantity: RMS and crest factor | 30 | Animation Bench ×4, Predict–observe–explain ×3, Draw Bench ×1 |
 | 2·080 | Isolation and electrical safety | 35 | Animation Bench ×3, Poll ×2, Numeric answer ×2, Maths Bench ×1, Analogy ×1, Flash quiz ×1, Figure Bench ×1, Predict–observe–explain ×1, Electronics Bench ×1, Circuit predict ×1 |
-| 2·090 | Ground as an impedance: returns, loops and differential sensing | 40 | Electronics Bench ×4, Circuit predict ×2, Equation Bench ×1, Numeric answer ×1, Draw Bench ×1, Checkpoint ×1 |
+| 2·090 | Ground as an impedance: returns, loops and differential sensing | 40 | Animation Bench ×4, Predict–observe–explain ×2, Maths Bench: Graph ×1, Numeric answer ×1, Figure Bench ×1, Checkpoint ×1 |
 | 3·010 | Parasitic C and L: what probes and wiring add | 35 | Plot Bench ×3, Predict–observe–explain ×3, Draw Bench ×2, Figure Bench ×1, Poll ×1, Checkpoint ×1 |
 | 3·020 | Conditioning AC for the ADC: bias, aliasing and the anti-alias filter | 45 | Plot Bench ×4, Predict–observe–explain ×3, Numeric answer ×2, Flash quiz ×2, Equation Bench ×2, Draw Bench ×2, Figure Bench ×1, Analogy ×1, Checkpoint ×1 |
 | 3·030 | Sampling instants: timing and jitter | 30 | Predict–observe–explain ×2, Draw Bench ×1, Plot Bench ×1, Poll ×1, Coding Bench ×1, Equation Bench ×1, Checkpoint ×1 |
@@ -309,14 +309,14 @@ Plus on every card: wall text and **Flow**. Not authored, because the compiler e
 
 ### 2·090 Ground as an impedance: returns, loops and differential sensing · 40 min
 
-**Elements:** Electronics Bench ×4, Circuit predict ×2, Equation Bench ×1, Numeric answer ×1, Draw Bench ×1, Checkpoint ×1.
+**Elements:** Animation Bench ×4, Predict–observe–explain ×2, Maths Bench: Graph ×1, Numeric answer ×1, Figure Bench ×1, Checkpoint ×1.
 
 | # | Card | What the wall shows (bench) | Learner action | Also |
 |---|---|---|---|---|
-| 1 | What is 0 V? | Electronics Bench: `ground-return` (first met in 030): a DMM between the supply's ground and the far end of the return trace TR, … | Circuit predict | S23 |
-| 2 | How much is ten milliohms worth? | ★ Electronics Bench + Equation Bench: Equation first: 2 A × 10 mΩ = 20 mV; | Numeric answer | S51, Staged fault |
-| 3 | Ground loops | Electronics Bench + Draw Bench: Draw first: two instruments, each bonded to earth through its own mains lead, joined by a signal cable whose s… | Circuit predict | S57 |
-| 4 | Differential sensing: the structural fix | Electronics Bench: `ground-return` again with the DMM replaced by a differential probe (as in `divider-differential`): tip on the… | Checkpoint | S16, Staged fault |
+| 1 | What is 0 V? | Animation Bench: `ground-return` (first met in 030), its meter between the supply's ground and the far end of the return track | Predict–observe–explain | S23 |
+| 2 | How much is ten milliohms worth? | ★ Maths Bench + Animation Bench: the graph `ground-counts`, 2 A × 10 mΩ = 20 mV ≈ 25 counts; then `ground-return` with the 12-bit code, 1241 → 1216 | Numeric answer | S51, Staged fault |
+| 3 | Ground loops | Animation Bench: `ground-loop`, two instruments and a signal cable; a second earth closes the loop; the protective earth is never the one to break | Predict–observe–explain | S57 |
+| 4 | Differential sensing: the structural fix | Animation Bench + Figure Bench: `ground-return`, only the low lead moves; then the same sensor wired both ways, with the converter's allowed range | Checkpoint | S16, Staged fault |
 
 ## Day 3: The AC chain, power, and the capstone
 

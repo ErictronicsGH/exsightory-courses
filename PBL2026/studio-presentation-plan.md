@@ -206,7 +206,7 @@ feature · 🧩 needs a widget .
 | 060 DC lab | **Animation**: one scene `dc-chain`, the chain built ideal, then five errors one at a time, with the recorded readings beside it. **Coding**: `dc-lab`. **Maths Graph**: the readings against this chain's own budget bands, built by 020's method. **Draw**: the path, closed. | 🔧 |
 | 070 AC as the quantity | **Animation**: a turning phasor; then one scene, two resistors heated equally by AC and DC, then v, v², its mean and the root; the same scene with a sine, a square and a triangle, holding the peak (0.707 is the sine's constant) or the RMS (crest factor). **Draw**: the AC pass on the path; `half-wave-mean` as Explore. | 🔧 |
 | 080 Isolation and safety | **Electronics: `overpower` / `package-heat` — a part driven past its rating, where the maths said; the bench then opens it.** **Animation**: `isolation-barrier`, an optocoupler, buffer or isolator, four barrier positions. **Maths**: body current, four cases. **Figure**: the measurement categories and two unbranded meter labels. | 🔧 |
-| 090 Ground | **Electronics: a shared return trace (`trace-cu-0r5mm`) with the Voltage overlay showing its IR drop — 2 A × 10 mΩ.** **Equation**: 20 mV → counts at 12 bits / 3.3 V. **Draw**: a ground loop as two paths to earth. Mains-hum loops: no transformer part. | ✅ · AC loop 🔧 |
+| 090 Ground | **Animation**: the built `ground-return` scene, its meter ground to ground, then on the sensor with 12-bit codes, then differential; a new scene `ground-loop`, one earth, two earths, never the protective earth, an isolator. **Maths Graph**: current → counts. **Figure**: single-ended against differential, with the converter's allowed range. | 🔧 |
 
 ### Day 3 — The AC chain, power, and the capstone
 
