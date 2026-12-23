@@ -34,5 +34,6 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
 ## Progress
 
 - 2026-12-23: loaded; nothing done yet. U028 is finished and archived.
-- **Next:** list the crossings (from the worktree: 2885–2887 went out on 2026-12-23), then run A1–A7 on D3·020 before its brief. Known already: *"this afternoon a meter will show you one"* (l. 373, DAY23-F1), and the module’s own CHECK note: the source figure’s 2.5 V label should be 2.65 V. Its opening picks up from D3·010’s hand-off.
-  Look first at Draw’s `sampling` library (`frequency-folding`, `sample-and-hold-in-the-pin`). The brief’s pattern is `bench-work/previews/u028-preview.html`.
+- 2026-12-23: crossings listed: nothing owed. Accuracy check A1–A7 run; **F1–F13 open** in `ACCURACY.md`. Brief built and checked (EN, every control state, desktop and phone): `bench-work/previews/u029-preview.html` (thirteen accuracy points, D1–D4; feedback read with `u029Feedback()`). No spec written, `en.md` unchanged.
+- Draw’s `sampling/frequency-folding` serves card 7 as it is (tones at 0.3, 0.7 and 1.3 f_s: 3, 7, 13 kHz at 10 kHz).
+- **Next:** the owner’s decisions. Then apply them (`en.md`, `transcript.en.md`, planning files, the AC document’s §9.2 figure), re-check, write ten specs, and send crossings for Maths, Equation, Figure, Animation and Draw. Before card 2’s spec, read 1 MS/s and 13.5 MHz in the original AD7476A datasheet (so far only a search extract). S71 and S72’s harvests (*“this morning”*, D3·060 and D3·040) belong to DAY23-F1 in those units.
