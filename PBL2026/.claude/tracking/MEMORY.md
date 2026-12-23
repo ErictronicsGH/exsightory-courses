@@ -34,5 +34,6 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
 ## Progress
 
 - 2026-12-23: loaded; nothing done yet. U027 is finished and archived.
-- **Next:** list the crossings (from the worktree), then run A1–A7 on D3·010 before its brief. Known already: *"This morning"* at l. 47 (DAY23-F1). Its opening recalls D2·090 (ground is an impedance): check it against the text as corrected on 2026-12-23.
-  The brief's pattern is `bench-work/previews/u027-preview.html`.
+- 2026-12-23: crossings listed: nothing owed. Accuracy check A1–A7 run; **F1–F11 open** in `ACCURACY.md`. Brief built and checked (EN, desktop and phone): `bench-work/previews/u028-preview.html` (eleven accuracy points, D1–D5; feedback read with `u028Feedback()`). No spec written, `en.md` unchanged.
+- Sources read as search extracts only, to be read in the original before the specs cite them: Tektronix probe tables (8–13 pF ×10, 100 pF ×1), Huber+Suhner RG-58 (101 pF/m), Teledyne LeCroy ground leads (10–20 nH spring, over 200 nH long lead), the trimmer's place (Teledyne LeCroy, Wikipedia *Test probe*). The 1 nH/mm rule was **not** found in a source yet.
+- **Next:** wait for the owner's choices. Then apply them to `en.md`, sync `transcript.en.md`, `elements-by-section.md` and `course-plan.md` (S70), re-check A1–A7, write the six specs, list them in `bench-work/README.md`, and ask Benches by crossing: D2 one Draw library (×10 / plain cable), D3 three Maths works, D1 the scope pictures.
