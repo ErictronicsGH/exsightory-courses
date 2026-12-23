@@ -82,7 +82,7 @@ The approved picture is this card's sketch (`draw3`) on `bench-work/previews/u02
 Model line on the stage: *Modelled chain: all five errors of card 2, no noise.* · *Chaîne modélisée : les cinq erreurs de la carte 2, sans bruit.* FR: *code · mis à l'échelle · étalonné ·
 erreur du courant affiché*. **Framing**: one.
 
-**The program** `dc-lab` (36 lines; the picture reads its lists `currents`, `before`, `after`):
+**The program** `dc-lab` (38 lines; the picture reads its lists `currents`, `before`, `after`):
 
 ```python
 import math
@@ -114,12 +114,14 @@ zero, amps_per_code = calibrate(convert(0, 1.000), convert(2, 1.000))
 code = convert(1, DRIFT)
 print(f"references: 0 A gives {convert(0, 1.000)}, 2 A gives {convert(2, 1.000)}")
 print(f"code {code}")
-print(f"scaled      {scaled(code):.4f} A")
-print(f"calibrated  {calibrated(code, zero, amps_per_code):.4f} A")
+reading_scaled = scaled(code)
+reading = calibrated(code, zero, amps_per_code)
+print(f"scaled      {reading_scaled:.4f} A")
+print(f"calibrated  {reading:.4f} A")
 
 # ---- the picture: error of the reported current, 0 to 2 A ----
 currents = [i / 200 for i in range(401)]
-before = [scaled(convert(a, DRIFT)) - a for a in currents]
+before = [scaled(convert(a, 1.000)) - a for a in currents]
 after = [calibrated(convert(a, DRIFT), zero, amps_per_code) - a for a in currents]
 ```
 
@@ -194,7 +196,7 @@ Codes: 0 A gives 0.1 mV × 100 × 0.99502 / 3.267 × 4096 = 12.5 → **12**; 2 A
 count ✓ (F8). Error ranges swept every 0.5 mA; the program's 401 points catch them to 0.1 mA. The calibrated line is a saw of one count, almost flat at this scale: that is the converter, and the tip says it.
 
 - [x] The numbers on the stage are the numbers the program prints.
-- [x] **Run on the bench's own machine** (`@exsight/tools` 0.103.1, `python-p3@1`: 60,978 steps) and on **CPython**: the same output in both states (2026-12-22).
+- [x] **Run on the bench's own machine** (`@exsight/tools` 0.103.1, `python-p3@1`: 60,984 steps) and on **CPython**: the same output in both states (2026-12-22).
 - [n/a] *Compiles for the named MCU*: a Python model; the stage says *modelled*.
 
 **A1–A8**: A1 ✓ (recomputed above); A2 ✓ (the course's models: truncating converter, 3.3 V, 12 bits; R_on 1 kΩ, C_s 10 pF); A3 ✓; A4 ✓ (U024's cross-reference check);
@@ -224,6 +226,10 @@ The PLAN's staged fault is s4, the reference moving after calibration. Card 2's 
 **Exists** (D2-030-01 §12): the work format, the Python machine, text output, stops, four views. **Answered already** (2788, 2793, 2799; nothing built): a picture that reads the program's names (`line`, `ring`, a value) and a control with its unit (COD14c, COD14d); layers and locks by stop, state stops (COD14e). Program text is not translated; a `.codebook` written today leaves `stage` out.
 
 **New here**: nothing.
+
+**Benches answered 2805 on 2026-12-22** (nothing built): a `ring` takes an x and a y anywhere on the axes; `dc-lab` joins COD14c–e. Its two points on the
+program are taken (2026-12-23): `before` is built at 1.000, as calibrated, so the grey line holds still when `DRIFT` moves; the amber `now` reads the name
+`reading` (`reading_scaled` before calibration). The printed output is unchanged, run again on `python-p3@1` and CPython.
 
 ## 13. Stand-in for the lecture
 

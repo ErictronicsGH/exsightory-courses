@@ -1,31 +1,31 @@
 ---
-id: U024
-title: Bench specs for D2·060 — Lab: the DC chain end to end, ideal vs non-ideal
+id: U025
+title: Bench specs for D2·070 — AC as the quantity: RMS and crest factor
 status: in-progress
 depends_on: [U002, U003]
 refs:
   - .claude/standards/bench-spec-template.md
   - .claude/standards/bench-quality-bar.md
   - .claude/standards/authoring-digest.md
-  - notes/Day02/060-dc-lab/en.md
+  - notes/Day02/070-ac-quantity/en.md
   - elements-by-section.md
 ---
 
 ## Goal
 
-Write one spec in `bench-work/specs/` for every card of D2·060 (25 min) that shows a bench, so each
+Write one spec in `bench-work/specs/` for every card of D2·070 (30 min) that shows a bench, so each
 activity can be built straight from its file when its bench is ready.
 
-Elements in this module (from elements-by-section.md): Electronics Bench ×2, Checkpoint ×2, Plot Bench ×2, Predict–observe–explain ×2, Flash quiz ×1, Coding Bench ×1, Multi-select ×1, Draw Bench ×1.
+Elements in this module (from elements-by-section.md): Predict–observe–explain ×3, Plot Bench ×2, Draw Bench ×1, Equation Bench ×1.
 
 ## Acceptance criteria
 
 - [ ] **Accuracy (blocking):** check A1–A7 of `.claude/standards/course-accuracy.md` run on the module before the brief and on everything produced; results in `tracking/ACCURACY.md`; **no open accuracy finding** on this module.
-- [x] One spec per bench card, in the template's shape, named `D<day>-<module>-<card>-<slug>.md`.
-- [x] Each spec gives the minutes on the bench, inside the module's budget, and says where they come from.
-- [x] Each spec meets the quality bar: real values and units, the faithfulness checklist filled, the four views named.
-- [x] Each spec's steps follow the card's Flow paragraph by paragraph; nothing in the owner's text is trimmed or reworded.
-- [x] `bench-work/README.md` lists every new spec with bench, minutes and status.
+- [ ] One spec per bench card, in the template's shape, named `D<day>-<module>-<card>-<slug>.md`.
+- [ ] Each spec gives the minutes on the bench, inside the module's budget, and says where they come from.
+- [ ] Each spec meets the quality bar: real values and units, the faithfulness checklist filled, the four views named.
+- [ ] Each spec's steps follow the card's Flow paragraph by paragraph; nothing in the owner's text is trimmed or reworded.
+- [ ] `bench-work/README.md` lists every new spec with bench, minutes and status.
 
 ## Out of scope
 
@@ -33,20 +33,11 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
 
 ## Progress
 
-- 2026-12-22: crossings listed: nothing new (2778, 2781, 2788, 2790, 2793, 2794, 2799, 2800, 2801 still await Benches).
-- 2026-12-22: A1–A7 run; every number holds; **F1–F11 open** in `ACCURACY.md`. **Brief ready: `bench-work/previews/u024-preview.html`**
-  (served on 8795; choices in localStorage `u024:*`, read with `u024Feedback()`), with design questions D1–D4: cards 1–2 as one
-  Animation scene by Benches; budget bands held back until card 4; card 3's error graph; Explore on card 2.
-- 2026-12-22 (later): owner said *"continue"*; the brief page holds **no choices** (`u024Feedback()` is `{}` on localhost and on
-  127.0.0.1), so F1–F11 and D1–D4 stay open. Done meanwhile: Benches' answers **2788, 2793, 2794, 2799** read and recorded in §12 of the
-  twelve specs they touch (D2-030-01, -02, -05; D2-040-01 to -07; D2-050-08, -11); nothing is built, so the pairs stay in `answered/`.
-  Use them in this unit's Coding spec (`dc-lab`, card 3): a picture reads the program's names, controls set them, no program text is
-  translated, `stage` is left out. Still await Benches: 2778, 2781, 2790, 2800, 2801.
-- 2026-12-22 (decided): owner *"Apply all recommended"*. F1–F11 applied to D2·060, D1·020 (checkpoint, S5, Flow) and D2·050's transition, and
-  re-checked (Flow 1,092 words, 8.4 min); D1–D4 taken. Panel, elements, course-plan, course-organization, studio-presentation-plan and spec
-  D1-020-09 synced. **Five specs spec-ready** (19.8 of 25 min, about 3 more with changes of bench); README rows added. `dc-lab` run on
-  `python-p3@1` and CPython, same output. Crossings **2803** (Animation `dc-chain`), **2804** (Graph `dc-budget`), **2805** (Coding `dc-lab`) pushed.
-  Corrected in our own work: the brief called the 5.6 kΩ an *input filter*; it is a series resistor with no capacitor, or row 4 shows nothing.
-  **The course's own to make**: card 5's layer of pins on `every-stage`, once `measurement-chain` is released.
-- **Next: F12, open with the owner** (`notes/Day02/transcript.en.md` l. 20 and card 4's heading, *"the Day 1 budget"*). On the answer: change the heading in `en.md`, `transcript.en.md` (three
-  places), `elements-by-section.md`, spec 04 and its README row; close F12; archive U024; load U025 (D2·070), listing the crossings first.
+- 2026-12-23: A1–A7 run; every number holds; **F1–F9 open** in `ACCURACY.md`. **Brief ready: `bench-work/previews/u025-preview.html`**
+  (served on 8795; choices in localStorage `u025:*`, read with `u025Feedback()`), with design questions D1–D4: card 2 as one Animation scene
+  (two heated resistors, then v, v², mean, root); the same scene with a choice of shape for cards 3 and 4; `half-wave-mean` as Explore; the
+  phasor as animation. Benches has an unreleased video, `rms-of-a-sine` (325 V, sine only): name it in the crossing as the starting point.
+- 2026-12-23: Benches' answers 2778, 2781, 2790, 2800, 2804, 2805 recorded in the specs' §12; request 2853 answered (no circuit here names the library).
+- **U024 (D2·060) is parked in the backlog on F12 alone**; the brief's last question asks it.
+- **Next: the owner's choices** (F1–F9, D1–D4, F12). Then: apply to `en.md` (and D3·040 for F2), sync the companions, write the four specs
+  (generator: the U024 specs are the pattern), send the crossing, close F12 and archive U024.

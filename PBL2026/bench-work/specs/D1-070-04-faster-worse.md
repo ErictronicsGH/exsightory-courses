@@ -141,6 +141,9 @@ As `D1-070-02` §10 and §12. Print: the three stills with their `say` and §8's
 |---|---|---|---|
 | This card's sequence (four stops) on `adc-sampler` | Animation Bench sequence library | the Benches lane (B054) | taken in 505; not built |
 
+**Benches answered 2778 and 2781 on 2026-12-22**: this spec fits the scene `adc-sampler` (their unit B054, after `dc-chain`; not built). Every number was recomputed and
+holds. 
+
 ## 13. Stand-in for the lecture
 
 Card 2's Plot block, `sampler-charge`, with R = 10 and the T slider moved from 1 to 0.5. It keeps §8's numbers (with (b)

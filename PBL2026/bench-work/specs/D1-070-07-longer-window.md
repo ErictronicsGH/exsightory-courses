@@ -161,6 +161,9 @@ As `D1-070-02` §10 and §12. Print: the four stills with their `say`, the arith
 | This card's sequence (five stops) on `adc-sampler` | Animation Bench sequence library | the Benches lane (B055) | taken in 505; not built |
 | The Equation block: card 6's work with `solveFor: tacq` | `en.md`, reusing `D1-070-06`'s definition | the author | to write with the course's blocks |
 
+**Benches answered 2778 and 2781 on 2026-12-22**: this spec fits the scene `adc-sampler` (their unit B054, after `dc-chain`; not built). Every number was recomputed and
+holds. The rate row follows the model from the moment the window is set (179 kS/s from s3). Taken.
+
 ## 13. Stand-in for the lecture
 
 Card 2's Plot block, `sampler-charge`, with R = 50 and x drawn 0–6 µs: the presenter drags T from 1 to 4.6, as the Flow

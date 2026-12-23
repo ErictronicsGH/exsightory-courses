@@ -411,6 +411,10 @@ again); s7 shows its other sign. Day 3 harvests S17 in D3·030 (sampling instant
 a phase error), and D3·050's SHOW re-embeds *"Day 1's four sensors → MUX → one sample-and-hold → ADC"* with a timeline of
 100 µs conversions (F6).
 
+**Benches answered 2778 and 2781 on 2026-12-22**: this spec fits the scene `adc-sampler` (their unit B054, after `dc-chain`; not built). Every number was recomputed and
+holds. The scene uses `D1-070-02` §3d's colours, with the excess in amber, written *+235.8 LSB*. It draws **one blade** that selects and samples, not an arm and a
+separate switch; F4 still holds, since the blade is open after each conversion. Taken.
+
 ## 13. Stand-in for the lecture
 
 None needed: the Draw Bench plays all eight steps today. What the drawing loses against the U016 page: the 8 µs run played in

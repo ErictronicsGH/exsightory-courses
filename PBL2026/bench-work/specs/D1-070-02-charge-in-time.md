@@ -336,6 +336,9 @@ its circuit on its own clock: **settled by 505 (a)**. Nothing is asked of the Pl
 
 **Not this bench's**: the Electronics Bench's on-circuit version (the PLAN's Status) stays deferred.
 
+**Benches answered 2778 and 2781 on 2026-12-22**: this spec fits the scene `adc-sampler` (their unit B054, after `dc-chain`; not built). Every number was recomputed and
+holds. Plot (b) is logarithmic as written; a value under the 0.1 LSB floor rests on it with its value written, and *< 0.01 LSB* below that.
+
 ## 13. Stand-in for the lecture
 
 **A Plot block, `sampler-charge`**, ready today (`exp`, `min`, `floor`, sliders, markers). x is time in µs, 0–2;

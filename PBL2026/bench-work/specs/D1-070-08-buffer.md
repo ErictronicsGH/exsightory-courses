@@ -203,6 +203,9 @@ values.
 | This card's sequence (eight stops) on `adc-sampler` with the follower source, the midpoint and divider readouts and the options table | Animation Bench sequence library | the Benches lane (B055) | taken in 505; not built |
 | The Electronics Bench circuit the PLAN names | Electronics Bench work | — | deferred (the bench is in development) |
 
+**Benches answered 2778 and 2781 on 2026-12-22**: this spec fits the scene `adc-sampler` (their unit B054, after `dc-chain`; not built). Every number was recomputed and
+holds. The midpoint returns to 1.650 V and the divider current to 16.5 µA when the blade opens. *200 kS/s asked* is written with the question. Taken.
+
 ## 13. Stand-in for the lecture
 
 Card 2's Plot block, `sampler-charge`: R = 50 (1759), then R = 0.1 (*"the source slider down at 100 Ω or less"*, p3). It

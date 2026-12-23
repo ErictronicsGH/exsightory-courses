@@ -455,6 +455,9 @@ leaves out, each labelled or left to a later card:
 Bench's ADC-input block (**X1**, to raise), and its signal effects are that bench's to draw; the shortfall in LSB and the
 sliders are card 2's Plot.
 
+**Benches answered 2778 and 2781 on 2026-12-22**: this spec fits the scene `adc-sampler` (their unit B054, after `dc-chain`; not built). Every number was recomputed and
+holds. The scene uses one set of colours, `D1-070-02` §3d; where §0 here says otherwise, §3d wins, and a frame round parts is the neutral highlight.
+
 ## 13. Stand-in for the lecture
 
 None needed: the drawing plays all eleven steps today. What is lost until §12's items land: without `by: x`, the curve's

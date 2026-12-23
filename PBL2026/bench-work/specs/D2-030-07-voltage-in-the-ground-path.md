@@ -319,6 +319,10 @@ NetClass Mode and the track's rating (D2·090 card 2's); the converter's counts 
 1.962 mV per mm, flat on the copper areas), its five stops with their params (§4a), its words (§3), and the *Track*
 framing.
 
+**Benches answered 2790 on 2026-12-22**: `@exsight/lib-animation-ground-return@0.1.0` is **released**, with every setting of §4a under the names used here. No
+released Animation Bench carries it yet, so the stand-in stays until Benches says one does. Differences: RL sits on a 100 × 100 mm finned heatsink; R1 and
+R2 are 0.1 % chips; the board is also shown 3 times larger; the track's rating is left out until D2·090 asks for it. The meter's accuracy row is not sourced: not quoted.
+
 ## 13. Stand-in for the lecture
 
 **Proposal (Q6 a): none**: the card is three spoken sentences and a seed; it plays from its words until the library

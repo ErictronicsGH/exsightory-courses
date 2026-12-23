@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U025 brief — D2·070 RMS and crest factor</title>
+<style>
+:root{color-scheme:dark;--bg:#0E1217;--panel:#151B22;--ink:#E8EAED;--muted:#9AA3AD;--faint:#3A424C;--teal:#2DD4BF;--amber:#F5B942;--violet:#A78BFA;--lime:#A3E635;--rose:#F472B6;--azure:#60A5FA}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:16px}h1{font-size:22px;margin:8px 0 4px}h2{font-size:18px;margin:0 0 6px}h3{font-size:15px;margin:12px 0 4px}
+section{background:var(--panel);border:1px solid var(--faint);border-radius:10px;padding:14px 16px;margin:14px 0}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--faint)}
+button{background:#1C242D;color:var(--ink);border:1px solid var(--faint);border-radius:6px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--muted)}button.on{border-color:var(--teal);color:var(--teal)}
+.tag{display:inline-block;font-size:12px;border-radius:4px;padding:1px 7px;margin-right:6px;border:1px solid}
+.t-code{color:var(--teal);border-color:var(--teal)}.t-eq{color:var(--violet);border-color:var(--violet)}.t-el{color:var(--amber);border-color:var(--amber)}
+.t-act{color:var(--lime);border-color:var(--lime)}.t-acc{color:var(--rose);border-color:var(--rose)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.map a{display:block;background:#10161C;border:1px solid var(--faint);border-radius:8px;padding:8px;color:var(--ink);text-decoration:none;font-size:13px}
+.map a b{display:block;font-size:14px;margin:2px 0}
+svg{width:100%;height:auto;display:block;background:#0B0F14;border-radius:8px}
+.sl{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0}
+.sl label{flex:1 1 220px;font-size:13px;color:var(--muted)}.sl label span{float:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.sl input{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.note{color:var(--muted);font-size:13px}
+textarea{width:100%;min-height:54px;background:#0B0F14;color:var(--ink);border:1px solid var(--faint);border-radius:6px;padding:6px;font:inherit;font-size:14px}
+.fb label{font-size:13px;color:var(--amber)}
+.q{margin:14px 0 4px}.block{display:inline-block;font-size:11px;color:#0E1217;background:var(--rose);border-radius:3px;padding:0 5px;margin:0 6px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--faint);padding:5px 6px;text-align:left;vertical-align:top}
+.pass{color:var(--lime)}.wait{color:var(--amber)}
+.ro{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ro div{background:#10161C;border:1px solid var(--faint);border-radius:6px;padding:6px 10px;font-size:12px;color:var(--muted)}.ro b{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+@media (max-width:600px){main{padding:10px}}
+</style><style>section{scroll-margin-top:64px}@media (max-width:600px){section{scroll-margin-top:96px}.scroll svg{min-width:760px}}</style></head><body><main>
+<h1>U025 brief: D2·070 AC as the quantity: RMS and crest factor</h1>
+<p class="note">30 minutes, four cards, Day 2 at 15:45 GMT, straight after the break. Each card shows the visual this unit proposes, live, with real numbers. Nothing is built on a bench yet. <b>The accuracy check ran first.</b> The numbers hold: 325.3 V, 52,900 V², 230 V, 0.707 / 1.000 / 0.577, 29 % low, 22 % high, 398 V, and the three crest factors. <b>Nine accuracy points were found in the words around them (F1–F9).</b> Three matter most. <b>F1:</b> tomorrow's meter does not “use 0.707 on everything”; it uses 1.11 on the rectified average, and on a square wave it is wrong in the <i>opposite direction</i> from this card. <b>F2:</b> 0.707 is not “only” the sine's: two everyday waveforms share it. <b>F3:</b> the mean of v² is not “power per ohm”. Four design questions follow (D1–D4). One heading from the last module, D2·060-F12, is also still open and is at the end of the list.</p>
+<div class="top"><span class="note">Feedback</span><button onclick="showFb()">Show what I've entered</button><button onclick="clearFb()">Clear</button><a href="#find" style="color:var(--teal);font-size:13px">Go to the decisions</a><span id="fbsum" class="note"></span></div>
+<pre id="fbout" style="display:none;white-space:pre-wrap;background:#0B0F14;border:1px solid var(--faint);border-radius:8px;padding:10px;font-size:13px"></pre>
+<section><h2>The module at a glance</h2><div class="map">
+<a href="#c1">Card 1<b>The quantity starts to move</b><span class="tag t-el">Animation</span><span class="tag t-acc">F4, F5</span></a>
+<a href="#c2">Card 2<b>230 V of what? (centrepiece)</b><span class="tag t-el">Animation</span><span class="tag t-act">poe</span><span class="tag t-acc">F3, F5, F6, F9</span></a>
+<a href="#c3">Card 3<b>Is 0.707 universal?</b><span class="tag t-el">Same scene</span><span class="tag t-act">poe</span><span class="tag t-acc">F1, F2</span></a>
+<a href="#c4">Card 4<b>Crest factor</b><span class="tag t-el">Same scene</span><span class="tag t-act">poe</span><span class="tag t-acc">F7, F8</span></a>
+<a href="#find">Decisions<b>nine accuracy, four design</b><span class="tag t-act">your choice</span></a></div>
+<p class="note"><b>Time: well inside the budget.</b> The Flow is 771 words, 5.9 min at 130 wpm. The rest is estimated: 4.5 min for the three predictions, 9 for the demonstrations, 1.5 for moving between them. That makes <b>about 21 of 30 minutes</b>, so there is room for questions. Reported only.</p>
+<p class="note"><b>Cross-references checked (A4).</b> ✓ S24 (D2·040's mean, median, mode, and “a fourth one … the mains is quoted in it”), S26 (D3·040 squares, averages, roots), S56 (D2·080), 325.3 V and 50 Hz (your AC project and the capstone), the order of the AC walk, “before the break”. S25: <b>F1, F2</b>. “This morning”: <b>F5</b>.</p></section>
+
+<section id="c1"><h2>Card 1 · The quantity starts to move</h2>
+<p><span class="tag t-el">Animation Bench (D4)</span>The phasor turns and draws the supply; its height is the voltage now. Then the course's path, with the order of the second walk.</p>
+<div class="scroll"><svg id="p1" viewBox="0 0 1100 400"></svg></div>
+<div class="row"><button id="play">Play</button><span class="note">Slowed 250 times: one 20 ms turn takes 5 s.</span></div>
+<div class="sl"><label>Time <span id="tO"></span><input type="range" id="tS" min="0" max="40" step="0.1" value="6"></label></div>
+<div class="fb"><label>Your feedback on card 1</label><textarea data-k="c1"></textarea></div></section>
+<section id="c2"><h2>Card 2 · 230 V of what? (centrepiece)</h2>
+<p><span class="tag t-el">Animation Bench (D1)</span><b>First, the meaning.</b> Two identical resistors, one on AC, one on DC. Turn the DC up until both run equally hot. At a safe bench voltage: 12 V RMS, 17.0 V peak.</p>
+<div class="scroll"><svg id="p2" viewBox="0 0 1100 330"></svg></div>
+<div class="sl"><label>DC supply <span id="dO"></span><input type="range" id="dS" min="0" max="20" step="0.1" value="8"></label></div>
+<div class="row"><button id="dP">Set the DC to the AC's peak, 17.0 V</button><button id="dR">Set it to 12.0 V</button></div>
+<p class="note" id="n2"></p>
+<p><b>Then, why.</b> The supply's own numbers: square it, average it, take the root.</p>
+<div class="scroll"><svg id="p2b" viewBox="0 0 1100 460"></svg></div>
+<div class="row"><button id="b2a">The voltage</button><button id="b2b">Square it</button><button id="b2c">Its mean</button><button id="b2d" class="on">The root</button></div>
+<p class="note" id="n2b"></p>
+<div class="fb"><label>Your feedback on card 2</label><textarea data-k="c2"></textarea></div></section>
+<section id="c3"><h2>Card 3 · Is 0.707 universal?</h2>
+<p><span class="tag t-el">The same scene</span>All at 1 V peak. The picture is the one the room has just learned to read: v on top, v² and its mean below.</p>
+<div class="scroll"><svg id="p3" viewBox="0 0 1100 400"></svg></div>
+<div class="row"><button id="b3a">Sine</button><button id="b3b" class="on">Square</button><button id="b3c">Triangle</button><span class="note">F2, not on the wall:</span><button id="b3d">Pulse, 0 to peak, half the time</button><button id="b3e">Rectified sine</button></div>
+<p class="note" id="n3"></p>
+<div class="fb"><label>Your feedback on card 3</label><textarea data-k="c3"></textarea></div></section>
+<section id="c4"><h2>Card 4 · Crest factor</h2>
+<p><span class="tag t-el">The same scene</span>Now the RMS is held at 230 V, so all three heat equally. Only the peak moves.</p>
+<div class="scroll"><svg id="p4" viewBox="0 0 1100 370"></svg></div>
+<div class="row"><button id="b4q">Before the question</button><button id="b4a">Square</button><button id="b4b">+ Sine</button><button id="b4c" class="on">+ Triangle</button></div>
+<div class="fb"><label>Your feedback on card 4</label><textarea data-k="c4"></textarea></div></section>
+<section id="find"><h2>Decisions: yours</h2><p class="note">The accuracy points block this module until you choose. The first option is my recommendation on each. Click your choices here, or answer in the chat; “apply all recommended” is enough.</p><div id="fd"></div>
+<div class="fb"><label>Anything else on this unit</label><textarea data-k="general"></textarea></div></section>
+<section id="gates"><h2>Six-gate report for this page</h2><table><tr><th>Gate</th><th>Result</th><th>This pass</th></tr>
+<tr><td>1 Realism ≥ 95 %</td><td class="pass">pass (schematic level)</td><td>Two complete circuits with IEC symbols, at a bench voltage a person could really use. No physical objects are drawn; the real resistors and supplies are for the build.</td></tr>
+<tr><td>2 Science 100 %</td><td class="pass">pass</td><td>P = mean(v²)/R in both circuits. The temperature rise is a chosen 8 °C per watt above a 22 °C room, stated on the drawing; the match at 12.0 V does not depend on it. The nine points in your text are raised, not changed.</td></tr>
+<tr><td>3 Maths 100 %</td><td class="pass">pass</td><td>Recomputed separately in Python and again by this page from the waveforms themselves. The peak is 230√2, not the rounded 325.3 (F9).</td></tr>
+<tr><td>4 Visualization 100 %</td><td class="pass">pass</td><td>The meaning comes before the formula. The part of v² above the mean fits exactly into the part missing below it. One picture carries cards 2, 3 and 4.</td></tr>
+<tr><td>5 Consistency</td><td class="pass">pass</td><td>230 V, 50 Hz, 0° as in the capstone; the meter's 1.11 as in D3·040.</td></tr>
+<tr><td>6 Professional design</td><td class="pass" id="g6">pass (EN only)</td><td>Checked in the browser at desktop and phone width (on a phone the drawings scroll sideways). French comes with the libraries.</td></tr></table></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const C={bg:'#0B0F14',ink:'#E8EAED',muted:'#9AA3AD',faint:'#3A424C',grid:'#1E262F',teal:'#2DD4BF',amber:'#F5B942',violet:'#A78BFA',lime:'#A3E635',rose:'#F472B6',azure:'#60A5FA'};
+function el(p,t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function tx(p,x,y,s,o={}){const e=el(p,'text',{x,y,fill:o.fill||C.muted,'font-size':o.size||13,'text-anchor':o.anchor||'middle','font-family':o.mono?'ui-monospace,Consolas,monospace':'system-ui,Segoe UI,sans-serif'});if(o.weight)e.setAttribute('font-weight',o.weight);e.textContent=s;return e}
+function path(p,d,col,w,dash){return el(p,'path',{d,fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'none','stroke-linejoin':'round'})}
+function box(p,x,y,w,h,col,fill){return el(p,'rect',{x,y,width:w,height:h,rx:6,fill:fill||'#10161C',stroke:col||C.faint,'stroke-width':2})}
+function radio(ids,cb){ids.forEach(id=>$(id).onclick=()=>{ids.forEach(j=>$(j).classList.toggle('on',j===id));cb(id)})}
+/* ---------- storage ---------- */
+const ST={get(k){try{return localStorage.getItem('u025:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('u025:'+k,v)}catch(e){}},keys(){try{return Object.keys(localStorage).filter(k=>k.startsWith('u025:'))}catch(e){return[]}}};
+window.u025Feedback=()=>Object.fromEntries(ST.keys().sort().map(k=>[k.slice(5),ST.get(k.slice(5))]));
+function sum(){const n=ST.keys().length;$('fbsum').textContent=n?n+' saved':''}
+function showFb(){const f=u025Feedback(),k=Object.keys(f);$('fbout').style.display='block';$('fbout').textContent=k.length?k.map(x=>x+': '+f[x]).join('\n'):'Nothing entered yet.'}
+function clearFb(){ST.keys().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});document.querySelectorAll('textarea').forEach(t=>t.value='');document.querySelectorAll('.bar').forEach(b=>b.querySelectorAll('button').forEach(x=>x.classList.remove('on')));sum()}
+
+function axes(s,x0,x1,y0,y1,xs,ys,X,Y,fx=v=>v,fy=v=>v){xs.forEach(v=>{el(s,'line',{x1:X(v),y1:y0,x2:X(v),y2:y1,stroke:C.grid});tx(s,X(v),y1+18,fx(v),{size:12})});ys.forEach(v=>{el(s,'line',{x1:x0,y1:Y(v),x2:x1,y2:Y(v),stroke:C.grid});tx(s,x0-8,Y(v)+4,fy(v),{size:12,anchor:'end'})})}
+
+const SH={sine:t=>Math.sin(2*Math.PI*t),square:t=>(t%1)<.5?1:-1,triangle:t=>{t%=1;return t<.25?4*t:t<.75?2-4*t:4*t-4},pulse:t=>(t%1)<.5?1:0,rect:t=>Math.abs(Math.sin(2*Math.PI*t))};
+const NM={sine:'sine',square:'square',triangle:'triangle',pulse:'pulse',rect:'rectified sine'};
+function stat(f){let q=0,a=0;const N=20000;for(let i=0;i<N;i++){const v=f((i+.5)/N);q+=v*v;a+=Math.abs(v)}return{rms:Math.sqrt(q/N),mean:a/N}}
+const VP=230*Math.SQRT2;
+function curve(f,X,Y,T=2,n=1600){let d='';for(let i=0;i<=n;i++){const t=i/n*T;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(f(Math.min(t,T-1e-9))).toFixed(1)}return d}
+const minus=v=>String(v).replace('-','− ');
+/* card 1 */
+let T1=6,playing=null;
+function draw1(){const s=$('p1');s.innerHTML='';const cx=150,cy=140,r=100,a=2*Math.PI*T1/20,v=Math.sin(a),X=t=>340+t*350,Y=u=>cy-u*r;
+ el(s,'circle',{cx,cy,r,fill:'none',stroke:C.faint,'stroke-width':1.6});path(s,`M${cx-r-10} ${cy}H${cx+r+10}`,C.grid,1.5);
+ axes(s,340,1040,Y(1),Y(-1),[0,.5,1,1.5,2],[],X,Y,t=>(t*20)+' ms');[[1,'+ 325 V'],[0,'0'],[-1,'− 325 V']].forEach(([u,t])=>{path(s,`M340 ${Y(u)}H1040`,u?C.grid:C.muted,1);tx(s,1048,Y(u)+4,t,{size:12,anchor:'start'})});
+ path(s,curve(SH.sine,X,Y),C.faint,1.5);const e=T1/20;if(e>0)path(s,curve(SH.sine,X,Y,e,600),C.amber,3);
+ const px=cx+r*Math.cos(a),py=cy-r*v;path(s,`M${px} ${py}H${X(e)}`,C.faint,1.4,'5 4');path(s,`M${cx} ${cy}L${px} ${py}`,C.amber,3);path(s,`M${px} ${cy}V${py}`,C.teal,2.5);el(s,'circle',{cx:px,cy:py,r:5,fill:C.amber});el(s,'circle',{cx:X(e),cy:py,r:6,fill:C.teal});
+ tx(s,cx,272,'length: V_peak = 325.3 V',{fill:C.amber,size:13});tx(s,340,24,'v(t) = V_peak · sin(2πft), 230 V, 50 Hz, phase 0°',{anchor:'start',fill:C.ink,weight:600,size:14});const vv=VP*v;tx(s,1040,24,'now: '+(vv<-.5?'− ':'')+Math.abs(vv).toFixed(0)+' V',{anchor:'end',fill:C.teal,weight:700,size:16});
+ tx(s,30,318,'The second walk',{anchor:'start',fill:C.ink,weight:600,size:14});
+ [['RMS','quantity',1],['isolation','sensor'],['ground, wiring','path'],['conditioning','and aliasing'],['when it looks','timing'],['true RMS, power','firmware']].forEach(([t,u,on],i)=>{const x=30+i*177;box(s,x,330,155,48,on?C.amber:C.faint);tx(s,x+77,350,t,{fill:C.ink,weight:600});tx(s,x+77,368,u,{size:12});if(i<5)path(s,`M${x+155} 354H${x+177}`,C.muted,1.6)});
+ $('tO').textContent=T1.toFixed(1)+' ms';$('tS').value=T1}
+$('tS').oninput=e=>{T1=+e.target.value;draw1()};
+$('play').onclick=()=>{if(playing){cancelAnimationFrame(playing);playing=null;$('play').textContent='Play';return}$('play').textContent='Pause';let last=null;const step=n=>{if(last!==null)T1=(T1+(n-last)/250)%40;last=n;draw1();playing=requestAnimationFrame(step)};playing=requestAnimationFrame(step)};
+/* card 2 */
+const RR=22,TH=8;let Vd=8;
+function draw2(){const s=$('p2');s.innerHTML='';const pa=144/RR,pd=Vd*Vd/RR,eq=Math.abs(Vd-12)<.05;
+ [[60,'AC','12 V RMS, 17.0 V peak',pa,C.amber],[590,'DC',Vd.toFixed(1)+' V',pd,C.teal]].forEach(([x,n,l,p,col],k)=>{const g=C.muted,T=22+TH*p;
+  path(s,`M${x+40} 118V70H${x+230}V108M${x+230} 192V230H${x+40}V162`,g,2);el(s,'circle',{cx:x+40,cy:140,r:22,fill:'#0B0F14',stroke:col,'stroke-width':2.4});
+  if(k)[['+',-6],['−',10]].forEach(([t,d])=>tx(s,x+40,140+d+2,t,{fill:col,size:17,weight:700}));else path(s,`M${x+28} 140q6 -14 12 0t12 0`,col,2.2);
+  tx(s,x+135,54,l,{fill:col,weight:600,size:14});const h=Math.min(1,p/20);el(s,'rect',{x:x+215,y:108,width:30,height:84,fill:`rgb(${Math.round(30+214*h)},${Math.round(30+40*h)},${Math.round(40+20*h)})`,stroke:C.ink,'stroke-width':2});tx(s,x+205,146,'22 Ω',{anchor:'end',fill:C.ink});tx(s,x+205,164,'the same',{anchor:'end',size:12});
+  const y0=232,H=170,tp=Math.min(1,(T-22)/120);el(s,'rect',{x:x+290,y:y0-H,width:18,height:H,rx:9,fill:'#10161C',stroke:C.faint,'stroke-width':1.5});el(s,'rect',{x:x+290,y:y0-H*tp,width:18,height:H*tp,rx:Math.min(9,H*tp/2),fill:C.rose});tx(s,x+322,118,T.toFixed(0)+' °C',{anchor:'start',fill:C.ink,weight:700,size:20});tx(s,x+322,140,p.toFixed(2)+' W',{anchor:'start',size:14});tx(s,x+299,252,'22 °C',{size:12});tx(s,x+150,282,n+(k?' supply, adjustable':' supply, 50 Hz'),{size:13})});
+ tx(s,530,118,eq?'=':pd<pa?'>':'<',{fill:eq?C.lime:C.muted,size:34,weight:700});tx(s,530,146,eq?'equal heating':'',{fill:C.lime,weight:600});
+ tx(s,30,318,'Model: each resistor settles 8 °C hotter for every watt, in a room at 22 °C. Temperatures are after it has settled; the AC power is the average over a cycle.',{anchor:'start',size:12});
+ $('dO').textContent=Vd.toFixed(1)+' V';$('dS').value=Vd;$('n2').innerHTML=eq?'<b>Equal at 12.0 V.</b> That is what “12 V” means on the AC supply, and the same sentence gives your 230 V.':Vd>=16.9&&Vd<=17.1?'<b>At the AC\'s peak voltage the DC side takes twice the power</b>, so “230 V of what?” cannot be the peak.':'Turn the DC until both read the same.'}
+$('dS').oninput=e=>{Vd=+e.target.value;draw2()};$('dP').onclick=()=>{Vd=17;draw2()};$('dR').onclick=()=>{Vd=12;draw2()};
+/* v over v², shared by cards 2, 3 and 4 */
+function pair(s,f,pk,stage,o){const X=t=>130+t*400,ym=o.ym,Y=v=>120-v/ym*85,q=o.qm,top=250,bot=o.bot,Z=u=>bot-u/q*(bot-top),g=t=>pk*f(t),st=stat(f),m=pk*pk*st.rms**2;
+ [0,.5,1,1.5,2].forEach(t=>{path(s,`M${X(t)} 35V205M${X(t)} ${top}V${bot}`,C.grid,1);tx(s,X(t),bot+18,t*20+' ms',{size:12})});
+ o.yt.forEach(([v,t])=>{path(s,`M130 ${Y(v)}H930`,v?C.grid:C.muted,1);tx(s,122,Y(v)+4,t,{anchor:'end',size:12})});tx(s,130,24,'v',{anchor:'start',fill:C.amber,weight:700,size:15});
+ path(s,curve(g,X,Y),C.amber,2.6);
+ if(stage>=3){path(s,`M130 ${Y(pk*st.rms)}H930`,C.lime,2.4,'8 4');tx(s,940,Y(pk*st.rms)+5,o.rms(pk*st.rms),{anchor:'start',fill:C.lime,weight:700,size:15})}
+ if(stage<1)return;o.qt.forEach(([v,t])=>{path(s,`M130 ${Z(v)}H930`,v?C.grid:C.muted,1);tx(s,122,Z(v)+4,t,{anchor:'end',size:12})});tx(s,130,top-10,'v²',{anchor:'start',fill:C.violet,weight:700,size:15});
+ const sq=t=>g(t)**2;if(stage>=2){const n=1600;let up='M130 '+Z(m),dn=up;for(let i=0;i<=n;i++){const t=Math.min(i/n*2,2-1e-9),z=sq(t);up+=`L${X(t).toFixed(1)} ${Z(Math.max(z,m)).toFixed(1)}`;dn+=`L${X(t).toFixed(1)} ${Z(Math.min(z,m)).toFixed(1)}`}up+=`L930 ${Z(m)}Z`;dn+=`L930 ${Z(m)}Z`;el(s,'path',{d:up,fill:C.violet,opacity:.5});el(s,'path',{d:dn,fill:C.lime,opacity:.22});path(s,`M130 ${Z(m)}H930`,C.ink,2.2);tx(s,940,Z(m)-4,'mean of v²',{anchor:'start',fill:C.ink,size:13});tx(s,940,Z(m)+15,o.mean(m),{anchor:'start',fill:C.ink,weight:700,size:15})}
+ path(s,curve(sq,X,Z),C.violet,2.4)}
+let st2=3;const N2=['The voltage is positive half the time and negative half the time, so its plain average is 0.','Squared, both halves count. It peaks at 2 × 52,900 = 105,800 V².','The filled parts above the mean fit exactly into the green gaps below it. So the mean is half the peak of v²: 52,900 V². In a 1 Ω resistor that would be 52,900 W; divide by R for any other (F3).','√52,900 = 230 V. The peak is 325 V.'];
+function draw2b(){const s=$('p2b');s.innerHTML='';pair(s,SH.sine,VP,st2,{ym:VP*1.05,yt:[[VP,'+ 325 V'],[0,'0'],[-VP,'− 325 V']],qm:2*52900*1.05,bot:430,qt:[[0,'0'],[105800,'105,800 V²']],rms:v=>v.toFixed(0)+' V',mean:m=>Math.round(m).toLocaleString('en')+' V²'});$('n2b').textContent=N2[st2]}
+radio(['b2a','b2b','b2c','b2d'],id=>{st2='abcd'.indexOf(id[2]);draw2b()});
+/* card 3 */
+let k3='square';function draw3(){const s=$('p3');s.innerHTML='';const st=stat(SH[k3]),rule=Math.SQRT1_2,e=(rule/st.rms-1)*100,mt=(Math.PI/2/Math.SQRT2*st.mean/st.rms-1)*100,w=x=>Math.abs(x)<.05?'right':Math.abs(x).toFixed(0)+' % '+(x>0?'high':'low');
+ pair(s,SH[k3],1,3,{ym:1.05,yt:[[1,'+ 1 V'],[0,'0'],[-1,'− 1 V']],qm:1.05,bot:360,qt:[[0,'0'],[1,'1 V²']],rms:v=>'RMS '+v.toFixed(3)+' V',mean:m=>m.toFixed(3)+' V²'});
+ $('n3').innerHTML=`<b>${NM[k3][0].toUpperCase()+NM[k3].slice(1)}:</b> RMS ${st.rms.toFixed(3)} V. Peak × 0.707 gives 0.707 V: <b>${w(e)}</b>. `+(k3==='pulse'||k3==='rect'?'So this shape has the sine\'s 0.707 too, and it is not a sine (F2). ':'')+`Tomorrow's average-responding meter, 1.11 × the rectified average, gives ${(1.1107*st.mean).toFixed(3)} V: <b>${w(mt)}</b>${k3==='pulse'?' (before any AC coupling)':''}`+(k3==='square'?'. The two rules miss in opposite directions (F1).':'.')}
+{const M={b3a:'sine',b3b:'square',b3c:'triangle',b3d:'pulse',b3e:'rect'};radio(Object.keys(M),id=>{k3=M[id];draw3()})}
+/* card 4 */
+let m4=3;function draw4(){const s=$('p4');s.innerHTML='';const X=t=>110+t*330,Y=v=>180-v*.36,L=[['square',C.azure],['sine',C.amber],['triangle',C.rose]];
+ [0,.5,1,1.5,2].forEach(t=>{path(s,`M${X(t)} 30V330`,C.grid,1);tx(s,X(t),350,t*20+' ms',{size:12})});[-400,-200,0,200,400].forEach(v=>{path(s,`M110 ${Y(v)}H770`,v?C.grid:C.muted,1);tx(s,102,Y(v)+4,v?(v>0?'+ ':'− ')+Math.abs(v)+' V':'0',{anchor:'end',size:12})});
+ path(s,`M110 ${Y(230)}H770`,C.lime,2.2,'8 4');tx(s,440,20,'all three: RMS 230 V, the same heating',{fill:C.lime,weight:600});
+ [['shape',800,'start'],['peak',960,'end'],['crest factor',1070,'end']].forEach(([t,x,a])=>tx(s,x,60,t,{anchor:a,size:12}));path(s,'M796 70H1074',C.faint,1);
+ L.forEach(([n,c],i)=>{const st=stat(SH[n]),pk=230/st.rms,on=i<m4;if(on)path(s,curve(t=>pk*SH[n](t),X,Y),c,2.5);const y=102+i*44;tx(s,800,y,n,{anchor:'start',fill:c,weight:600,size:16});tx(s,960,y,on?pk.toFixed(0)+' V':'?',{anchor:'end',fill:C.ink,weight:700,size:18});tx(s,1070,y,on?(1/st.rms).toFixed(2):'?',{anchor:'end',fill:C.ink,weight:700,size:18})});
+ if(m4===3){tx(s,800,250,'peak ÷ RMS',{anchor:'start',size:13});tx(s,800,272,'398 V is 73 % above 230 V',{anchor:'start',fill:C.ink,size:14})}}
+radio(['b4q','b4a','b4b','b4c'],id=>{m4='qabc'.indexOf(id[2]);draw4()});
+/* decisions */
+const F=[
+['F1',true,'Card 3 Flow and S25: “tomorrow we meet a meter that uses it on everything”','It does not use 0.707. D3·040 teaches that an average-responding meter takes the rectified average and multiplies by 1.11, the sine\'s form factor. On a square wave this card says 0.707 reads 29 % <b>low</b>; tomorrow the meter reads 11 % <b>high</b>. On a triangle it is 22 % high here and 4 % low there. A learner who remembers today\'s line will predict tomorrow\'s answer the wrong way round.',['“Tomorrow we meet a meter that treats everything you show it as a sine.” S25 follows, in this module and in the course plan','“Tomorrow we meet a meter built on a cousin of this number, 1.11, and it uses it on everything.”','Keep']],
+['F2',true,'Card 3 statement, Flow, S25 and objective 2: “a sine-only constant”, “0.707 belongs to the sine, and only to the sine”, “use 0.707 on anything that is not a sine and you are off”','Two everyday waveforms also have an RMS of exactly 0.707 of the peak: a pulse from 0 to its peak at 50 % duty, and a rectified sine (try them under card 3). The pulse is ordinary PWM, which this audience uses daily, and D3·040 is about PWM. The point you flag, do not carry 0.707 to another shape, stays true. “Only the sine” is also right as the answer among the three shapes on the wall.',['Statement: “0.707 is the sine\'s constant, not a universal one.” Flow: “Only the sine gives 0.707 here”, “use 0.707 on a square or a triangle and you are off”, “0.707 comes from the sine\'s shape. Another shape has its own number, and you have to work it out.” S25, objective 2 and D3·040\'s recall (its options, explain, reveal and S25) follow. Teacher tip: the two shapes that share it','Keep “sine-only” everywhere, and put the two exceptions in the teacher tip','Keep']],
+['F3',true,'Card 2, the poe\'s explain: “averaging gives the mean power per ohm”','P = v²/R, so the mean of v² is the power <i>multiplied</i> by the ohms. It equals the power only in a 1 Ω resistor. “Per ohm” would divide.',['“Squaring makes both half-cycles count, averaging gives the mean power a 1 Ω resistor would take, and the square root turns that back into the one DC voltage that heats the same resistor equally: 230 V for a 325 V peak.”','“…averaging gives a number proportional to the mean power…”','Keep']],
+['F4',true,'The module\'s opening question (“a voltage that is never the same twice”) and card 1\'s Look for','A 50 Hz sine is the same again every 20 ms. That repetition is why one number can describe it, and why D3·040 averages over whole cycles.',['“…what single number honestly describes a voltage that never stands still?” and “a quantity that never stands still”','Keep']],
+['F5',true,'Card 1 Flow: “this morning firmware either rescued…”, “This afternoon, AC arrives”; card 2, S24: “This morning: mean, median, mode”','Day 2 starts at 12:00 GMT, and the room is in many time zones: your rule since D1·090.',['“earlier today firmware either rescued the measurement or quietly ruined it. Now, AC arrives.” and “Earlier today: mean, median, mode.”','Only “this morning”','Keep']],
+['F6',true,'Card 2 Flow: the two [[demo]] cues','The first says “Plot Bench” for a heating experiment, but the PLAN puts a graph of v² there and leaves the heating for later. The second announces a “Manim clip” the PLAN does not have. The presenter would call for things that are not on the wall.',['Follows D1: “[[demo]] Animation Bench — one resistor heated by a DC source…” (your sentence kept) and “[[demo]] The same scene — square the wave, take the mean, take the root.”','Keep']],
+['F7',true,'Card 4 Flow: “a meter\'s specification states the highest crest factor at which its RMS reading still holds”','True of true-RMS meters. An average-responding meter, the one the room meets tomorrow, has no such line. The limit also usually depends on where you are in the range: more crest factor is allowed at half scale than at full scale.',['“And a true-RMS meter\'s specification states the highest crest factor its accuracy covers, often a lower one near full scale.”','Only add “true-RMS”','Keep']],
+['F8',true,'Card 4 Flow: “everything along the path has to cope with the peak, not the RMS”','The divider and the shunt also have to cope with the heat, and three lines later you say the RMS sets the heat.',['“everything along the path has to cope with the peak, as well as the heat”','Keep']],
+['F9',true,'Card 2 PLAN: the graph uses 325.3 V and prints 52,900 V²','325.3 is rounded. Its square averages to 52,910 V², so a live graph would not print the number in your text.',['PLAN: the graph computes with 230√2 and writes it as 325.3 V','Keep']],
+['D1',false,'Card 2: which picture is the centrepiece','Your Flow asks for two heated resistors; the PLAN has only the graph, because the Electronics Bench has no AC source. Equal heating is the definition, so the room should see it happen before it sees the square root.',['Both, in one Animation Bench scene asked of the Benches lane: the two resistors first, then v, v², mean, root','The graph only, on the Maths Bench']],
+['D2',false,'Cards 3 and 4: which bench','The PLAN names the Equation and Plot benches. Card 2\'s picture, with another shape, already answers both cards. Benches has an unreleased clip, “The RMS of a sine”, but it is a video fixed at 325 V and a sine.',['The same scene with a choice of shape, holding the peak (card 3) or the RMS (card 4). D3·040 can use it again','Two works on the Maths Bench\'s Graph']],
+['D3',false,'Card 2: the drawing “half-wave-mean”, 0.637 against 0.707','The Flow never speaks of 0.637 here, and D3·040 opens with this same drawing. Shown now, it is a second new average with no words to go with it.',['Keep it as Explore, for questions and revision; the wall ends on 230 V','Show it as the last step, as the PLAN says']],
+['D4',false,'Card 1: the turning phasor','The PLAN uses the Draw Bench\'s drawing. Your rule sends motion to the Animation Bench.',['A turning phasor on the Animation Bench, in the same request; the path strip stays a drawing','The Draw drawing, step by step']],
+['F12',true,'From D2·060, still open. Card 4\'s heading “Checking against the Day 1 budget”, and the Day 2 overview script','Since your choice on that module, the card checks against a budget built for this chain by Day 1\'s method, not Day 1\'s own budget.',['“Checking against an uncertainty budget”','Keep']]];
+$('fd').innerHTML=F.map(([k,acc,t,w,o])=>`<div><div class="q"><b>${k} · ${t}.</b>${acc?'<span class="block">accuracy</span>':''} ${w}</div><div class="bar" data-c="${k}">${o.map((x,i)=>`<button>${i?'':'(recommended) '}${x}</button>`).join('')}</div><textarea data-k="${k}" placeholder="Optional note"></textarea></div>`).join('');
+document.querySelectorAll('.bar').forEach(b=>{const k=b.dataset.c+':choice',bs=[...b.querySelectorAll('button')],v=ST.get(k);bs.forEach((x,i)=>{if(v===String(i+1))x.classList.add('on');x.onclick=()=>{bs.forEach(y=>y.classList.toggle('on',y===x));ST.set(k,String(i+1));sum()}})});
+document.querySelectorAll('textarea').forEach(t=>{t.value=ST.get(t.dataset.k)||'';t.oninput=()=>{t.value?ST.set(t.dataset.k,t.value):localStorage.removeItem('u025:'+t.dataset.k);sum()}});
+draw1();draw2();draw2b();draw3();draw4();sum();
+</script></body></html>

@@ -176,6 +176,9 @@ None. s3 is what the worst case is for.
 
 **New here**: a shaded, labelled band between two values of the axis, that can sit inside another; an axis read alone, with no quantity on y.
 
+**Benches answered 2804 on 2026-12-22**: both bands are possible today, as curves `x^2 <= 4.58^2` and `x^2 <= 2.06^2`; the readings only as named uprights, whose
+words overlap. Dots with words (M6) and an axis read alone join MTH19c. Benches' advice, taken: **the stills stay the stand-in**.
+
 ## 13. Stand-in for the lecture
 
 The still of each step from the brief page. Nothing is computed live in this card, so little is lost.

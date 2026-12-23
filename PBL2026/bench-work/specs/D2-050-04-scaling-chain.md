@@ -165,6 +165,8 @@ side** (M10). A Maths work in a course card at a named step (M1) is Core's and S
 
 **New here**: two graphs that share one axis, with a path drawn across both (part of M10).
 
+**Benches answered 2800 on 2026-12-22**: this work waits on two graphs side by side (M10); its other needs join MTH19c. No date. **Keep the stand-in.**
+
 ## 13. Stand-in for the lecture
 
 The Equation block in Studio, with the PLAN's worked example. It loses the side-by-side view. The stills of `u023-preview.html` are the second fallback.

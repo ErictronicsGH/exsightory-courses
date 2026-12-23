@@ -182,6 +182,8 @@ side** (M10). A Maths work in a course card at a named step (M1) is Core's and S
 
 **New here**: a parameter that chooses one of several curves by name (today: four curves shown by step).
 
+**Benches answered 2800 on 2026-12-22**: this work waits on two graphs side by side (M10); its other needs join MTH19c. No date. **Keep the stand-in.**
+
 ## 13. Stand-in for the lecture
 
 One graph at a time on today's Maths Bench: the error graph, with its four curves held back by step. It loses the side-by-side view. The stills of `u023-preview.html` are the second fallback.
