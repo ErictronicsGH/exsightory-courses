@@ -29,7 +29,7 @@ Generated from the `<!-- PLAN -->` block of every card in `notes/`. Every card a
 | 3·020 | Conditioning AC for the ADC: bias, aliasing and the anti-alias filter | 45 | Maths Bench: Graph ×6, Predict–observe–explain ×3, Draw Bench ×3, Numeric answer ×2, Flash quiz ×2, Figure Bench ×1, Animation Bench ×1, Analogy ×1, Checkpoint ×1 |
 | 3·030 | Sampling instants: timing and jitter | 30 | Predict–observe–explain ×2, Draw Bench ×2, Maths Bench: Graph ×1, Poll ×1, Coding Bench ×1, Equation Bench ×1, Checkpoint ×1 |
 | 3·040 | True RMS on an MCU vs on a meter | 40 | Predict–observe–explain ×3, Maths Bench ×2, Equation Bench ×2, Coding Bench ×1, Numeric answer ×1, Draw Bench ×1, Flash quiz ×1, Figure Bench ×1, Checkpoint ×1 |
-| 3·050 | Power on an MCU: real, reactive, and the phase-error trap | 45 | Plot Bench ×3, Predict–observe–explain ×3, Numeric answer ×2, Draw Bench ×1, Figure Bench ×1, Coding Bench ×1, Checkpoint ×1 |
+| 3·050 | Power on an MCU: real, reactive, and the phase-error trap | 45 | Maths Bench ×3, Predict–observe–explain ×3, Numeric answer ×2, Draw Bench ×1, Figure Bench ×1, Coding Bench ×1, Checkpoint ×1 |
 | 3·060 | Capstone: build an AC power meter | 70 | Checkpoint ×11, Coding Bench ×5, Figure Bench ×4, Draw Bench ×3, Predict–observe–explain ×3, Plot Bench ×2, Equation Bench ×1 |
 | 3·070 | Wrap-up: staged faults, the checklist and Q&A | 35 | Figure Bench ×2, Checkpoint ×2, Benches already used ×1, Predict–observe–explain ×1, Poll ×1, Q&A ×1, Draw Bench ×1 |
 
@@ -377,15 +377,15 @@ Plus on every card: wall text and **Flow**. Not authored, because the compiler e
 
 ### 3·050 Power on an MCU: real, reactive, and the phase-error trap · 45 min
 
-**Elements:** Plot Bench ×3, Predict–observe–explain ×3, Numeric answer ×2, Draw Bench ×1, Figure Bench ×1, Coding Bench ×1, Checkpoint ×1.
+**Elements:** Maths Bench ×3, Predict–observe–explain ×3, Numeric answer ×2, Draw Bench ×1, Figure Bench ×1, Coding Bench ×1, Checkpoint ×1.
 
 | # | Card | What the wall shows (bench) | Learner action | Also |
 |---|---|---|---|---|
-| 1 | Why V × I stops being power once phase enters | Plot Bench: v(t) = √2·sin(ωt) and i(t) = √2·sin(ωt − φ) (1 V and 1 A RMS) over two cycles of 50 Hz, and p(t) = v·i with fi… | Predict–observe–explain | S26 |
-| 2 | Real, reactive and apparent power | Draw Bench: start from the existing waveform-construction drawing (a phasor drawing a sine); | — |  |
-| 3 | Power factor is P / S — and only sometimes cos φ | Plot Bench: v = √2·sin(ωt) and a distorted current i = √2·(sin(ωt) + h·sin(3ωt))/√(1 + h²) (1 A RMS for every h), with p =… | Predict–observe–explain |  |
-| 4 | One converter, many inputs, at different times | Figure Bench: Day 1's four sensors → MUX → one sample-and-hold → ADC, re-embedded, with a timeline under it: conversions 1, … | Numeric answer |  |
-| 5 | Sequential sampling is a phase error | ★ Plot Bench: the power factor a sequential (V, then I) sampler reports, against frequency f (0 → 1 kHz): cos(φ − 360°·f·Δt)… | Numeric answer, Predict–observe–explain | S17, S73, Staged fault |
+| 1 | Why V × I stops being power once phase enters | Maths Bench: v(t) = √2·sin(ωt) and i(t) = √2·sin(ωt − φ) (1 V and 1 A RMS) over two cycles of 50 Hz, and p(t) = v·i with fi… | Predict–observe–explain | S26 |
+| 2 | Real, reactive and apparent power | Draw Bench: the voltage phasor, the current phasor lagging it, its two parts, then P, Q and S as a triangle; | — |  |
+| 3 | Power factor is P / S — and only sometimes cos φ | Maths Bench: v = √2·sin(ωt) and a distorted current i = √2·(sin(ωt) − h·sin(3ωt))/√(1 + h²) (1 A RMS for every h), with p =… | Predict–observe–explain |  |
+| 4 | One converter, many inputs, at different times | Figure Bench: Day 1's four sensors → MUX → one sample-and-hold → ADC, in that scene's look, with a timeline under it: conversions 1, … | Numeric answer |  |
+| 5 | Sequential sampling is a phase error | ★ Maths Bench: the power factor a sequential (V, then I) sampler reports, against frequency f (0 → 1 kHz): cos(φ − 360°·f·Δt)… | Numeric answer, Predict–observe–explain | S17, S73, Staged fault |
 | 6 | The fixes: sample together, or correct for the delay | Coding Bench: the power program on the inductive load with the mux delay on (PF 0.527); | Checkpoint |  |
 
 ### 3·060 Capstone: build an AC power meter · 70 min

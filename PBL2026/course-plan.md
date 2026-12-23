@@ -179,7 +179,7 @@ Day 1, S50 for Day 2, S70 for Day 3), and list them in their report.
 | **3·020** Conditioning AC for the ADC: bias, aliasing and the anti-alias filter | Maths Bench — a true sine sin(2π·f·t) (thin), its sampled-and-held staircase sin(2π·f·floor(t·fs)/fs), | 3 poe, 2 numeric, 2 flash, 1 checkpoint | 4 use, 3 understand, 1 create |
 | **3·030** Sampling instants: timing and jitter | Maths Bench — a 50 Hz, 1 V sine sampled at fs = 2 kHz, two staircases: at the intended instants, | 2 poe, 1 poll, 1 checkpoint | 3 understand, 1 create |
 | **3·040** True RMS on an MCU vs on a meter | Plot — a 0/V PWM wave (V = 1) in two views. Top: the waveform over two periods, | 3 poe, 1 numeric, 1 flash, 1 checkpoint | 4 understand, 2 use |
-| **3·050** Power on an MCU: real, reactive, and the phase-error trap | Plot — the power factor a sequential (V, then I) sampler reports, against frequency f | 3 poe, 2 numeric, 1 checkpoint | 3 understand, 2 use, 1 create |
+| **3·050** Power on an MCU: real, reactive, and the phase-error trap | Maths Bench — the power factor a sequential (V, then I) sampler reports, against frequency f | 3 poe, 2 numeric, 1 checkpoint | 3 understand, 2 use, 1 create |
 | **3·060** Capstone: build an AC power meter | Coding Bench — the whole ac-meter program: front end (source and load; sensors with offset, | 11 checkpoint, 3 poe | 9 use, 3 understand, 2 create |
 | **3·070** Wrap-up: staged faults, the checklist and Q&A | Five staged faults, each rebuilt on the bench where it was taught, shown with only the setup and | 2 checkpoint, 1 poe, 1 poll, 1 qa | 2 understand, 1 use, 1 ?, 1 create |
 
@@ -288,7 +288,7 @@ New fixtures to build from **existing** parts: `level-shift`, `open-drain-bus`, 
   - the anti-alias filter chain;
   - the capstone's voltage and current paths;
   - loop-paced vs timer-paced timeline;
-  - the power triangle (extending the existing `waveform-construction`);
+  - the power triangle (`power-triangle`, new, six steps; nothing turns);
   - the capstone architecture with six view markers, plus a reverse walk.
 - **Existing and reused:** `waveform-construction` (a phasor drawing a sine), `half-wave-mean`.
 
@@ -304,7 +304,7 @@ New fixtures to build from **existing** parts: `level-shift`, `open-drain-bus`, 
 | `dc-lab` | D2·060 | the whole DC path to a number, fault by fault |
 | `jitter-rms` | D3·030 | random vs signal-dependent timing, averaging on and off, a size control (spec `D3-030-03`) |
 | `true-rms` | D3·040 | whole-cycle windows, offsets, the meter's error |
-| `power` (mux delay, correction, distorted load) | D3·050 | the reported power factor drifting with frequency, then corrected |
+| `power` (mux delay, correction, distorted load) | D3·050 | 0.527 on a 0.500 load with the delay on, then corrected (spec `D3-050-06`) |
 | `ac-meter` (full) | D3·060 | the capstone: scenarios 1–8 through six views |
 
 ### Assets to source or make

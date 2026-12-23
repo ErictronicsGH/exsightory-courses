@@ -32,7 +32,7 @@ Existing drawings in `bench-courses/draw` that this course can reuse:
 
 | Milestone | What it adds | Does this course need it? |
 |---|---|---|
-| **M59n** — the wall plays every animation | Entries other than trace, exits, motions and **linked** motion, played on the wall and in Study Mode. Put back unstarted on 4 October when the EAC went first. | **Yes, for 1 card**: the power triangle (D3·050). The phasor drawing a sine (D2·070) went to the Animation Bench (owner, 2026-12-23). Optional for 3 more (the mux switch arm, the pressure chain fading behind its package, the path's arrows flashing). |
+| **M59n** — the wall plays every animation | Entries other than trace, exits, motions and **linked** motion, played on the wall and in Study Mode. Put back unstarted on 4 October when the EAC went first. | **No longer** (2026-12-23): the power triangle (D3·050) is drawn in steps that each land whole. The phasor drawing a sine (D2·070) went to the Animation Bench (owner, 2026-12-23). Optional for 3 more (the mux switch arm, the pressure chain fading behind its package, the path's arrows flashing). |
 | **M59f** — shape tools and snapping | Line, arrow, rectangle, ellipse, polygon, text, drawn in the editor. | Only to draw in Studio itself (see §4) |
 | **M59g** — properties panel | Ink, width, line type, caps, ends, fill. | Same |
 | **M59h** — the pen and node editing | Bézier anchors and handles. | Same |
@@ -67,7 +67,7 @@ Existing drawings in `bench-courses/draw` that this course can reuse:
   - the capstone architecture, both paths, and its reverse walk (D3·060).
 
 **B. Needs M59n** (motion played on the wall), 1 card (D2·070's turning phasor went to the Animation Bench,
-2026-12-23; only its AC pass on the path is drawn here): the power triangle built from phasors (D3·050). Today the
+2026-12-23; only its AC pass on the path is drawn here): the power triangle (D3·050), since decided as six steps that need no motion. Today the
 wall would show only each step's end. Plot and Equation can carry both ideas until M59n lands.
 
 **C. The course path drawing reused**, 13 cards. It returns with a focus, an overlay, pins or extra

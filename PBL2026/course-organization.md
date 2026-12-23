@@ -93,7 +93,7 @@ add up to exactly 300 (`scheduledMinutes` in [course.yaml](course.yaml)).
 | — | | *Break* | 13:20 | 15 | | |
 | 3 | `030-sampling-instants` | Sampling instants: timing and jitter | 13:35 | 30 | conversion (when) | **Maths** + Coding Bench + Equation + Draw |
 | 4 | `040-true-rms` | True RMS on an MCU vs on a meter | 14:05 | 40 | firmware → number | **Maths** + Coding Bench + Equation + Draw + Figure |
-| 5 | `050-power` | Power on an MCU: real, reactive, and the phase-error trap | 14:45 | 45 | firmware, two channels | Plot + Equation + Coding Bench |
+| 5 | `050-power` | Power on an MCU: real, reactive, and the phase-error trap | 14:45 | 45 | firmware, two channels | **Maths** + Draw + Equation + Figure + Coding Bench |
 | — | | *Break* | 15:30 | 15 | | |
 | 6 | `060-capstone` | Capstone: build an AC power meter | 15:45 | 70 | whole AC path | **Coding Bench** |
 | 7 | `070-wrap-up` | Wrap-up: staged faults, the checklist and Q&A | 16:55 | 35 | whole path | The benches already used |

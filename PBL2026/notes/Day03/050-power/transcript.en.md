@@ -30,11 +30,11 @@ Firmware again, but now with two channels. Voltage and current are both converte
 
 ## What the wall shows
 
-- Why V × I stops being power once phase enters: Plot — v(t) = √2·sin(ωt) and i(t) = √2·sin(ωt − φ) (1 V and 1 A RMS) over two cycles of 50 Hz, and
-- Real, reactive and apparent power: Draw — start from the existing waveform-construction drawing (a phasor drawing a sine); add a current
-- Power factor is P / S — and only sometimes cos φ: Plot — v = √2·sin(ωt) and a distorted current i = √2·(sin(ωt) + h·sin(3ωt))/√(1 + h²) (1 A RMS for every
-- One converter, many inputs, at different times: Figure — Day 1's four sensors → MUX → one sample-and-hold → ADC, re-embedded, with a timeline under it:
-- Sequential sampling is a phase error: Plot — the power factor a sequential (V, then I) sampler reports, against frequency f
+- Why V × I stops being power once phase enters: Maths Bench — v(t) = √2·sin(ωt) and i(t) = √2·sin(ωt − φ) (1 V and 1 A RMS) over two cycles of 50 Hz, and
+- Real, reactive and apparent power: Draw — the voltage phasor (the turning phasor was Day 2's; nothing turns here); add a current
+- Power factor is P / S — and only sometimes cos φ: Maths Bench — v = √2·sin(ωt) and a distorted current i = √2·(sin(ωt) − h·sin(3ωt))/√(1 + h²) (1 A RMS for
+- One converter, many inputs, at different times: Figure — Day 1's four sensors → MUX → one sample-and-hold → ADC, in that scene's look, with a timeline under it:
+- Sequential sampling is a phase error: Maths Bench — the power factor a sequential (V, then I) sampler reports, against frequency f
 - The fixes: sample together, or correct for the delay: Coding Bench — the power program on the inductive load with the mux delay on (PF 0.527); then with the
 
 ## Learner actions
@@ -43,7 +43,7 @@ Firmware again, but now with two channels. Voltage and current are both converte
 - Power factor is P / S — and only sometimes cos φ: poe (before the statement) — "A nonlinear load distorts the current waveform. Can we still get its power
 - One converter, many inputs, at different times: numeric (after the statement) — "An ADC performs 10,000 conversions per second and shares them equally
 - Sequential sampling is a phase error: numeric (after the statement) — "Use the multiplexer we just met. How far apart in time are the voltage and
-- Sequential sampling is a phase error: poe (after the statement) — "Before the sweep: what happens to that error at a higher frequency?"
+- Sequential sampling is a phase error: poe (after the statement) — "Before the sweep: what happens to that 1.8° at a higher frequency?"
 - The fixes: sample together, or correct for the delay: checkpoint (after the statement) — "Your MCU has one ADC and a mux. Which fix is open to you, and what do
 
 ## Hand-off

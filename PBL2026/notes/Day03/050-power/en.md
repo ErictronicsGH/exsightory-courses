@@ -11,8 +11,8 @@ concepts: [ac-power, mux-phase-error]
 
 <!-- PATH: … → CONVERSION (two channels) → … →[ FIRMWARE: V × I ]→ NUMBER
      AC pass: a second channel joins the first, and the timing between them becomes part of the number.
-     TOOL: Plot (centrepiece: the PF a sequential sampler reports against f, with the V-to-I delay; v, i and p with φ;
-           distorted current) · Draw (phasors and the power triangle, extending waveform-construction) · Equation
+     TOOL: Maths Bench (centrepiece: the PF a sequential sampler reports against f, with the V-to-I delay; v, i and p with φ;
+           distorted current) · Draw (the power triangle, in six steps) · Equation
            (P, Q, S) · Coding Bench (power: P, S, PF from samples; mux delay and its correction) · Figure (MUX
            timeline, asset). Electronics ideal: AC source, inductor class, R/L/C loads, scope with a v·i trace.
      SOURCES: AC_Metering_System_Simulation_Project.md §6, §12, §18–22, §28 Scenario 8;
@@ -26,14 +26,14 @@ samples, p_n = v_n · i_n, and power itself varies with time; once current is sh
 product of the two RMS values is no longer the power.
 
 <!-- PLAN
-SHOW     Plot — v(t) = √2·sin(ωt) and i(t) = √2·sin(ωt − φ) (1 V and 1 A RMS) over two cycles of 50 Hz, and
+SHOW     Maths Bench — v(t) = √2·sin(ωt) and i(t) = √2·sin(ωt − φ) (1 V and 1 A RMS) over two cycles of 50 Hz, and
          p(t) = v·i with fill, a dashed line at its average, cos φ. Slider: φ (−90° → +90°, start at 0). Drive:
          φ = 0 (resistive: p never goes negative, its average is 1 W = V_RMS·I_RMS), then 60° (inductive), then
          animate to 90°.
          Look for: the negative lobes, where the load hands energy back; the average falls to 0.5 W at 60° and to
          zero at 90°, while V_RMS·I_RMS stays 1 VA throughout.
-         Status: ready. Ideal on-circuit version → needs Electronics: AC source, inductor class, scope with a
-                 v·i math trace.
+         Status: needs Maths Bench: the graph `instantaneous-power`. Ideal on-circuit version → needs Electronics:
+                 AC source, inductor class, scope with a v·i math trace.
 ASK      poe (before the statement) — "An inductive load: the current lags the voltage. Is V_RMS × I_RMS the power
          it takes?"
          options: yes | no — it takes more | no — it takes less | it depends only on the frequency
@@ -69,7 +69,7 @@ inductive load, current lags voltage. With a capacitive load, current leads volt
 
 [[pause]]
 
-[[demo]] Plot Bench — the resistive and the inductive load, v, i and p = v·i on one plot.
+[[demo]] Maths Bench — the resistive and the inductive load, v, i and p = v·i on one plot.
 
 [[reveal]] For a purely resistive sinusoidal load, P ≈ V_RMS · I_RMS. For loads with a power factor below
 unity, P < V_RMS · I_RMS. Once phase enters, V × I is no longer the power.
@@ -84,14 +84,14 @@ volt-amperes. Below unity power factor, real power is less than apparent power. 
 apparent power are derived together.
 
 <!-- PLAN
-SHOW     Draw — start from the existing waveform-construction drawing (a phasor drawing a sine); add a current
+SHOW     Draw — the voltage phasor (the turning phasor was Day 2's; nothing turns here); add a current
          phasor lagging by φ; resolve it into I·cos φ along V and I·sin φ across it; scale both by V into P and Q,
          and close the triangle with S. Drive: one step per quantity. Then Equation — S = √(P² + Q²), P = S·cos φ,
          Q = S·sin φ, worked example 230 V, 4.2 A, PF 0.86: S = 966 VA, P = 831 W, Q = 493 var. Then the Coding
          Bench power program: P as the mean of v_n·i_n, S from the two RMS values, on a resistive and an
          inductive load.
-         Look for: P and Q come from the same current, split by the angle; S is what the wiring has to carry.
-         Status: needs Draw: power triangle from phasors (extends waveform-construction); Equation ready; needs
+         Look for: P and Q come from the same current, split by the angle; the wiring has to carry the whole 4.2 A; in phase, 3.6 A would do the same work.
+         Status: needs Draw: `power-triangle` (new, six steps); needs Equation: `power-triangle-worked`; needs
                  Coding Bench: power (accumulates v·i, v², i² over whole cycles; load selector)
 -->
 
@@ -102,6 +102,8 @@ SHOW     Draw — start from the existing waveform-construction drawing (a phaso
 The **real power** is obtained from the average of instantaneous power:
 
 **P = (1/N) Σ v_n i_n**
+
+As with the RMS, the bias comes off both channels first, and N covers a whole number of cycles.
 
 The result is expressed in **watts (W)**.
 
@@ -119,15 +121,15 @@ I sin φ, lies at right angles to it.
 
 The in-phase part does the work. Multiply it by V and you have the **real power**, P = V I cos φ, in watts.
 
-The part at right angles flows into the load for a quarter of a cycle and back out for the next quarter: the
-negative lobes we saw in p(t). On average it delivers nothing, but it still flows in the wires. Multiply it by
+The part at right angles carries energy into the load for a quarter of a cycle and back out for the next
+quarter. At 90° that was all there was; at 60° it is what pulls p(t) below zero. On average it delivers nothing, but it still flows in the wires. Multiply it by
 V and you have the **reactive power**, Q = V I sin φ, in volt-amperes reactive, var.
 
 [[demo]] Close the triangle.
 
 P and Q are at right angles, and S is the hypotenuse: S² = P² + Q². Take the capstone's example: 230 V, 4.2 A,
 power factor 0.86. S is 966 VA, P is about 831 W, and Q is about 493 var. The cables and the fuse have to carry
-the 966; only the 831 does any work.
+the whole 4.2 A; in phase, 3.6 A would do the same work.
 
 [[demo]] Coding Bench — the power routine: multiply each pair of samples, accumulate, average. P comes straight
 from the samples, and S from the two RMS values.
@@ -145,20 +147,21 @@ waveforms the current contains harmonics, cos φ no longer fully describes the t
 the sampled-waveform P / (V_RMS I_RMS) is the general measurement.
 
 <!-- PLAN
-SHOW     Plot — v = √2·sin(ωt) and a distorted current i = √2·(sin(ωt) + h·sin(3ωt))/√(1 + h²) (1 A RMS for every
-         h), with p = v·i filled. Slider: h, the third-harmonic content (0 → 1). Beside it, against h: the power
+SHOW     Maths Bench — v = √2·sin(ωt) and a distorted current i = √2·(sin(ωt) − h·sin(3ωt))/√(1 + h²) (1 A RMS for
+         every h; the minus sign peaks the current at the voltage's crest, as a rectifier does), with p = v·i filled. Slider: h, the third-harmonic content (0 → 1). Beside it, against h: the power
          factor 1/√(1 + h²) and cos φ₁ = 1. Drive: h = 0, then 0.5, then 0.8.
          Look for: the fundamental stays in phase (cos φ = 1), yet PF falls to 0.89 at h = 0.5 and 0.78 at
          h = 0.8 — the harmonic carries RMS current but no average power. Then Scenario 8 in the Coding Bench
          power program: P/(V_RMS·I_RMS) from the samples reports the same 0.78 with no phase angle measured.
-         Status: ready (Plot); needs Coding Bench: power (distorted-current load)
+         Status: needs Maths Bench: the graph `distorted-current`; needs Coding Bench: power (distorted-current load)
 ASK      poe (before the statement) — "A nonlinear load distorts the current waveform. Can we still get its power
          factor from the phase angle between V and I?"
          options: yes — cos φ of the fundamental is the power factor | no — the power factor is lower than cos φ |
                   no — the power factor is higher than cos φ      answer: no — the power factor is lower than cos φ
-         reveal: raise h on the Plot with the fundamental held in phase
+         reveal: raise h on the graph with the fundamental held in phase
          explain: with a clean sine of voltage, the harmonic adds to the current's RMS, and so to S, without adding
-                  to the average of v·i, so P/S falls below cos φ; the shortfall is the distortion power factor.
+                  to the average of v·i, so P/S falls below cos φ: it is cos φ times the distortion power
+                  factor.
          depth: understand    practice: arguing from evidence
 -->
 
@@ -185,14 +188,14 @@ voltage. Can we still get its power factor from the phase angle between V and I?
 
 [[demo]] Widget — Scenario 8, distorted current.
 
-On the Plot bench: the voltage stays a clean sine, and the current gains a third harmonic as I raise the
+On the Maths Bench: the voltage stays a clean sine, and the current gains a third harmonic as I raise the
 slider. The fundamental stays exactly in phase, so cos φ stays at 1. Watch the power factor.
 
 [[reveal]] For distorted waveforms, the current may contain harmonics, and the simple cos φ
 interpretation may no longer fully describe the true power factor. This is what lets the meter show that
 power factor is not merely a matter of looking at two sine waves and measuring their phase angle. The
 sampled-waveform method, PF = P / (V_RMS · I_RMS), remains the more general measurement.
-On the plot, with a third harmonic of half the fundamental, the power factor is 0.89. At 0.8 it is about 0.78.
+On the graph, with a third harmonic of half the fundamental, the power factor is 0.89. At 0.8 it is about 0.78.
 And cos φ is still 1.
 
 The harmonic adds to the current's RMS, so it adds to S. But with a clean sine of voltage, voltage times a
@@ -200,8 +203,9 @@ third-harmonic current averages to zero over a cycle, so it adds nothing to P. P
 
 Engineers split the result in two. The **displacement** power factor is cos φ of the fundamental. The
 **distortion** power factor is the fundamental current divided by the total RMS current. The true power factor
-is their product. Rectifiers with a smoothing capacitor, switch-mode supplies and LED drivers draw exactly this
-kind of current: often nearly in phase, and still with a power factor well below 1.
+is their product. Rectifiers with a smoothing capacitor, and switch-mode supplies and LED drivers without
+power-factor correction, draw this kind of current, with more harmonics than our one: often nearly in phase,
+and still with a power factor well below 1.
 
 [[demo]] Coding Bench — Scenario 8 in the power routine: P / (V_RMS · I_RMS) from the samples gives the same
 0.78, and no phase angle was measured.
@@ -215,9 +219,9 @@ A four-channel multiplexed ADC is one conversion system connected to four inputs
 not four ADCs converting simultaneously. Its conversions are shared between the channels.
 
 <!-- PLAN
-SHOW     Figure — Day 1's four sensors → MUX → one sample-and-hold → ADC, re-embedded, with a timeline under it:
+SHOW     Figure — Day 1's four sensors → MUX → one sample-and-hold → ADC, in that scene's look, with a timeline under it:
          conversions 1, 2, 3, 4, 1, 2, … each 100 µs long. Drive: spotlight the single ADC, then walk the timeline.
-         Status: needs asset: the Day 1 · 070 MUX figure with a timeline row (SVG)
+         Status: needs Figure: `mux-timeline` (the MUX with a timeline row of eight 100 µs slots, stepped)
 ASK      numeric (after the statement) — "An ADC performs 10,000 conversions per second and shares them equally
          over four inputs. How many samples per second does each sensor get?"
          answer: 2,500 samples/s (exact)
@@ -270,24 +274,26 @@ A muxed ADC samples voltage and current sequentially. The microseconds between t
 error, and it grows with frequency. Computed live, then swept in the widget.
 
 <!-- PLAN
-SHOW (centrepiece) Plot — the power factor a sequential (V, then I) sampler reports, against frequency f
+SHOW (centrepiece) Maths Bench — the power factor a sequential (V, then I) sampler reports, against frequency f
          (0 → 1 kHz): cos(φ − 360°·f·Δt), with the true cos φ dashed and the phase error, 360°·f·Δt, as a second
-         curve. Sliders: Δt, the gap between the V and I conversions (0 → 200 µs, default 100 µs), and φ, the
+         curve; above them, one cycle with a voltage sample and the current sample it is multiplied with.
+         Sliders: Δt, the gap between the V and I conversions (0 → 200 µs, default 100 µs), and φ, the
          load's angle (−90° → +90°, default +60°: inductive, PF 0.50). Drive: Δt = 0 (simultaneous: the curves
          coincide); Δt = 100 µs, read at 50 Hz; set φ = −60° (capacitive); then animate f.
          Look for: at 50 Hz, 100 µs is 0.5 % of the period and 1.8°, which turns a true PF of 0.500 into 0.527 for
          the inductive load — 509 W reported for 483 W at 230 V and 4.2 A — and into 0.473 for the capacitive one;
          at a resistive load it barely shows (0.9995). At 400 Hz the same gap is 14.4°, at 1 kHz 36°.
-         Status: ready. The Coding Bench power program with its mux delay switched on reproduces the same numbers
+         Caption: the load's own angle is held the same at every frequency; a real inductor's grows.
+         Status: needs Maths Bench: the graph `sequential-sampler`. The Coding Bench power program with its mux delay switched on reproduces the same numbers
                  from samples (needs Coding Bench: power, mux-delay switch).
 ASK      numeric (after the statement) — "Use the multiplexer we just met. How far apart in time are the voltage and
          current samples of one pair, and what angle is that at 50 Hz?"
          answer: 1.8° ± 0.1° (100 µs, 0.5 % of 20 ms)
-         reveal: Δt = 100 µs on the Plot; the phase-error curve reads 1.8° at 50 Hz
+         reveal: Δt = 100 µs on the graph; the phase-error curve reads 1.8° at 50 Hz
          explain: 100 µs out of a 20 ms period is 1/200 of a cycle and 360°/200 = 1.8°, so each current sample
                   belongs to a moment 1.8° later than the voltage sample it is multiplied with.
          depth: use    practice: computational thinking
-ASK      poe (after the statement) — "Before the sweep: what happens to that error at a higher frequency?"
+ASK      poe (after the statement) — "Before the sweep: what happens to that 1.8° at a higher frequency?"
          options: it shrinks | it stays at 1.8° | it grows in proportion to the frequency | it grows with the square
                   of the frequency      answer: it grows in proportion to the frequency
          reveal: animate f from 50 Hz to 1 kHz; the phase-error line rises straight
@@ -297,7 +303,7 @@ ASK      poe (after the statement) — "Before the sweep: what happens to that e
 HARVEST  S17 — "On Day 1: one capacitor, many inputs, converted at different times — and I said it would matter a
          great deal today. Here is how much: 100 µs is 1.8° at 50 Hz, and five percent of the real power at a power
          factor of one half."
-HARVEST  S73 — "This morning it was slope times lateness. Here the lateness is fixed and the slope is the
+HARVEST  S73 — "Earlier today it was slope times lateness. Here the lateness is fixed and the slope is the
          current's, so the error comes out as an angle: 2πf·Δt."
 FAULT    PF reads 0.53 on a 0.50 inductive load and 0.47 on an equal capacitive one; the diagnostic is that the
          error flips sign with the direction of the phase shift and grows with frequency (wrap-up F5).
@@ -335,20 +341,21 @@ of 0.5, an angle of 60°. Sampled this way it looks like 58.2°, and the meter r
 that is 509 W reported for 483 W: over five percent of the real power, from timing alone. On an equal
 capacitive load the error goes the other way, to 0.473.
 
-[[ask]] Before the sweep: what happens to that error at a higher frequency?
+[[ask]] Before the sweep: what happens to that 1.8° at a higher frequency?
 
 [[pause]]
 
 [[demo]] Demo #9 — sequential vs simultaneous sampling, delay and frequency as sliders, PF error plotted.
-On the Plot bench: the power factor this sampler reports, against frequency. The delay at zero first, which is
+On the Maths Bench: the power factor this sampler reports, against frequency. The delay at zero first, which is
 simultaneous sampling, and the reported and true curves lie on top of each other. Now 100 µs. Now sweep the
 frequency.
 
-[[reveal]] It grows in proportion. The delay is a fixed time, and a fixed time is a bigger slice of a shorter
+[[reveal]] The angle grows in proportion. The delay is a fixed time, and a fixed time is a bigger slice of a shorter
 period: 1.8° at 50 Hz, 14.4° at 400 Hz, 36° at 1 kHz. The harmonics of a distorted current are higher
-frequencies, so they are shifted most of all.
+frequencies, so they are shifted most of all. With a clean sine of voltage that costs nothing, because they
+carry no average power; it counts when the voltage is distorted too.
 
-This morning we said an error in *when* becomes an error in *what*: the slope times the lateness. Here the
+Earlier today we said an error in *when* becomes an error in *what*: the slope times the lateness. Here the
 lateness is fixed, and it comes out as an angle, 2πf × Δt. On Day 1 I said that one capacitor serving many
 inputs at different times would matter a great deal today. That is how much.
 ```
@@ -364,17 +371,18 @@ for.
 <!-- PLAN
 SHOW     Coding Bench — the power program on the inductive load with the mux delay on (PF 0.527); then with the
          correction on: the voltage interpolated to the current's instant, v_corr = v_n + (Δt/T_s)·(v_(n+1) − v_n),
-         or the order V, I, V with the two voltage samples averaged; then a simultaneous-sampling configuration
+         or the order V, I, V, evenly spaced, with the two voltage samples averaged; then a simultaneous-sampling configuration
          (two converters). Drive: delay on, correction off → on → simultaneous.
          Look for: both fixes bring PF back to about 0.500; the interpolation needs Δt, which comes from the
          acquisition and conversion times the firmware itself configured, and not the frequency.
          Status: needs Coding Bench: power (mux-delay and correction switches, simultaneous mode)
 ASK      checkpoint (after the statement) — "Your MCU has one ADC and a mux. Which fix is open to you, and what do
          you need to know to apply it?"
-         items: the fix — correct in firmware for the known delay (interpolate, or sample V, I, V and average) |
+         items: the fix — correct in firmware for the known delay (interpolate, or sample V, I, V, evenly spaced,
+                and average) |
                 what you need — the exact Δt between the two conversions, from the ADC clock, acquisition and
-                conversion times | a fixed-angle correction also needs the frequency | the check — a resistive
-                load must read PF ≈ 1.000
+                conversion times | a fixed-angle correction also needs the frequency, and Q as well as P |
+                the check — a known 0.50 load must read 0.500; a resistive one hides the fault
          depth: create    practice: designing solutions
 -->
 
@@ -397,13 +405,15 @@ you assume you have only one.
 
 The second fix is in firmware, and it works because the delay is known. Your code configured the ADC clock,
 the acquisition time and the conversion time, so you know Δt. Estimate the voltage at the instant the current
-was sampled: interpolate between two voltage samples, or sample voltage, current, voltage and average the two
-voltage samples. Or rotate the result by the angle 2πf × Δt, but then you need the frequency as well.
+was sampled: interpolate between two voltage samples, or sample voltage, current, voltage, evenly spaced, and
+average the two voltage samples. Or rotate the result by the angle 2πf × Δt, but then you need the frequency,
+and Q as well as P.
 
 [[demo]] Coding Bench — the power routine on the inductive load. Delay on: 0.527. Interpolation on: back to
 about 0.500. Then simultaneous sampling: 0.500.
 
-And the check, whichever fix you use: a purely resistive load must read a power factor of 1.000.
+And the check, whichever fix you use: a load whose power factor you know to be 0.500 must read 0.500. A
+resistive load will not tell you: it read 0.9995 before you fixed anything.
 
 [[transition]] We now have every stage of the AC path: the quantity, getting at it safely, ground and
 wiring, bias and anti-alias, sampling rate and sampling instants, RMS, and power with the timing between
