@@ -26,7 +26,7 @@ Generated from the `<!-- PLAN -->` block of every card in `notes/`. Every card a
 | 2·080 | Isolation and electrical safety | 35 | Animation Bench ×3, Poll ×2, Numeric answer ×2, Maths Bench ×1, Analogy ×1, Flash quiz ×1, Figure Bench ×1, Predict–observe–explain ×1, Electronics Bench ×1, Circuit predict ×1 |
 | 2·090 | Ground as an impedance: returns, loops and differential sensing | 40 | Animation Bench ×4, Predict–observe–explain ×2, Maths Bench: Graph ×1, Numeric answer ×1, Figure Bench ×1, Checkpoint ×1 |
 | 3·010 | Parasitic C and L: what probes and wiring add | 35 | Maths Bench: Graph ×4, Predict–observe–explain ×3, Draw Bench ×2, Figure Bench ×1, Poll ×1, Checkpoint ×1 |
-| 3·020 | Conditioning AC for the ADC: bias, aliasing and the anti-alias filter | 45 | Plot Bench ×4, Predict–observe–explain ×3, Numeric answer ×2, Flash quiz ×2, Equation Bench ×2, Draw Bench ×2, Figure Bench ×1, Analogy ×1, Checkpoint ×1 |
+| 3·020 | Conditioning AC for the ADC: bias, aliasing and the anti-alias filter | 45 | Maths Bench: Graph ×6, Predict–observe–explain ×3, Draw Bench ×3, Numeric answer ×2, Flash quiz ×2, Figure Bench ×1, Animation Bench ×1, Analogy ×1, Checkpoint ×1 |
 | 3·030 | Sampling instants: timing and jitter | 30 | Predict–observe–explain ×2, Draw Bench ×1, Plot Bench ×1, Poll ×1, Coding Bench ×1, Equation Bench ×1, Checkpoint ×1 |
 | 3·040 | True RMS on an MCU vs on a meter | 40 | Predict–observe–explain ×3, Plot Bench ×2, Equation Bench ×2, Coding Bench ×1, Numeric answer ×1, Draw Bench ×1, Flash quiz ×1, Figure Bench ×1, Checkpoint ×1 |
 | 3·050 | Power on an MCU: real, reactive, and the phase-error trap | 45 | Plot Bench ×3, Predict–observe–explain ×3, Numeric answer ×2, Draw Bench ×1, Figure Bench ×1, Coding Bench ×1, Checkpoint ×1 |
@@ -335,20 +335,20 @@ Plus on every card: wall text and **Flow**. Not authored, because the compiler e
 
 ### 3·020 Conditioning AC for the ADC: bias, aliasing and the anti-alias filter · 45 min
 
-**Elements:** Plot Bench ×4, Predict–observe–explain ×3, Numeric answer ×2, Flash quiz ×2, Equation Bench ×2, Draw Bench ×2, Figure Bench ×1, Analogy ×1, Checkpoint ×1.
+**Elements:** Maths Bench: Graph ×6, Predict–observe–explain ×3, Draw Bench ×3, Numeric answer ×2, Flash quiz ×2, Figure Bench ×1, Animation Bench ×1, Analogy ×1, Checkpoint ×1.
 
 | # | Card | What the wall shows (bench) | Learner action | Also |
 |---|---|---|---|---|
-| 1 | An AC signal swings negative; the ADC pin does not | Plot Bench: the conditioned ±1.0 V, 50 Hz signal as the ADC pin sees it: clamp(b + A·sin(2π·50·t), 0, 3.3), with the uncla… | Numeric answer | S72, Staged fault |
-| 2 | Bandwidth is not sampling rate | Figure Bench: an ADC datasheet's two separate lines: the sampling rate and the analog input's full-power bandwidth (a SAR co… | Flash quiz |  |
-| 3 | Sampling a signal at its own frequency | Plot Bench: a 5 kHz sine (thin) and what the ADC holds from it, sin(2π·f·floor(t·fs)/fs + φ), drawn as a staircase over 1 … | Predict–observe–explain | S18 |
-| 4 | We only know what we observe | — | — | Analogy |
-| 5 | The Nyquist limit | Equation Bench: f_N = f_s / 2, with f_s as the slider and the worked example 10 kHz → 5 kHz; | Flash quiz |  |
-| 6 | Below the Nyquist limit | ★ Plot Bench: a true sine sin(2π·f·t) (thin), its sampled-and-held staircase sin(2π·f·floor(t·fs)/fs), and a dashed alias cu… | Predict–observe–explain |  |
-| 7 | Once aliased, no software can tell | Plot Bench: two cosines, a real 3 kHz and an unwanted 7 kHz, each with its staircase at fs = 10 kHz (cosines, not sines: s… | Predict–observe–explain | S71, Staged fault |
-| 8 | The anti-alias filter goes before the ADC | Draw Bench: Analog signal → anti-aliasing filter → ADC → digital signal, built left to right; | — | S11 |
-| 9 | Sizing a real anti-alias filter | Equation Bench: the attenuation of an n-th order Butterworth low-pass, A(f) = −10·log₁₀(1 + (f/f_c)^(2n)) dB, graphed against … | Numeric answer | S15 |
-| 10 | Filtering prepares the signal for digitization | Draw Bench: the capstone's mains voltage path, stage by stage: ±325 V → divider (to ±1.0 V) → bias to 1.65 V → anti-alias … | Checkpoint |  |
+| 1 | An AC signal swings negative; the ADC pin does not | Maths Bench: the graph `bias-window`, the ±1.0 V, 50 Hz signal moved into the converter's 0 to 3.3 V range | Numeric answer | S72, Staged fault |
+| 2 | Bandwidth is not sampling rate | Figure Bench: `rate-and-bandwidth`, two datasheet lines, 1 MS/s and 13.5 MHz, on one frequency scale | Flash quiz |  |
+| 3 | Sampling a signal at its own frequency | Maths Bench: the graph `sampling-a-sine`, 5 kHz sampled at 5 kHz: a flat line that moves with the phase | Predict–observe–explain | S18 |
+| 4 | We only know what we observe | Animation Bench: `looks-per-day`, three identical days, and what one or more looks a day show of them | — | Analogy |
+| 5 | The Nyquist limit | Maths Bench: `sampling-a-sine`, its Nyquist steps: f_N = f_s / 2 as an open limit, and 5 kHz exactly on it | Flash quiz |  |
+| 6 | Below the Nyquist limit | ★ Maths Bench: `sampling-a-sine` and `alias-fold`: 5 kHz sampled at 50, 12, 10, 8 and 6 kHz, where it shows 1 kHz | Predict–observe–explain |  |
+| 7 | Once aliased, no software can tell | Maths Bench + Draw Bench: 3 kHz and 7 kHz leave the same samples at 10 kHz; then `frequency-folding` | Predict–observe–explain | S71, Staged fault |
+| 8 | The anti-alias filter goes before the ADC | Draw Bench: `filter-before-the-sampler`, the chain with the frequencies present after each block, the digital filter struck through | — | S11 |
+| 9 | Sizing a real anti-alias filter | Maths Bench: the graph `filter-attenuation`, a Butterworth low-pass in dB, with corner, order and sampling rate | Numeric answer | S15 |
+| 10 | Filtering prepares the signal for digitization | Draw Bench: `capstone-voltage-path`, one stage per checkpoint item, with its waveform | Checkpoint |  |
 
 ### 3·030 Sampling instants: timing and jitter · 30 min
 

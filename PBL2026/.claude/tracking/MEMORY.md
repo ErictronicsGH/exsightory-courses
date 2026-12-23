@@ -1,22 +1,22 @@
 ---
-id: U029
-title: Bench specs for D3·020 — Conditioning AC for the ADC: bias, aliasing and the anti-alias filter
+id: U030
+title: Bench specs for D3·030 — Sampling instants: timing and jitter
 status: in-progress
 depends_on: [U002, U003]
 refs:
   - .claude/standards/bench-spec-template.md
   - .claude/standards/bench-quality-bar.md
   - .claude/standards/authoring-digest.md
-  - notes/Day03/020-ac-conditioning-and-aliasing/en.md
+  - notes/Day03/030-sampling-instants/en.md
   - elements-by-section.md
 ---
 
 ## Goal
 
-Write one spec in `bench-work/specs/` for every card of D3·020 (45 min) that shows a bench, so each
+Write one spec in `bench-work/specs/` for every card of D3·030 (30 min) that shows a bench, so each
 activity can be built straight from its file when its bench is ready.
 
-Elements in this module (from elements-by-section.md): Plot Bench ×4, Predict–observe–explain ×3, Numeric answer ×2, Flash quiz ×2, Equation Bench ×2, Draw Bench ×2, Figure Bench ×1, Analogy ×1, Checkpoint ×1.
+Elements in this module (from elements-by-section.md): Predict–observe–explain ×2, Draw Bench ×1, Plot Bench ×1, Poll ×1, Coding Bench ×1, Equation Bench ×1, Checkpoint ×1.
 
 ## Acceptance criteria
 
@@ -33,7 +33,5 @@ Building any bench or asset. Changing the owner's card text or Flow (report anyt
 
 ## Progress
 
-- 2026-12-23: loaded; nothing done yet. U028 is finished and archived.
-- 2026-12-23: crossings listed: nothing owed. Accuracy check A1–A7 run; **F1–F13 open** in `ACCURACY.md`. Brief built and checked (EN, every control state, desktop and phone): `bench-work/previews/u029-preview.html` (thirteen accuracy points, D1–D4; feedback read with `u029Feedback()`). No spec written, `en.md` unchanged.
-- Draw’s `sampling/frequency-folding` serves card 7 as it is (tones at 0.3, 0.7 and 1.3 f_s: 3, 7, 13 kHz at 10 kHz).
-- **Next:** the owner’s decisions. Then apply them (`en.md`, `transcript.en.md`, planning files, the AC document’s §9.2 figure), re-check, write ten specs, and send crossings for Maths, Equation, Figure, Animation and Draw. Before card 2’s spec, read 1 MS/s and 13.5 MHz in the original AD7476A datasheet (so far only a search extract). S71 and S72’s harvests (*“this morning”*, D3·060 and D3·040) belong to DAY23-F1 in those units.
+- 2026-12-23: loaded; nothing done yet. U029 is finished and archived.
+- **Next:** list the crossings (from the worktree: 2889–2892 went out on 2026-12-23), then run A1–A7 on D3·030 before its brief. Its opening picks up D3·020’s hand-off (*“how often” is an average; the next question is when*). Look first at Draw’s `sampling/loop-or-timer-sampling`, and reuse `sampling-a-sine` (crossing 2889) where its graph fits. The brief’s pattern is `bench-work/previews/u029-preview.html`.

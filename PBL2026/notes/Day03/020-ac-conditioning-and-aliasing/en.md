@@ -12,10 +12,10 @@ concepts: [ac-biasing, aliasing, anti-alias-filter]
 
 <!-- PATH: QUANTITY → SENSOR → SOURCE & LOADING →[ CONDITIONING → (SAMPLING) ]→ ADC INPUT → … → NUMBER
      AC pass: conditioning a moving signal for the converter, and how often the converter must look.
-     TOOL: Plot (centrepiece: a sine and its sampled staircase, f and fs sliders, the alias curve and the fold; the bias
-           window; the 3 and 7 kHz staircases) ·Equation (Nyquist; anti-alias attenuation in dB) · Draw (the
-           folding diagram; the AAF chain; the capstone voltage path) · Figure (datasheet lines; AC doc §9.2 figure,
-           assets). Electronics ideal: AC source, frequency sweep and Bode view, op-amp.
+     TOOL: Maths (graphs. Centrepiece `sampling-a-sine`: a sine, its samples, the alias curve and the fold, on cards 3, 5,
+           6 and 7; `bias-window`; `filter-attenuation` in dB) · Draw (`frequency-folding`, which exists; the
+           filter chain; the capstone voltage path) · Figure (two datasheet lines) · Animation (three days of a
+           hero). Electronics ideal: AC source, frequency sweep and Bode view, op-amp.
      SOURCES: AC_Metering_System_Simulation_Project.md §9 (9.1–9.4), §11;
               transcripts/Chapter 07 - Analog to digital converters.md "Input bandwidth";
               transcripts/Chapter 08 - Aliasing.md (all);
@@ -30,15 +30,14 @@ Scale it to fit the range, then shift it around a bias voltage, so the entire wa
 ADC's allowable input range.
 
 <!-- PLAN
-SHOW     Plot — the conditioned ±1.0 V, 50 Hz signal as the ADC pin sees it: clamp(b + A·sin(2π·50·t), 0, 3.3),
-         with the unclamped curve dashed and markers at 0 V and 3.3 V (the ADC's limits). Sliders: bias b (0 →
+SHOW     Maths Bench — the conditioned ±1.0 V, 50 Hz signal as the converter can report it: clamp(b + A·sin(2π·50·t), 0, 3.3),
+         with the unclamped curve dashed and markers at 0 V (bottom code) and 3.3 V (top code). Sliders: bias b (0 →
          3.3 V, start at 0) and amplitude A (0 → 2 V, default 1.0). Drive: b = 0 — the lower half flattens on 0 V;
          raise b to 1.65 V; then raise A past 1.65 V and watch both peaks flatten.
          Look for: at b = 1.65 V the waveform spans 0.65 V to 2.65 V, inside 0 → 3.3 V with 0.65 V to spare at
-         each end. Then bring up the AC doc's §9.1 scaling (±325 V → ±1.0 V) and §9.2 level-shifting figure and
-         let the room set its upper label, 2.5 V, against what they computed (see the CHECK below).
-         Status: ready (Plot); needs asset: AC doc §9.1–9.2 figure as SVG, upper label either corrected or kept
-                 as the room's check
+         each end. Then the last step sets the project document's first label for the upper peak, 2.5 V, against what
+         they computed: the room's check.
+         Status: needs Maths Bench: the graph `bias-window`
 ASK      numeric (after the statement) — "A ±1.0 V signal is shifted to sit around 1.65 V. Where does its upper
          peak land?"
          answer: 2.65 V ± 0.02 V
@@ -48,13 +47,12 @@ ASK      numeric (after the statement) — "A ±1.0 V signal is shifted to sit a
          depth: use    practice: computational thinking
 SEED     plants S72 — "Remember that we added 1.65 V to get in. Somewhere further down the path, somebody has to
          take it out again."
-FAULT    a bias that sits off-centre (say 1.0 V) clips the negative peaks on 0 V: the RMS reads low and the
-         waveform is no longer a sine, and nothing in the code says so.
+FAULT    a bias that sits off-centre (say 0.5 V) clips the negative peaks on 0 V: with the mean removed, the meter
+         shows about 189 V for 230, and only a run of zeros in the raw codes gives it away.
 -->
 
-<!-- CHECK: AC_Metering_System_Simulation_Project.md §9.2 figure — a ±1 V swing about 1.65 V peaks at
-     2.65 V, not 2.5 V (the 0.65 V lower label is consistent with 2.65 V). The 2.5 V label looks like a
-     typo; correct the figure, or use the discrepancy as the room's check. -->
+<!-- CHECK (resolved 2026-12-23, D3·020-F1): AC_Metering_System_Simulation_Project.md §9.2 labelled the upper peak
+     2.5 V; it is 2.65 V. The document is corrected, and the Flow keeps the slip as the room's check. -->
 
 ```flow
 The signal has come along the wires. Before it reaches the converter, it has to be made fit for it, and
@@ -76,6 +74,9 @@ waveform within the ADC's allowable input range.
 [[reveal]] The project document's level-shifting figure shows the waveform centred on 1.65 V, with its
 lower peak at 0.65 V and its upper peak labelled 2.5 V.
 
+Check that against yours. One of those labels is wrong: 1.65 plus 1 is 2.65 V, not 2.5. The figure is ours: its first version
+had that slip, and we kept it here for you to catch.
+
 The project also puts a **buffer** between the sensing and conditioning stage and the ADC, so that the
 ADC input does not significantly load the circuit in front of it. We met that on Day 1, and it has not
 changed just because the signal moves.
@@ -90,12 +91,11 @@ tells us how frequently we take measurements of that signal. They are related, b
 same thing.
 
 <!-- PLAN
-SHOW     Figure — an ADC datasheet's two separate lines: the sampling rate and the analog input's full-power
-         bandwidth (a SAR converter whose input bandwidth is many times its sample rate). Drive: spotlight the
-         sample rate, then the bandwidth, then both.
+SHOW     Figure — an ADC datasheet's two separate lines: the sampling rate, 1 MS/s, and the analog input's full-power
+         bandwidth, 13.5 MHz at −3 dB (a 12-bit SAR converter, unnamed), over one frequency scale. Drive: spotlight
+         the sample rate, then the bandwidth, then both.
          Look for: two different promises — how fast the input can follow, and how often it is looked at.
-         Status: needs asset: datasheet excerpt of a SAR ADC listing both (confirm the figures on the chosen part
-                 before quoting them)
+         Status: needs Figure Bench: the drawing `rate-and-bandwidth`
 ASK      flash (after the statement) — "An ADC's analog input handles frequencies far above its sampling rate.
          Are those frequencies represented correctly in its output?"
          options: yes — the input bandwidth covers them | no — they can turn up as other frequencies | only if the
@@ -146,13 +146,13 @@ Sample a 5 kHz signal at exactly 5 kHz and every sample can land on the same poi
 The ADC sees peak → peak → peak, and the oscillating signal looks like a constant voltage.
 
 <!-- PLAN
-SHOW     Plot — a 5 kHz sine (thin) and what the ADC holds from it, sin(2π·f·floor(t·fs)/fs + φ), drawn as a
-         staircase over 1 ms. Sliders: fs (1 → 50 kHz, start at 5 kHz) and the phase φ of the first sample
+SHOW     Maths Bench — a 5 kHz sine, sin(2π·f·t + φ) (thin), and what the ADC holds from it, sin(2π·f·floor(t·fs)/fs + φ),
+         drawn as a staircase over 1 ms; the bias is left out, and the caption says so. Sliders: fs (1 → 50 kHz, start at 5 kHz) and the phase φ of the first sample
          (0 → 360°). Drive: fs = 5 kHz, φ = 90° — a flat line at the peak; drag φ to 0° — a flat line at 0 V; drag
          φ around — always flat; then raise fs to 50 kHz and the staircase follows the sine again.
          Look for: at fs = f every sample lands on the same point of the cycle, so the held value is a constant
          whose level depends only on where sampling started.
-         Status: ready
+         Status: needs Maths Bench: the graph `sampling-a-sine`
 ASK      poe (before the statement) — "A 5 kHz signal sampled at exactly 5 kHz: one sample per cycle, always at the
          same point of the cycle. What does the ADC see?"
          options: a 5 kHz sine | a constant voltage | a 2.5 kHz sine | random values      answer: a constant voltage
@@ -161,7 +161,7 @@ ASK      poe (before the statement) — "A 5 kHz signal sampled at exactly 5 kHz
                   the samples cannot change.
          depth: understand    practice: developing models
 HARVEST  S18 — "On Day 1 I said that with a still quantity, how often we sample hardly matters — today. Today has
-         arrived: same converter, same code, and one sample per cycle has turned a 5 kHz sine into a DC level."
+         arrived: same converter, same firmware, and one sample per cycle has turned a 5 kHz sine into a DC level."
 -->
 
 ```flow
@@ -170,7 +170,7 @@ Instead, it takes measurements of the signal at regular intervals. The number of
 second is called the **sampling rate** or **sampling frequency**. For example, a sampling rate of
 **5 kHz** means that the ADC takes **5,000 samples every second**.
 
-The problem is that if the signal is changing faster than we are sampling it, the samples may not
+The problem is that if the signal changes too fast for the rate we are sampling at, the samples may not
 contain enough information to correctly represent what the signal is actually doing. The digital system
 may then interpret the signal as having a different frequency from the original signal. This is called
 **aliasing**: the misrepresentation of a signal caused by sampling it too slowly.
@@ -196,6 +196,8 @@ The same thing could happen if we repeatedly sampled at a zero crossing. The ADC
 
 **0 V → 0 V → 0 V → 0 V**
 
+(We leave the bias out here; on our pin that would be a steady 1.65 V.)
+
 Again, the actual signal is changing continuously, but our sampling process has failed to capture that
 change.
 ```
@@ -208,12 +210,16 @@ If we observe something too infrequently, we may form a completely wrong picture
 between our observations. The hero has not changed; our sampling has become more frequent.
 
 <!-- PLAN
+SHOW     Animation Bench — three identical days of a hero's life as a strip, one part of each day in the limelight, and
+         below it what you see. Slider: looks per day (1 → 12, start at 1). Drive: one look a day, always at the same
+         hour; then 2, 4 and 12. Look for: at one look a day every look is the limelight; the days never change, only
+         the looks do. Status: needs Animation Bench: `looks-per-day`
 ANALOGY  We see our heroes only in the limelight; observe them more often and the ordinary moments in between
          appear — even Superman has his Kryptonite. Maps: too few observations give a consistent picture that is
          wrong about what happens between them, and the remedy is to observe more often. Breaks: a hero's
          in-between life is not periodic, while aliasing is exact — too-slow sampling of a periodic signal shows a
          precise, different frequency, not a vague one; and with a waveform we can decide in advance what is
-         allowed to reach the observer (the filter, three cards on), which has no counterpart in watching a person.
+         allowed to reach the observer (the filter, four cards on), which has no counterpart in watching a person.
 -->
 
 ```flow
@@ -245,11 +251,11 @@ The Nyquist frequency is half the sampling frequency. The sampling frequency mus
 twice the highest frequency we want to preserve, and in practice we sample above that, with margin.
 
 <!-- PLAN
-SHOW     Equation — f_N = f_s / 2, with f_s as the slider and the worked example 10 kHz → 5 kHz; one assumption
-         with its "breaks when": "a component at exactly f_N is represented" — breaks when the samples fall on its
+SHOW     Maths Bench — f_N = f_s / 2 on a frequency scale, with f_s as the slider and the worked example 10 kHz → 5 kHz; beside
+         it, 5 kHz sampled at exactly 10 kHz, on the peaks and on the zero crossings; one assumption with its "breaks when": "a component at exactly f_N is represented" — breaks when the samples fall on its
          zero crossings (two cards back, 0 V → 0 V). Drive: the worked example, then slide f_s.
          Look for: the strict inequality, f_s > 2·f_max, and the margin practical systems add above it.
-         Status: ready
+         Status: needs Maths Bench: the graph `sampling-a-sine`, its Nyquist steps
 ASK      flash (after the statement) — "To preserve a 5 kHz component, the sampling frequency must be…"
          options: at least 5 kHz | greater than 10 kHz | exactly 10 kHz | greater than 2.5 kHz
          answer: greater than 10 kHz
@@ -259,10 +265,8 @@ ASK      flash (after the statement) — "To preserve a 5 kHz component, the sam
          depth: use    practice: computational thinking
 -->
 
-<!-- CHECK: strictly, a component exactly at f_s/2 is not uniquely represented — its sampled amplitude
-     depends on where the samples fall (the zero-crossing case two cards back gives 0 V every time). The
-     rule two paragraphs up ("greater than twice") is the correct one; suggest "the limit we must stay
-     below" rather than "the highest frequency we can represent". -->
+<!-- CHECK (resolved 2026-12-23, D3·020-F6): the Nyquist frequency is the limit to stay below; a component exactly on it
+     is not uniquely represented. -->
 
 ```flow
 [[ask]] So how fast should we sample?
@@ -279,13 +283,13 @@ limit**. So if our ADC samples at **10 kHz**:
 
 **Nyquist frequency = 10 kHz ÷ 2 = 5 kHz**
 
-This means that **5 kHz is the highest frequency we can theoretically represent at that sampling rate**.
+This means that **5 kHz is the limit we have to stay below at that sampling rate**.
 
 However, this is an important distinction:
 
 - **Sampling frequency:** how many samples we take per second.
-- **Nyquist frequency:** half of the sampling frequency; the theoretical highest frequency that can be
-  represented without aliasing under ideal conditions.
+- **Nyquist frequency:** half of the sampling frequency; the limit that every frequency in the signal must
+  stay below.
 - **Signal frequency:** the frequency actually present in the signal.
 
 Therefore, if we want to preserve a 5 kHz signal, a 10 kHz sampling rate places us exactly at the
@@ -300,17 +304,18 @@ At 6 kHz sampling the Nyquist frequency is 3 kHz, so a 5 kHz signal is above it.
 1 kHz component: 6 kHz − 5 kHz = 1 kHz. Sampling has created an ambiguity, not a new signal.
 
 <!-- PLAN
-SHOW (centrepiece) Plot — a true sine sin(2π·f·t) (thin), its sampled-and-held staircase sin(2π·f·floor(t·fs)/fs),
+SHOW (centrepiece) Maths Bench — a true sine sin(2π·f·t) (thin), its sampled-and-held staircase sin(2π·f·floor(t·fs)/fs),
          and a dashed alias curve sin(2π·(f − fs·round(f/fs))·t), which passes through every sample. Sliders:
-         f (0 → 15 kHz, default 5 kHz) and fs (1 → 20 kHz, default 12 kHz); x from 0 to 2 ms; animate on f,
+         f (0 → 15 kHz, default 5 kHz) and fs (1 → 50 kHz, default 50 kHz); x from 0 to 2 ms; animate on f,
          0 → 12 kHz, bounce. Below it, a second plot: the apparent frequency against the true one,
          y = abs(x − fs·round(x/fs)), with fs as the slider and markers at fs/2 and fs — the fold.
-         Drive: fs = 12 kHz (the staircase follows the sine); drag fs down through 10 and 8 to 6 kHz; switch on the
-         dashed curve and read its period (1 ms); press animate at fs = 6 kHz — the apparent frequency climbs to
+         Drive: the dashed curve on throughout; fs = 50 kHz, then 12, 10 (every sample on a zero crossing: a flat line),
+         8 and 6 kHz; read the dashed curve's period (1 ms); press animate at fs = 6 kHz — the apparent frequency climbs to
          3 kHz and falls back to 0 at 6 kHz; read 5 kHz → 1 kHz on the second plot.
-         Look for: below fs/2 the staircase follows the sine; above it, the staircase follows a different, slower
-         sine that is just as smooth and just as believable.
-         Status: ready (live sampled dots or a spectrum would need a widget; not needed)
+         Look for: with fs above 10 kHz the dashed curve lies on the true sine, even at 12 kHz, where the steps look nothing
+         like it; below 10 kHz it leaves it, and still passes through every sample: a slower sine, just as smooth and
+         just as believable.
+         Status: needs Maths Bench: the graphs `sampling-a-sine` and `alias-fold`
 ASK      poe (before the statement) — "We sample our 5 kHz signal at 6 kHz. What frequency does the sampled data
          show?"
          options: 5 kHz | 6 kHz | 1 kHz | 11 kHz | none — it is lost      answer: 1 kHz
@@ -353,14 +358,14 @@ A 7 kHz component sampled at 10 kHz appears as 3 kHz, and looks like a perfectly
 From the samples alone we cannot tell whether it came from a real 3 kHz signal or an aliased 7 kHz one.
 
 <!-- PLAN
-SHOW     Plot — two cosines, a real 3 kHz and an unwanted 7 kHz, each with its staircase at fs = 10 kHz (cosines,
+SHOW     Maths Bench — two cosines, a real 3 kHz and an unwanted 7 kHz, each with its staircase at fs = 10 kHz (cosines,
          not sines: sin(2π·7k·n/10k) = −sin(2π·3k·n/10k), so sines give mirror-image staircases and cosines
          identical ones). Drive: the 3 kHz with its staircase; then the 7 kHz with its staircase; then hide both
          continuous curves, leaving the two staircases. Then Draw — the folding diagram: a frequency axis 0 → 2·fs
          drawn flat, then folded like paper at fs/2 = 5 kHz and again at fs, so 7 kHz lands on 3 kHz (and 13 kHz
          with it).
          Look for: with the curves hidden, the two staircases are the same list of numbers.
-         Status: ready (Plot); needs Draw: aliasing fold (axis, folds at fs/2 and fs, 7 → 3 kHz and 13 → 3 kHz)
+         Status: needs Maths Bench: the graph `sampling-a-sine`, its two-signal steps; Draw's `frequency-folding` exists
 ASK      poe (before the statement) — "An unwanted 7 kHz component gets in, and we sample at 10 kHz. What does the
          digital data contain?"
          options: a 7 kHz component | a 3 kHz component | a 17 kHz component | nothing — it is above Nyquist and the
@@ -370,7 +375,7 @@ ASK      poe (before the statement) — "An unwanted 7 kHz component gets in, an
                   after sampling nothing records which of the two was there.
          depth: use    practice: arguing from evidence
 SEED     plants S71 — "Nothing about it looks wrong: a stable, clean, entirely fictitious number. Keep that
-         sentence — this afternoon a meter will show you one."
+         sentence — later today a meter will show you one."
 FAULT    a frequency reading that is steady and wrong; the diagnostic is to change the sample rate — a real
          component stays put, an alias moves (wrap-up F4).
 -->
@@ -411,10 +416,10 @@ interference do not overlap.
 
 <!-- PLAN
 SHOW     Draw — Analog signal → anti-aliasing filter → ADC → digital signal, built left to right; then a ghost
-         "digital filter" box after the ADC, with the 3 kHz alias already inside the band it must keep, struck
-         through. Drive: one block per step, the struck-through box last.
+         "digital filter" box after the ADC, with the 3 kHz alias already inside the band it must keep (here up to 4 kHz,
+         sampling at 10 kHz), struck through. Under each block, the frequencies present there. Drive: one block per step, the struck-through box last.
          Look for: the only place a component can be removed before it becomes an alias is in front of the sampler.
-         Status: needs Draw: AAF chain with the struck-through digital filter
+         Status: needs Draw: `filter-before-the-sampler`
 HARVEST  S11 — "On Day 1 we listed five defences against interference, and I pinned one of them, filtering, to
          when the signal reaches the converter on Day 3. Here it is — and here it has a job none of the others can
          do: it has to act before the samples are taken."
@@ -444,6 +449,9 @@ You are likely to find the sensor also picking up wavelengths from **790–799 n
 wider range. These unwanted wavelengths become noise, and depending on their amplitude, they can affect
 our measurements in an appreciable way. We need to reduce or remove these unwanted components from the
 signal, and the process of doing this is called **filtering**.
+
+And here too the filter has to come first, in front of the sensor: once every wavelength has become one
+current, nothing can tell them apart.
 ```
 
 ***
@@ -454,14 +462,17 @@ The filter is sized against the sample rate: we read, in dB, how much it attenua
 that would alias, while it keeps the band we want to preserve.
 
 <!-- PLAN
-SHOW     Equation — the attenuation of an n-th order Butterworth low-pass, A(f) = −10·log₁₀(1 + (f/f_c)^(2n)) dB,
-         graphed against f from 0 to 20 kHz, with f_c (default 1 kHz) and n (1 → 6) as sliders; worked examples
-         at 5 kHz and 7 kHz. Markers: f_s/2, and f_s − f_band, the lowest frequency that folds back into the band
-         we keep. Drive: n = 1, read A at 5 kHz, then at 7 kHz; then raise n to 4.
+SHOW     Maths Bench — the attenuation of an n-th order Butterworth low-pass, A(f) = −10·log₁₀(1 + (f/f_c)^(2n)) dB,
+         graphed against f from 0 to 20 kHz, with f_c (default 1 kHz), n (1 → 6) and f_s (5 → 20 kHz, default 10) as
+         sliders; worked examples at 5 kHz, 7 kHz and 9 kHz. Markers: f_s/2, and f_s − f_band, the lowest frequency that folds back into the band
+         we keep. Drive: n = 1, read A at 5 kHz, then at 7 kHz; then raise n to 4; then 9 kHz at n = 1; then 1 kHz, and
+         f_c raised to 2 kHz at n = 4. In Study, f_s: the "other lever".
          Look for: first order, f_c = 1 kHz: −14.1 dB at 5 kHz and −17.0 dB at 7 kHz, so a 100 mV, 7 kHz
-         interferer still reaches the ADC as about 14 mV — some 17 LSB of a 12-bit, 3.3 V converter, all of it
-         appearing at 3 kHz. Fourth order: −67.6 dB at 7 kHz, about 0.05 LSB.
-         Status: ready. Ideal on-circuit version → needs Electronics: AC source with a
+         interferer still reaches the ADC as about 14 mV — about 18 LSB of a 12-bit, 3.3 V converter, all of it
+         appearing at 3 kHz. Fourth order: −67.6 dB at 7 kHz, about 0.05 LSB. At 9 kHz, which folds to 1 kHz: −19.1 dB,
+         11 mV, about 14 LSB. At its own corner, any order: −3.0 dB, 29 % low. Fourth order, f_c = 2 kHz: −0.02 dB at
+         1 kHz (0.2 %) and −52.3 dB at 9 kHz, 0.3 LSB.
+         Status: needs Maths Bench: the graph `filter-attenuation`. Ideal on-circuit version → needs Electronics: AC source with a
                  frequency sweep, a Bode view, op-amp part.
 ASK      numeric (after the statement) — "A first-order RC low-pass with f_c = 1 kHz, sampling at 10 kHz. Read its
          attenuation, in dB, at the Nyquist frequency."
@@ -471,7 +482,8 @@ ASK      numeric (after the statement) — "A first-order RC low-pass with f_c =
                   −14 dB, and whether that is enough depends on how large the component is against an LSB.
          depth: use    practice: computational thinking
 HARVEST  S15 — "On Day 1 I said we would use decibels again for the anti-alias filter. Here they earn their keep:
-         a filter's loss and an LSB, compared by subtraction instead of division."
+         a filter's loss and an LSB, compared by subtraction instead of division. 100 mV is 42 dB above one LSB. Take
+         off 17 and it is 25 dB above; take off 68 and it is 26 dB below."
 -->
 
 <!-- FILLED 2026-10-07: drafted from training-overview Day 2 Module 7, the AC metering doc §9.3 and standard practice; tutor to review.
@@ -484,9 +496,9 @@ Say we sample at 10 kHz, so the Nyquist frequency is 5 kHz, and the band we want
 1 kHz. The simplest anti-alias filter is a resistor and a capacitor, a first-order RC low-pass. With 1.6 kΩ and
 100 nF, its corner is about 1 kHz.
 
-[[demo]] Equation Bench — the filter's response against frequency.
+[[demo]] Maths Bench — the filter's response against frequency.
 
-The same response is on the Equation bench, attenuation in dB against frequency, with the corner and the order
+The same response is on the Maths bench, attenuation in dB against frequency, with the corner and the order
 as sliders. Corner at 1 kHz, first order.
 
 On Day 1 we wrote a ratio in decibels, 20 log of V_out over V_in. That is what this curve shows.
@@ -501,7 +513,7 @@ a fifth.
 
 Is that enough? It depends on what is up there. Suppose a 100 mV interferer at 7 kHz. The filter takes 17 dB
 off it, so about 14 mV reaches the ADC. On a 12-bit converter with a 3.3 V reference, one LSB is about
-0.8 mV, so that is some seventeen LSB, and all of it will appear at 3 kHz looking like a real signal.
+0.8 mV, so that is about eighteen LSB, and all of it will appear at 3 kHz looking like a real signal.
 
 [[demo]] Raise the order to four: two second-order stages with a Butterworth response, same corner.
 
@@ -513,7 +525,12 @@ away from your band, so a gentler filter will do.
 
 One refinement. The frequencies that hurt most are the ones that fold back into the band you keep. At 10 kHz
 with a 1 kHz band, that is 9 kHz and up. Whatever lands between 1 and 5 kHz can still be removed by a digital
-filter after the ADC, because it no longer overlaps the signal.
+filter after the ADC, because it no longer overlaps the signal. Our 7 kHz interferer lands at 3, so a digital
+filter could still take it out. Put it at 9 kHz and nothing can: the first-order filter leaves 11 mV, about
+fourteen LSB, sitting at 1 kHz.
+
+Now look at the other end. At its corner the filter already takes 3 dB, so a 1 kHz signal would read 29 % low.
+So put the corner above the band: at 2 kHz, fourth order, the signal loses 0.2 %, and 9 kHz is still 52 dB down.
 
 In the capstone, this is the filter that meets the noise we inject on purpose: signal bandwidth, sampling rate,
 noise and anti-aliasing, in one component.
@@ -527,17 +544,16 @@ Filtering is not simply about making a signal look cleaner; it is part of prepar
 digitization. The input amplitude must also stay within the ADC's specified range.
 
 <!-- PLAN
-SHOW     Draw — the capstone's mains voltage path, stage by stage: ±325 V → divider (to ±1.0 V) → bias to 1.65 V →
-         anti-alias RC → buffer → ADC pin, with a small sketch of the waveform at each node. Drive: one stage per
+SHOW     Draw — the capstone's mains voltage path, stage by stage: ±325 V → voltage sensor (to ±1.0 V), across the
+         isolation boundary (Day 2 · 080) → bias to 1.65 V → anti-alias filter → buffer → ADC pin, with a small sketch of the waveform at each node. Drive: one stage per
          checkpoint item, after the room has written its own.
-         Status: needs Draw: capstone voltage path (reused, with a current path added, in 060 "Conditioning both
+         Status: needs Draw: `capstone-voltage-path` (reused, with a current path added, in 060 "Conditioning both
                  paths")
 ASK      checkpoint (after the statement) — "For the mains voltage path in the capstone: what do we bias, what do
          we scale, what do we filter, and why?"
          items: scale ±325 V to about ±1.0 V, to fit the range with headroom | bias to 1.65 V, so the waveform
-                spans 0.65–2.65 V inside 0–3.3 V | low-pass before the ADC, so nothing above f_s/2 reaches the
-                sampler at more than a fraction of an LSB | buffer, so the sampling capacitor does not load the
-                divider (Day 1)
+                spans 0.65–2.65 V inside 0–3.3 V | low-pass before the ADC, so whatever would alias arrives
+                below an LSB | buffer, so the sampling capacitor does not load the circuit in front of it (Day 1)
          depth: create    practice: designing solutions
 -->
 

@@ -176,7 +176,7 @@ Day 1, S50 for Day 2, S70 for Day 3), and list them in their report.
 | **2·080** Isolation and electrical safety | Electronics — `overpower` (existing): V1 across R1 (470 Ω) in series with R2 (2.2 kΩ), | 2 poll, 2 numeric, 1 flash, 1 poe, 1 circuit | 3 understand, 3 use, 1 create |
 | **2·090** Ground as an impedance: returns, loops and differential sensing | Maths Bench + Animation — Graph first: 2 A × 10 mΩ = 20 mV; 1 LSB = 3.3 V / 4096 ≈ | 2 poe, 1 numeric, 1 checkpoint | 3 understand, 1 use |
 | **3·010** Parasitic C and L: what probes and wiring add | Maths Bench — the ×10 probe and the scope input as a compensated divider: 9 MΩ ∥ C_comp in the | 3 poe, 1 poll, 1 checkpoint | 5 understand |
-| **3·020** Conditioning AC for the ADC: bias, aliasing and the anti-alias filter | Plot — a true sine sin(2π·f·t) (thin), its sampled-and-held staircase sin(2π·f·floor(t·fs)/fs), | 3 poe, 2 numeric, 2 flash, 1 checkpoint | 4 use, 3 understand, 1 create |
+| **3·020** Conditioning AC for the ADC: bias, aliasing and the anti-alias filter | Maths Bench — a true sine sin(2π·f·t) (thin), its sampled-and-held staircase sin(2π·f·floor(t·fs)/fs), | 3 poe, 2 numeric, 2 flash, 1 checkpoint | 4 use, 3 understand, 1 create |
 | **3·030** Sampling instants: timing and jitter | Plot — a 50 Hz, 1 V sine sampled at fs = 2 kHz, two staircases: at the intended instants, | 2 poe, 1 poll, 1 checkpoint | 3 understand, 1 create |
 | **3·040** True RMS on an MCU vs on a meter | Plot — a 0/V PWM wave (V = 1) in two views. Top: the waveform over two periods, | 3 poe, 1 numeric, 1 flash, 1 checkpoint | 4 understand, 2 use |
 | **3·050** Power on an MCU: real, reactive, and the phase-error trap | Plot — the power factor a sequential (V, then I) sampler reports, against frequency f | 3 poe, 2 numeric, 1 checkpoint | 3 understand, 2 use, 1 create |
@@ -284,7 +284,7 @@ New fixtures to build from **existing** parts: `level-shift`, `open-drain-bus`, 
   Animation Bench, owner 2026-12-23).
 - **Day 3:**
   - the wire as R, L and C, and the probe's parasitics (two states): drawn, in Draw's `circuit-ideas`;
-  - the aliasing fold;
+  - the aliasing fold: drawn, in Draw's `sampling` (`frequency-folding`);
   - the anti-alias filter chain;
   - the capstone's voltage and current paths;
   - loop-paced vs timer-paced timeline;

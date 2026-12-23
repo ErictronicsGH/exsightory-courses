@@ -349,7 +349,7 @@ Original signal:
 
 After level shifting:
 
-      2.5 V ─────────────
+      2.65 V ────────────
         │
         │    /\
         │   /  \
